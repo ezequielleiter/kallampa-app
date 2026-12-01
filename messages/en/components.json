@@ -81,7 +81,11 @@
       "dias": "Days",
       "acciones": "Actions",
       "pasarAFructificacion": "Move to fruiting",
-      "clonar": "Clone"
+      "clonar": "Clone",
+      "invernadero": "Greenhouse",
+      "sinInvernadero": "No greenhouse",
+      "invernaderoDe": "Greenhouse for {codigo}",
+      "errorInvernadero": "Could not save the greenhouse"
     },
     "fructificarSheet": {
       "title": "Move to fruiting",

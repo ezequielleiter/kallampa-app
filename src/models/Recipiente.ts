@@ -38,6 +38,8 @@ export interface RecipienteDoc extends Document {
   diasEsperadosIncubacion: number;
   fechaInicioFructificacion?: Date;
   diasEsperadosFructificacion?: number;
+  // Invernadero donde esta fructificando (opcional).
+  invernaderoId?: Types.ObjectId | null;
   estado: RecipienteEstado;
   motivoPerdida?: string;
   oleadas: Types.DocumentArray<Oleada>;
@@ -85,6 +87,7 @@ const recipienteSchema = new Schema<RecipienteDoc>(
     diasEsperadosIncubacion: { type: Number, required: true },
     fechaInicioFructificacion: { type: Date },
     diasEsperadosFructificacion: { type: Number },
+    invernaderoId: { type: Schema.Types.ObjectId, ref: "Invernadero", default: undefined },
     estado: {
       type: String,
       enum: RECIPIENTE_ESTADOS,

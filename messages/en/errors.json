@@ -97,7 +97,7 @@
     "recipiente_estado_terminal": "This container is already in a terminal state and can't be marked again",
     "recipiente_no_disponible_clonar": "This container isn't available for cloning",
     "recipiente_no_encontrado": "Container not found",
-    "recipiente_no_fructificando": "Flushes can only be added while the container is fruiting",
+    "recipiente_no_fructificando": "A greenhouse can only be set on a container that's fruiting",
     "recipiente_no_incubando": "Only a container that's incubating can move to fruiting",
     "recipiente_origen_no_admitido": "This path doesn't accept a source container",
     "recipiente_origen_no_existe": "The specified source container doesn't exist",

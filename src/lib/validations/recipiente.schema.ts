@@ -28,6 +28,11 @@ export const fructificarRecipienteSchema = z.object({
 });
 export type FructificarRecipienteInput = z.infer<typeof fructificarRecipienteSchema>;
 
+// null = sin invernadero.
+export const asignarInvernaderoSchema = z.object({
+  invernaderoId: objectIdString.nullable(),
+});
+
 export const addOleadaSchema = z.object({
   fecha: z.coerce.date(),
   pesoKg: z.number().positive("numero_positivo_requerido:Debe ser un número positivo"),

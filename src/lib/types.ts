@@ -147,6 +147,7 @@ export interface Recipiente {
   diasEsperadosIncubacion: number;
   fechaInicioFructificacion?: string;
   diasEsperadosFructificacion?: number;
+  invernaderoId?: string | null;
   estado: RecipienteEstado;
   motivoPerdida?: string;
   oleadas: Oleada[];

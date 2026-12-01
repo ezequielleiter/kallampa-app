@@ -81,7 +81,11 @@
       "dias": "Días",
       "acciones": "Acciones",
       "pasarAFructificacion": "Pasar a fructificación",
-      "clonar": "Clonar"
+      "clonar": "Clonar",
+      "invernadero": "Invernadero",
+      "sinInvernadero": "Sin invernadero",
+      "invernaderoDe": "Invernadero de {codigo}",
+      "errorInvernadero": "No se pudo guardar el invernadero"
     },
     "fructificarSheet": {
       "title": "Pasar a fructificación",

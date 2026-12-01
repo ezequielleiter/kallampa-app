@@ -136,7 +136,7 @@ export default function BatchDetailPage() {
               onChanged={cargar}
             />
 
-            <FructificacionSection recipientes={recipientes} />
+            <FructificacionSection recipientes={recipientes} onChanged={cargar} />
 
             <CosechaSection recipientes={recipientes} onChanged={cargar} />
           </>
