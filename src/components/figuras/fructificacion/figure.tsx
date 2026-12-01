@@ -44,7 +44,7 @@ export function FiguraInvernadero({ arte, estado, nombre, tachos = [] }: { model
   return (
     <div className="iso fr-tarjeta">
       <Plate fig={t("fig")} title={nombre} caption={t("pista")} readout={<span aria-live="polite">{lectura}</span>}>
-        <FructificacionVivo arte={arte} estado={estado} label={`${nombre}: ${lectura}${conTachos}`} carteles={carteles} zoom={{ acercar: t("zoom.acercar"), alejar: t("zoom.alejar"), restablecer: t("zoom.restablecer") }} />
+        <FructificacionVivo arte={arte} estado={estado} label={`${nombre}: ${lectura}${conTachos}`} carteles={carteles} />
       </Plate>
     </div>
   );

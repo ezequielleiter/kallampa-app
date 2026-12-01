@@ -683,7 +683,7 @@
         "sinInflux": "Este invernadero no tiene equipos vinculados a InfluxDB."
       },
       "figura": {
-        "pista": "Pasá el mouse o tocá los aparatos y los tachos; pellizcá o usá los botones para hacer zoom. En vivo por MQTT; si no, cada minuto.",
+        "pista": "Pasá el mouse o tocá los aparatos y los tachos; con la rueda acercás y arrastrando te movés. En vivo por MQTT; si no, cada minuto.",
         "lectura": "Humidificador {hum} · Extractor {ext} · {temp} °C · {humedad} %",
         "sinDatos": "Sin datos en vivo del equipo",
         "prendido": "prendido",
@@ -700,11 +700,6 @@
           "tacho": "{hongo}\n{codigo}",
           "sinDato": "sin datos",
           "sensorNombre": "Sensor"
-        },
-        "zoom": {
-          "acercar": "Acercar",
-          "alejar": "Alejar",
-          "restablecer": "Ver entero"
         }
       }
     }

@@ -39,14 +39,6 @@
   inset: 0;
   transform-origin: 0 0;
 }
-.fructificacion .fr-zoom {
-  position: absolute;
-  right: 6px;
-  bottom: 6px;
-  z-index: 2;
-  display: flex;
-  gap: 4px;
-}
 /* El hover lo resuelve la capa de atras (aparatos y tachos); lo de adelante deja pasar el puntero. */
 .fructificacion .fr-capa + .fr-capa {
   pointer-events: none;

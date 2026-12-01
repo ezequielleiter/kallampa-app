@@ -683,7 +683,7 @@
         "sinInflux": "This greenhouse has no devices linked to InfluxDB."
       },
       "figura": {
-        "pista": "Hover or tap the devices and buckets; pinch or use the buttons to zoom. Live over MQTT; otherwise every minute.",
+        "pista": "Hover or tap the devices and buckets; scroll to zoom and drag to move. Live over MQTT; otherwise every minute.",
         "lectura": "Humidifier {hum} · Extractor {ext} · {temp} °C · {humedad} %",
         "sinDatos": "No live data from the device",
         "prendido": "on",
@@ -700,11 +700,6 @@
           "tacho": "{hongo}\n{codigo}",
           "sinDato": "no data",
           "sensorNombre": "Sensor"
-        },
-        "zoom": {
-          "acercar": "Zoom in",
-          "alejar": "Zoom out",
-          "restablecer": "Fit"
         }
       }
     }

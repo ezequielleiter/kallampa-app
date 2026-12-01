@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowCounterClockwiseIcon, MagnifyingGlassMinusIcon, MagnifyingGlassPlusIcon } from "@phosphor-icons/react";
-import { Button } from "@/components/ui/button";
 import { glCamera, glLayer } from "@/components/iso/gl.mjs";
 import { useInView, useStillness } from "@/components/iso/react/live";
 import type { ArteFigura } from "../tipos";
@@ -48,17 +46,10 @@ export interface Carteles {
   tachos: string[];
 }
 
-/** Textos de los botones de zoom. */
-export interface TextosZoom {
-  acercar: string;
-  alejar: string;
-  restablecer: string;
-}
+/** Zoom por pixel de rueda: una muesca (~100 px) acerca ~16 %. */
+const ZOOM_RUEDA = 0.0015;
 
-/** Cada clic en +/− multiplica o divide el zoom por esto. */
-const PASO_ZOOM = 1.5;
-
-export function FructificacionVivo({ arte, estado, label, carteles, zoom }: { arte: ArteFigura; estado: EstadoFigura; label: string; carteles: Carteles; zoom: TextosZoom }) {
+export function FructificacionVivo({ arte, estado, label, carteles }: { arte: ArteFigura; estado: EstadoFigura; label: string; carteles: Carteles }) {
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const atras = useRef<SVGSVGElement>(null);
@@ -81,21 +72,19 @@ export function FructificacionVivo({ arte, estado, label, carteles, zoom }: { ar
     if (lienzo.current) lienzo.current.style.transform = `translate(${v.x}px, ${v.y}px) scale(${v.s})`;
     if (stage.current) stage.current.toggleAttribute("data-zoom", v.s > 1);
   };
-  const tam = () => [stage.current?.clientWidth ?? 1, stage.current?.clientHeight ?? 1] as const;
-  const zoomBoton = (factor: number) => {
-    const [w, h] = tam();
-    aplicar(zoomEn(vista.current, factor, w / 2, h / 2, w, h));
-  };
-
-  // Pellizco del trackpad (llega como rueda con ctrl). La rueda sola sigue scrolleando la pagina.
+  // Zoom con la rueda (y el pellizco del trackpad, que llega como rueda con ctrl) alrededor del puntero.
+  // Alejando sin zoom no hay nada que hacer: la rueda sigue scrolleando la pagina.
   useEffect(() => {
     const s = stage.current;
     if (!s) return;
     const rueda = (e: WheelEvent) => {
-      if (!e.ctrlKey) return;
+      if (e.deltaY > 0 && vista.current.s <= 1) return;
       e.preventDefault();
       const caja = s.getBoundingClientRect();
-      aplicar(zoomEn(vista.current, Math.exp(-e.deltaY * 0.01), e.clientX - caja.left, e.clientY - caja.top, caja.width, caja.height));
+      // deltaMode 1 = lineas (Firefox con mouse): ~16 px cada una. El pellizco del trackpad trae deltas chicos.
+      const dy = e.deltaY * (e.deltaMode === 1 ? 16 : 1) * (e.ctrlKey ? 6 : 1);
+      aplicar(zoomEn(vista.current, Math.exp(-dy * ZOOM_RUEDA), e.clientX - caja.left, e.clientY - caja.top, caja.width, caja.height));
+      setCartel(null);
     };
     s.addEventListener("wheel", rueda, { passive: false });
     return () => s.removeEventListener("wheel", rueda);
@@ -269,17 +258,6 @@ export function FructificacionVivo({ arte, estado, label, carteles, zoom }: { ar
       />
       <canvas ref={canvas} className="fr-capa fr-gl" aria-hidden="true" />
       <svg className="iso-svg fr-capa" viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false" dangerouslySetInnerHTML={{ __html: arte.adelante }} />
-      </div>
-      <div className="fr-zoom" onPointerDown={(e) => e.stopPropagation()}>
-        <Button type="button" variant="outline" size="icon-sm" aria-label={zoom.acercar} title={zoom.acercar} onClick={() => zoomBoton(PASO_ZOOM)}>
-          <MagnifyingGlassPlusIcon />
-        </Button>
-        <Button type="button" variant="outline" size="icon-sm" aria-label={zoom.alejar} title={zoom.alejar} onClick={() => zoomBoton(1 / PASO_ZOOM)}>
-          <MagnifyingGlassMinusIcon />
-        </Button>
-        <Button type="button" variant="outline" size="icon-sm" aria-label={zoom.restablecer} title={zoom.restablecer} onClick={() => aplicar(VISTA_INICIAL)}>
-          <ArrowCounterClockwiseIcon />
-        </Button>
       </div>
       {cartel && (
         <div
