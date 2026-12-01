@@ -212,7 +212,7 @@ describe("GET /api/recipientes", () => {
 });
 
 describe("GET /api/recipientes?invernaderoId=", () => {
-  it("devuelve solo los que fructifican en ese invernadero, con el numeroLote", async () => {
+  it("devuelve solo los que fructifican en ese invernadero, con el lote y su hongo", async () => {
     const { PATCH } = await import("./[id]/route");
     const inv = await makeInvernadero({ userId: user._id, headers });
     const { batch, recipiente } = await makeBatchConRecipiente({ userId: user._id, headers });
@@ -225,6 +225,7 @@ describe("GET /api/recipientes?invernaderoId=", () => {
     expect(json.data).toHaveLength(1);
     expect(json.data[0]._id).toBe(recipiente._id);
     expect(json.data[0].batchId.numeroLote).toBe(batch.numeroLote);
+    expect(json.data[0].batchId.fungusTypeId.nombre).toEqual(expect.any(String));
 
     const roto = await callRoute(GET, { headers, searchParams: { invernaderoId: "x" } });
     expect(roto.json.data).toEqual([]);

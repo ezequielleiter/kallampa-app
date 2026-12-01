@@ -39,8 +39,8 @@ export function MonitoreoInvernadero({ arte }: { arte: Partial<Record<ModeloInve
       )
     );
     // Tachos que fructifican aca (los dibuja la figura); si falla, la figura queda sin tachos.
-    apiFetch<{ numeroSeguimiento: string; batchId: { numeroLote: string } | null }[]>(`/api/recipientes?invernaderoId=${id}`).then(
-      (rs) => vigente && setTachos(rs.map((r) => ({ lote: r.batchId?.numeroLote ?? "—", codigo: r.numeroSeguimiento }))),
+    apiFetch<{ numeroSeguimiento: string; batchId: { fungusTypeId: { nombre: string } | null } | null }[]>(`/api/recipientes?invernaderoId=${id}`).then(
+      (rs) => vigente && setTachos(rs.map((r) => ({ hongo: r.batchId?.fungusTypeId?.nombre ?? "—", codigo: r.numeroSeguimiento }))),
       () => {}
     );
     return () => {

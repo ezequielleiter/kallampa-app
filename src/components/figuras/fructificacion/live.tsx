@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ArrowCounterClockwiseIcon, MagnifyingGlassMinusIcon, MagnifyingGlassPlusIcon } from "@phosphor-icons/react";
+import { Button } from "@/components/ui/button";
 import { glCamera, glLayer } from "@/components/iso/gl.mjs";
 import { useInView, useStillness } from "@/components/iso/react/live";
 import type { ArteFigura } from "../tipos";
 import { largoNiebla, type EstadoFigura } from "./model";
 import { FRAGMENT, UNIFORMS } from "./shader";
 import { P } from "./view";
+import { VISTA_INICIAL, mover, zoomEn, type Vista } from "./zoom";
 
 /** La niebla sale a ~0,5 m/s; el aire del conducto, mas rapido. */
 const V_NIEBLA = 50;
@@ -45,7 +48,17 @@ export interface Carteles {
   tachos: string[];
 }
 
-export function FructificacionVivo({ arte, estado, label, carteles }: { arte: ArteFigura; estado: EstadoFigura; label: string; carteles: Carteles }) {
+/** Textos de los botones de zoom. */
+export interface TextosZoom {
+  acercar: string;
+  alejar: string;
+  restablecer: string;
+}
+
+/** Cada clic en +/− multiplica o divide el zoom por esto. */
+const PASO_ZOOM = 1.5;
+
+export function FructificacionVivo({ arte, estado, label, carteles, zoom }: { arte: ArteFigura; estado: EstadoFigura; label: string; carteles: Carteles; zoom: TextosZoom }) {
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const atras = useRef<SVGSVGElement>(null);
@@ -58,6 +71,61 @@ export function FructificacionVivo({ arte, estado, label, carteles }: { arte: Ar
   const despertar = useRef<() => void>(() => {});
   const [cartel, setCartel] = useState<{ texto: string; x: number; y: number; corrida: string } | null>(null);
   const cantidadTachos = carteles.tachos.length;
+  const lienzo = useRef<HTMLDivElement>(null);
+  const vista = useRef<Vista>(VISTA_INICIAL);
+  /** Punteros apretados (mouse o dedos), para arrastrar y pellizcar. */
+  const punteros = useRef(new Map<number, { x: number; y: number }>());
+
+  const aplicar = (v: Vista) => {
+    vista.current = v;
+    if (lienzo.current) lienzo.current.style.transform = `translate(${v.x}px, ${v.y}px) scale(${v.s})`;
+    if (stage.current) stage.current.toggleAttribute("data-zoom", v.s > 1);
+  };
+  const tam = () => [stage.current?.clientWidth ?? 1, stage.current?.clientHeight ?? 1] as const;
+  const zoomBoton = (factor: number) => {
+    const [w, h] = tam();
+    aplicar(zoomEn(vista.current, factor, w / 2, h / 2, w, h));
+  };
+
+  // Pellizco del trackpad (llega como rueda con ctrl). La rueda sola sigue scrolleando la pagina.
+  useEffect(() => {
+    const s = stage.current;
+    if (!s) return;
+    const rueda = (e: WheelEvent) => {
+      if (!e.ctrlKey) return;
+      e.preventDefault();
+      const caja = s.getBoundingClientRect();
+      aplicar(zoomEn(vista.current, Math.exp(-e.deltaY * 0.01), e.clientX - caja.left, e.clientY - caja.top, caja.width, caja.height));
+    };
+    s.addEventListener("wheel", rueda, { passive: false });
+    return () => s.removeEventListener("wheel", rueda);
+  }, []);
+
+  const apretar = (e: React.PointerEvent) => {
+    punteros.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    mostrarCartel(e);
+  };
+  const soltar = (e: React.PointerEvent) => punteros.current.delete(e.pointerId);
+  const moverPuntero = (e: React.PointerEvent) => {
+    const ps = punteros.current;
+    const antes = ps.get(e.pointerId);
+    if (!antes) return mostrarCartel(e);
+    const caja = stage.current?.getBoundingClientRect();
+    if (!caja) return;
+    if (ps.size >= 2) {
+      // Pellizco: zoom por el cambio de distancia entre los dos dedos, alrededor del punto medio.
+      const otro = [...ps.entries()].find(([id]) => id !== e.pointerId)?.[1];
+      if (!otro) return;
+      const d0 = Math.hypot(antes.x - otro.x, antes.y - otro.y);
+      const d1 = Math.hypot(e.clientX - otro.x, e.clientY - otro.y);
+      if (d0 > 0) aplicar(zoomEn(vista.current, d1 / d0, (e.clientX + otro.x) / 2 - caja.left, (e.clientY + otro.y) / 2 - caja.top, caja.width, caja.height));
+      setCartel(null);
+    } else if (vista.current.s > 1) {
+      aplicar(mover(vista.current, e.clientX - antes.x, e.clientY - antes.y, caja.width, caja.height));
+      setCartel(null);
+    }
+    ps.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  };
 
   // Los tachos estan dibujados en todos los lugares; se ven los primeros `cantidadTachos`.
   useEffect(() => {
@@ -180,10 +248,16 @@ export function FructificacionVivo({ arte, estado, label, carteles }: { arte: Ar
       style={{ position: "relative", aspectRatio: `${width} / ${height}` }}
       data-niebla={estado.humidificador ? "" : undefined}
       data-aire={estado.extractor ? "" : undefined}
-      onPointerMove={mostrarCartel}
-      onPointerDown={mostrarCartel}
-      onPointerLeave={() => setCartel(null)}
+      onPointerMove={moverPuntero}
+      onPointerDown={apretar}
+      onPointerUp={soltar}
+      onPointerCancel={soltar}
+      onPointerLeave={(e) => {
+        soltar(e);
+        setCartel(null);
+      }}
     >
+      <div ref={lienzo} className="fr-lienzo">
       <svg
         ref={atras}
         className="iso-svg fr-capa"
@@ -195,6 +269,18 @@ export function FructificacionVivo({ arte, estado, label, carteles }: { arte: Ar
       />
       <canvas ref={canvas} className="fr-capa fr-gl" aria-hidden="true" />
       <svg className="iso-svg fr-capa" viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false" dangerouslySetInnerHTML={{ __html: arte.adelante }} />
+      </div>
+      <div className="fr-zoom" onPointerDown={(e) => e.stopPropagation()}>
+        <Button type="button" variant="outline" size="icon-sm" aria-label={zoom.acercar} title={zoom.acercar} onClick={() => zoomBoton(PASO_ZOOM)}>
+          <MagnifyingGlassPlusIcon />
+        </Button>
+        <Button type="button" variant="outline" size="icon-sm" aria-label={zoom.alejar} title={zoom.alejar} onClick={() => zoomBoton(1 / PASO_ZOOM)}>
+          <MagnifyingGlassMinusIcon />
+        </Button>
+        <Button type="button" variant="outline" size="icon-sm" aria-label={zoom.restablecer} title={zoom.restablecer} onClick={() => aplicar(VISTA_INICIAL)}>
+          <ArrowCounterClockwiseIcon />
+        </Button>
+      </div>
       {cartel && (
         <div
           className="fr-cartel"

@@ -11,7 +11,8 @@ import "./fructificacion.css";
 
 /** Tacho que fructifica en el invernadero. */
 export interface TachoFigura {
-  lote: string;
+  /** Nombre del tipo de hongo del lote (p. ej. "Reishi"). */
+  hongo: string;
   codigo: string;
 }
 
@@ -37,13 +38,13 @@ export function FiguraInvernadero({ arte, estado, nombre, tachos = [] }: { model
           ? `${t("cartel.sensorNombre")} · ${t("cartel.sinDato")}`
           : t("cartel.sensor", { temp: num(estado.temperatura), humedad: num(estado.humedad) }),
     },
-    tachos: tachos.map((x) => t("cartel.tacho", { lote: x.lote, codigo: x.codigo })),
+    tachos: tachos.map((x) => t("cartel.tacho", { hongo: x.hongo, codigo: x.codigo })),
   };
-  const conTachos = tachos.length ? ` · ${t("tachos", { n: tachos.length, lotes: [...new Set(tachos.map((x) => x.lote))].join(", ") })}` : "";
+  const conTachos = tachos.length ? ` · ${t("tachos", { n: tachos.length, hongos: [...new Set(tachos.map((x) => x.hongo))].join(", ") })}` : "";
   return (
     <div className="iso fr-tarjeta">
       <Plate fig={t("fig")} title={nombre} caption={t("pista")} readout={<span aria-live="polite">{lectura}</span>}>
-        <FructificacionVivo arte={arte} estado={estado} label={`${nombre}: ${lectura}${conTachos}`} carteles={carteles} />
+        <FructificacionVivo arte={arte} estado={estado} label={`${nombre}: ${lectura}${conTachos}`} carteles={carteles} zoom={{ acercar: t("zoom.acercar"), alejar: t("zoom.alejar"), restablecer: t("zoom.restablecer") }} />
       </Plate>
     </div>
   );

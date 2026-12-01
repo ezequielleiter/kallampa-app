@@ -683,23 +683,28 @@
         "sinInflux": "Este invernadero no tiene equipos vinculados a InfluxDB."
       },
       "figura": {
-        "pista": "Pasá el mouse o tocá los aparatos y los tachos. En vivo por MQTT; si no, cada minuto.",
+        "pista": "Pasá el mouse o tocá los aparatos y los tachos; pellizcá o usá los botones para hacer zoom. En vivo por MQTT; si no, cada minuto.",
         "lectura": "Humidificador {hum} · Extractor {ext} · {temp} °C · {humedad} %",
         "sinDatos": "Sin datos en vivo del equipo",
         "prendido": "prendido",
         "apagado": "apagado",
         "sinDato": "—",
         "fig": "Fig 01",
-        "tachos": "{n, plural, one {# tacho} other {# tachos}} (lotes {lotes})",
+        "tachos": "{n, plural, one {# tacho} other {# tachos}} ({hongos})",
         "cartel": {
           "humidificador": "Humidificador · {estado}",
           "aguaBaja": "⚠ Poca agua en el depósito",
           "extractor": "Extractor · {estado}",
           "sensor": "Sensor · {temp} °C · {humedad} %",
           "sensorFalla": "Sensor · ⚠ falla de lectura",
-          "tacho": "Lote {lote}\n{codigo}",
+          "tacho": "{hongo}\n{codigo}",
           "sinDato": "sin datos",
           "sensorNombre": "Sensor"
+        },
+        "zoom": {
+          "acercar": "Acercar",
+          "alejar": "Alejar",
+          "restablecer": "Ver entero"
         }
       }
     }

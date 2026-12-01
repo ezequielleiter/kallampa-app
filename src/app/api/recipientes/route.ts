@@ -9,7 +9,7 @@ import { ok, fail, handleApiError, badRequest } from "@/lib/api-utils";
 import { requireAuth } from "@/lib/api-auth";
 import { createRecipienteSchema } from "@/lib/validations/recipiente.schema";
 
-// GET /api/recipientes?batchId=  |  ?invernaderoId= (los que fructifican ahi, con el numeroLote del lote)
+// GET /api/recipientes?batchId=  |  ?invernaderoId= (los que fructifican ahi, con el lote y su hongo)
 export async function GET(req: NextRequest) {
   try {
     const { userId } = await requireAuth(req);
@@ -26,8 +26,10 @@ export async function GET(req: NextRequest) {
     }
 
     const consulta = Recipiente.find(filter).populate("tipoSustratoId").sort({ numeroSeguimiento: 1 });
-    // Para la figura del invernadero: el tacho se identifica por su lote.
-    if (invernaderoId) consulta.populate("batchId", "numeroLote");
+    // Para la figura del invernadero: el tacho se muestra por el hongo de su lote.
+    if (invernaderoId) {
+      consulta.populate({ path: "batchId", select: "numeroLote fungusTypeId", populate: { path: "fungusTypeId", select: "nombre" } });
+    }
     const recipientes = await consulta.lean();
 
     return ok(recipientes);
