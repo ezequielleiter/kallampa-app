@@ -683,13 +683,24 @@
         "sinInflux": "This greenhouse has no devices linked to InfluxDB."
       },
       "figura": {
-        "pista": "Live every 3 s when the device is on your network; otherwise every minute.",
+        "pista": "Hover or tap the devices and the buckets. Live over MQTT; otherwise every minute.",
         "lectura": "Humidifier {hum} · Extractor {ext} · {temp} °C · {humedad} %",
         "sinDatos": "No live data from the device",
         "prendido": "on",
         "apagado": "off",
         "sinDato": "—",
-        "fig": "Fig 01"
+        "fig": "Fig 01",
+        "tachos": "{n, plural, one {# bucket} other {# buckets}} (batches {lotes})",
+        "cartel": {
+          "humidificador": "Humidifier · {estado}",
+          "aguaBaja": "⚠ Low water in the tank",
+          "extractor": "Extractor · {estado}",
+          "sensor": "Sensor · {temp} °C · {humedad} %",
+          "sensorFalla": "Sensor · ⚠ reading failure",
+          "tacho": "Batch {lote}\n{codigo}",
+          "sinDato": "no data",
+          "sensorNombre": "Sensor"
+        }
       }
     }
   }

@@ -9,7 +9,13 @@ import { FructificacionVivo } from "./live";
 import "@/components/iso/iso.css";
 import "./fructificacion.css";
 
-export function FiguraInvernadero({ arte, estado, nombre }: { modelo?: ModeloInvernadero | null; arte: ArteFigura | undefined; estado: EstadoFigura; nombre: string }) {
+/** Tacho que fructifica en el invernadero. */
+export interface TachoFigura {
+  lote: string;
+  codigo: string;
+}
+
+export function FiguraInvernadero({ arte, estado, nombre, tachos = [] }: { modelo?: ModeloInvernadero | null; arte: ArteFigura | undefined; estado: EstadoFigura; nombre: string; tachos?: TachoFigura[] }) {
   const t = useTranslations("pages.monitoreo.figura");
   // El registro del servidor solo trae arte para los modelos que tienen figura.
   if (!arte) return null;
@@ -20,10 +26,24 @@ export function FiguraInvernadero({ arte, estado, nombre }: { modelo?: ModeloInv
   const lectura = sinNada
     ? t("sinDatos")
     : t("lectura", { hum: aparato(estado.humidificador), ext: aparato(estado.extractor), temp: num(estado.temperatura), humedad: num(estado.humedad) });
+  const enCartel = (on: boolean | null) => (on === null ? t("cartel.sinDato") : aparato(on));
+  const carteles = {
+    aparatos: {
+      humidificador: [t("cartel.humidificador", { estado: enCartel(estado.humidificador) }), estado.aguaBaja && t("cartel.aguaBaja")].filter(Boolean).join("\n"),
+      extractor: t("cartel.extractor", { estado: enCartel(estado.extractor) }),
+      sensor: estado.sensorFalla
+        ? t("cartel.sensorFalla")
+        : estado.temperatura === null && estado.humedad === null
+          ? `${t("cartel.sensorNombre")} · ${t("cartel.sinDato")}`
+          : t("cartel.sensor", { temp: num(estado.temperatura), humedad: num(estado.humedad) }),
+    },
+    tachos: tachos.map((x) => t("cartel.tacho", { lote: x.lote, codigo: x.codigo })),
+  };
+  const conTachos = tachos.length ? ` · ${t("tachos", { n: tachos.length, lotes: [...new Set(tachos.map((x) => x.lote))].join(", ") })}` : "";
   return (
     <div className="iso fr-tarjeta">
       <Plate fig={t("fig")} title={nombre} caption={t("pista")} readout={<span aria-live="polite">{lectura}</span>}>
-        <FructificacionVivo arte={arte} estado={estado} label={`${nombre}: ${lectura}`} />
+        <FructificacionVivo arte={arte} estado={estado} label={`${nombre}: ${lectura}${conTachos}`} carteles={carteles} />
       </Plate>
     </div>
   );

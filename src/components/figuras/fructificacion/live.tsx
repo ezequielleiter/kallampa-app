@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { glCamera, glLayer } from "@/components/iso/gl.mjs";
 import { useInView, useStillness } from "@/components/iso/react/live";
 import type { ArteFigura } from "../tipos";
@@ -39,7 +39,13 @@ function avanzar(c: Chorro, prendido: boolean, v: number, largo: number, dt: num
   return c.cabeza > 0 || c.nivel > 0.002;
 }
 
-export function FructificacionVivo({ arte, estado, label }: { arte: ArteFigura; estado: EstadoFigura; label: string }) {
+/** Lo que dice el cartel de cada aparato (`data-info`) y de cada tacho visible (por orden de lugar). */
+export interface Carteles {
+  aparatos: Record<string, string>;
+  tachos: string[];
+}
+
+export function FructificacionVivo({ arte, estado, label, carteles }: { arte: ArteFigura; estado: EstadoFigura; label: string; carteles: Carteles }) {
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const atras = useRef<SVGSVGElement>(null);
@@ -50,6 +56,27 @@ export function FructificacionVivo({ arte, estado, label }: { arte: ArteFigura; 
   const sim = useRef({ niebla: { cola: 0, cabeza: 0, nivel: 0 } as Chorro, aire: { cola: 0, cabeza: 0, nivel: 0 } as Chorro, vueltas: 0, angulo: 0, reloj: 0 });
   const capa = useRef<ReturnType<typeof glLayer>>(null);
   const despertar = useRef<() => void>(() => {});
+  const [cartel, setCartel] = useState<{ texto: string; x: number; y: number; corrida: string } | null>(null);
+  const cantidadTachos = carteles.tachos.length;
+
+  // Los tachos estan dibujados en todos los lugares; se ven los primeros `cantidadTachos`.
+  useEffect(() => {
+    atras.current?.querySelectorAll<SVGGElement>("[data-tacho]").forEach((g) => {
+      if (Number(g.dataset.tacho) < cantidadTachos) g.removeAttribute("display");
+      else g.setAttribute("display", "none");
+    });
+  }, [cantidadTachos]);
+
+  const mostrarCartel = (e: React.PointerEvent) => {
+    const pieza = (e.target as Element).closest<SVGElement>("[data-info],[data-tacho]");
+    const texto = pieza?.dataset.info ? carteles.aparatos[pieza.dataset.info] : pieza ? carteles.tachos[Number(pieza.dataset.tacho)] : undefined;
+    const caja = stage.current?.getBoundingClientRect();
+    if (!texto || !caja) return setCartel(null);
+    const x = e.clientX - caja.left;
+    // Arriba del puntero; cerca de un borde se corre para no salirse de la figura.
+    const corrida = x < 120 ? "-10%" : x > caja.width - 120 ? "-90%" : "-50%";
+    setCartel({ texto, x, y: e.clientY - caja.top, corrida });
+  };
 
   useEffect(() => {
     meta.current = estado;
@@ -153,6 +180,9 @@ export function FructificacionVivo({ arte, estado, label }: { arte: ArteFigura; 
       style={{ position: "relative", aspectRatio: `${width} / ${height}` }}
       data-niebla={estado.humidificador ? "" : undefined}
       data-aire={estado.extractor ? "" : undefined}
+      onPointerMove={mostrarCartel}
+      onPointerDown={mostrarCartel}
+      onPointerLeave={() => setCartel(null)}
     >
       <svg
         ref={atras}
@@ -165,6 +195,15 @@ export function FructificacionVivo({ arte, estado, label }: { arte: ArteFigura; 
       />
       <canvas ref={canvas} className="fr-capa fr-gl" aria-hidden="true" />
       <svg className="iso-svg fr-capa" viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false" dangerouslySetInnerHTML={{ __html: arte.adelante }} />
+      {cartel && (
+        <div
+          className="fr-cartel"
+          role="tooltip"
+          style={{ left: cartel.x, top: cartel.y, translate: `${cartel.corrida} calc(-100% - 12px)` }}
+        >
+          {cartel.texto}
+        </div>
+      )}
     </div>
   );
 }

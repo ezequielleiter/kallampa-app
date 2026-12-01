@@ -1,4 +1,5 @@
 import type { NextRequest } from "next/server";
+import { isValidObjectId } from "mongoose";
 import dbConnect from "@/lib/mongodb";
 import Batch from "@/models/Batch";
 import Jar from "@/models/Jar";
@@ -8,21 +9,26 @@ import { ok, fail, handleApiError, badRequest } from "@/lib/api-utils";
 import { requireAuth } from "@/lib/api-auth";
 import { createRecipienteSchema } from "@/lib/validations/recipiente.schema";
 
-// GET /api/recipientes?batchId=
+// GET /api/recipientes?batchId=  |  ?invernaderoId= (los que fructifican ahi, con el numeroLote del lote)
 export async function GET(req: NextRequest) {
   try {
     const { userId } = await requireAuth(req);
     await dbConnect();
     const { searchParams } = new URL(req.url);
     const batchId = searchParams.get("batchId");
+    const invernaderoId = searchParams.get("invernaderoId");
 
     const filter: Record<string, unknown> = { userId };
     if (batchId) filter.batchId = batchId;
+    if (invernaderoId) {
+      if (!isValidObjectId(invernaderoId)) return ok([]);
+      Object.assign(filter, { invernaderoId, estado: "fructificando" });
+    }
 
-    const recipientes = await Recipiente.find(filter)
-      .populate("tipoSustratoId")
-      .sort({ numeroSeguimiento: 1 })
-      .lean();
+    const consulta = Recipiente.find(filter).populate("tipoSustratoId").sort({ numeroSeguimiento: 1 });
+    // Para la figura del invernadero: el tacho se identifica por su lote.
+    if (invernaderoId) consulta.populate("batchId", "numeroLote");
+    const recipientes = await consulta.lean();
 
     return ok(recipientes);
   } catch (err) {

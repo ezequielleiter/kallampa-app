@@ -29,8 +29,25 @@ export const ARCOS = [0, 65, 130, 195];
 export const ESTANTE_PROF = 45;
 export const ESTANTES = {
   izquierda: { x0: 0, x1: ESTANTE_PROF, niveles: [48, 95] },
-  derecha: { x0: ANCHO - ESTANTE_PROF, x1: ANCHO, niveles: [50, 80, 110] },
+  derecha: { x0: ANCHO - ESTANTE_PROF, x1: ANCHO, niveles: [48, 95] },
 };
+/** Tacho de fructificacion (balde de ~10 L): radio abajo y arriba, alto y labio. */
+export const TACHO = { r0: 9.5, r1: 11, alto: 24, labio: 0.6 };
+
+/**
+ * Lugares para tachos: dos por tramo de estante, centrados en la profundidad.
+ * Se llenan primero los de adelante y abajo (los que mas se ven).
+ */
+export const LUGARES: P3[] = [ESTANTES.izquierda, ESTANTES.derecha]
+  .flatMap((lado) =>
+    lado.niveles.flatMap((z) =>
+      ARCOS.slice(0, -1).flatMap((y0, i) =>
+        [0.25, 0.75].map((f): P3 => [(lado.x0 + lado.x1) / 2, y0 + (ARCOS[i + 1] - y0) * f, z + CANO + 0.4])
+      )
+    )
+  )
+  .sort((a, b) => b[1] - a[1] || a[2] - b[2] || b[0] - a[0]);
+
 /** Malla de los estantes, 3,3 × 7,2 cm. */
 export const MALLA: [number, number] = [3.3, 7.2];
 

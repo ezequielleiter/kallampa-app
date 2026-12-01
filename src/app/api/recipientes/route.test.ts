@@ -10,6 +10,9 @@ import {
   makeRecipiente,
   makeUser,
   authHeaders,
+  makeBatchConRecipiente,
+  makeInvernadero,
+  fructificarRecipiente,
 } from "@/test-utils/api-test-helpers";
 
 let user: Awaited<ReturnType<typeof makeUser>>;
@@ -205,5 +208,25 @@ describe("GET /api/recipientes", () => {
     expect(status).toBe(200);
     expect(json.data).toHaveLength(1);
     expect(json.data[0].tipoSustratoId).toHaveProperty("nombre");
+  });
+});
+
+describe("GET /api/recipientes?invernaderoId=", () => {
+  it("devuelve solo los que fructifican en ese invernadero, con el numeroLote", async () => {
+    const { PATCH } = await import("./[id]/route");
+    const inv = await makeInvernadero({ userId: user._id, headers });
+    const { batch, recipiente } = await makeBatchConRecipiente({ userId: user._id, headers });
+    const { recipiente: otro } = await makeBatchConRecipiente({ userId: user._id, headers });
+    for (const r of [recipiente, otro]) await fructificarRecipiente(r._id, { userId: user._id, headers });
+    await callRoute(PATCH, { method: "PATCH", headers, params: { id: recipiente._id }, body: { invernaderoId: inv._id } });
+
+    const { status, json } = await callRoute(GET, { headers, searchParams: { invernaderoId: inv._id } });
+    expect(status).toBe(200);
+    expect(json.data).toHaveLength(1);
+    expect(json.data[0]._id).toBe(recipiente._id);
+    expect(json.data[0].batchId.numeroLote).toBe(batch.numeroLote);
+
+    const roto = await callRoute(GET, { headers, searchParams: { invernaderoId: "x" } });
+    expect(roto.json.data).toEqual([]);
   });
 });

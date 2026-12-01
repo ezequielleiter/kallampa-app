@@ -25,14 +25,20 @@ const equipo = (over: Partial<EquipoResumen> = {}): EquipoResumen => ({
 describe("estadoFigura", () => {
   it("sin equipo no hay ningun dato", () => {
     expect(estadoFigura(null, false)).toEqual({
-      humidificador: null, extractor: null, temperatura: null, humedad: null, fueraTemp: null, fueraHum: null,
+      humidificador: null, extractor: null, temperatura: null, humedad: null, fueraTemp: null, fueraHum: null, aguaBaja: false, sensorFalla: false,
     });
   });
 
   it("conectado toma los aparatos y el clima del ultimo estado", () => {
     expect(estadoFigura(equipo(), false)).toEqual({
-      humidificador: true, extractor: false, temperatura: 23.5, humedad: 86, fueraTemp: null, fueraHum: null,
+      humidificador: true, extractor: false, temperatura: 23.5, humedad: 86, fueraTemp: null, fueraHum: null, aguaBaja: false, sensorFalla: false,
     });
+  });
+
+  it("las alarmas de agua y sensor solo valen con dato vigente", () => {
+    const alarmas = ["agua_vacia", "sensor_falla"] as EquipoResumen["alarmas"];
+    expect(estadoFigura(equipo({ alarmas }), false)).toMatchObject({ aguaBaja: true, sensorFalla: true });
+    expect(estadoFigura(equipo({ alarmas, conexion: "desconectado" }), false)).toMatchObject({ aguaBaja: false, sensorFalla: false });
   });
 
   it("desconectado o sin datos no inventa aparatos prendidos", () => {

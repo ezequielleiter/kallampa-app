@@ -27,6 +27,8 @@ import {
   PISO,
   PLASTICO,
   SENSOR,
+  TACHO,
+  LUGARES,
   TURBINA,
   WIDTH,
 } from "./view";
@@ -43,8 +45,17 @@ const path = (points: P3[], closed = false) => k.pathOf(points.map(at), closed);
 const R = A.recorder(P);
 const record = R.solid;
 
+/** Aparato al que pertenecen las piezas que se ponen ahora (el hover de live.tsx dice su estado). */
+let aparato: string | null = null;
+function deAparato(nombre: string, dibujar: () => void) {
+  aparato = nombre;
+  dibujar();
+  aparato = null;
+}
+
 function put(capa: Capa, centro: P3, svg: string, shapes: unknown[], name: string, bias = 0) {
-  R.put({ at: centro, bias, svg, shapes, name: R.nameFor(name), capa });
+  const envuelto = aparato ? `<g data-info="${aparato}">${svg}</g>` : svg;
+  R.put({ at: centro, bias, svg: envuelto, shapes, name: R.nameFor(name), capa });
 }
 
 /** Caras que miran a la camara: frente, costado derecho y faldon derecho del techo. */
@@ -160,7 +171,7 @@ for (const lado of [ESTANTES.izquierda, ESTANTES.derecha]) {
 
 const H = HUMIDIFICADOR;
 const hPlan = { x: H.x, y: H.y, w: H.w, d: H.d, r: H.r };
-{
+deAparato("humidificador", () => {
   const patas = k.corners(hPlan, 4);
   const cuerpo = k.slabOf(hPlan, 1.2, H.alto - 1.2, P, 6, 0.8);
   const tapaPlan = k.insetPlan(hPlan, 1.2);
@@ -191,7 +202,7 @@ const hPlan = { x: H.x, y: H.y, w: H.w, d: H.d, r: H.r };
   // Boquilla de la niebla sobre la tapa.
   const BF = G.frameAlong([CANO_PVC.x, CANO_PVC.y, H.alto + H.tapa], [0, 0, 1]);
   put("atras", [CANO_PVC.x, CANO_PVC.y, H.alto + H.tapa + 1.5], S(G.disc(0, 3, CANO_PVC.r + 0.6, BF, P), { tone: "hi" }), [record(A.disc(BF, 0, 3, CANO_PVC.r + 0.6, { name: "humidificador.boquilla" }))], "humidificador.boquilla", 0.1);
-}
+});
 
 // --- Caños y cables -------------------------------------------------------------
 
@@ -301,6 +312,7 @@ const perfil: [number, number, number?][] = [
   [largoT - 5, T.collarin],
   [largoT, T.collarin],
 ];
+aparato = "extractor";
 /** Palas del rotor vistas por la boca, en 36 angulos de un paso de pala (5 palas = 72°). */
 export const ROTOR: string[] = Array.from({ length: 36 }, (_, i) =>
   G.spokesOf(TF, 1.6, 1.1, T.collarin - 0.9, 5, P, { phase: (i / 36) * ((Math.PI * 2) / 5), sweep: 0.55 })
@@ -360,6 +372,7 @@ const REGULADOR = { x: 84, y: 22, w: 8, d: 10, r: 1 };
     "regulador"
   );
 }
+aparato = null;
 tubo(
   "atras",
   "cable.turbina",
@@ -395,7 +408,7 @@ tubo(
 
 // --- Sensor colgado de la cumbrera ----------------------------------------------
 
-{
+deAparato("sensor", () => {
   const plan = { x: SENSOR.x - SENSOR.w / 2, y: SENSOR.y - SENSOR.d / 2, w: SENSOR.w, d: SENSOR.d, r: 0.8 };
   const frente = plan.y + plan.d;
   const ranuras = [0, 1, 2, 3].map((i) => {
@@ -403,7 +416,7 @@ tubo(
     return path([[plan.x + 1.2, frente, z], [plan.x + plan.w - 1.2, frente, z], [plan.x + plan.w - 1.2, frente, z + 0.7], [plan.x + 1.2, frente, z + 0.7]], true);
   });
   put("atras", [SENSOR.x, SENSOR.y, (SENSOR.z0 + SENSOR.z1) / 2], S(k.slabOf(plan, SENSOR.z0, SENSOR.z1 - SENSOR.z0, P, 3, 0.4), { tone: "hi" }) + Ln(ranuras.join(""), { tone: "lo" }), [record(A.slab(plan, SENSOR.z0, SENSOR.z1 - SENSOR.z0, { name: "sensor" }))], "sensor");
-}
+});
 // Alambre rigido del que cuelga (toca el caño de la cumbrera por abajo).
 tubo(
   "atras",
@@ -415,6 +428,75 @@ tubo(
   0.25,
   { tone: "mid" }
 );
+
+// --- Tachos con gírgolas -------------------------------------------------------------
+// Uno por lugar, ocultos: live.tsx muestra tantos como tachos fructifican en el
+// invernadero. Los racimos salen por agujeros del lado que mira a la camara.
+
+/** Racimos: angulo alrededor del balde (0 = +x), altura sobre la base y cuantos sombreros. */
+const RACIMOS: [number, number, number][] = [
+  [25, 14, 3],
+  [80, 6, 2],
+];
+/**
+ * Hongo de perfil: pie que sale del agujero y copa chata, como piezas
+ * separadas (juntas, el relleno las une en un cono). El pie es largo para que
+ * la copa, casi horizontal, no se meta en la pared del balde. A este tamaño
+ * va sin sombreado suave.
+ */
+const PIE = { largo: 5.4, r: 0.6 };
+const COPA: [number, number][] = [
+  [PIE.largo, 1],
+  [PIE.largo + 0.4, 2.4],
+  [PIE.largo + 0.9, 2.9],
+  [PIE.largo + 1.3, 2.3],
+  [PIE.largo + 1.5, 0],
+];
+const radioTacho = (s: number) => TACHO.r0 + ((TACHO.r1 - TACHO.r0) * s) / TACHO.alto;
+const rad = (g: number) => (g * Math.PI) / 180;
+
+LUGARES.forEach(([x, y, z], n) => {
+  const id = R.nameFor("tacho");
+  const F = G.frameAlong([x, y, z], [0, 0, 1]);
+  const perfil: [number, number][] = [
+    [0, TACHO.r0],
+    [TACHO.alto - TACHO.labio * 2, radioTacho(TACHO.alto - TACHO.labio * 2)],
+    [TACHO.alto - TACHO.labio * 2, TACHO.r1 + TACHO.labio],
+    [TACHO.alto, TACHO.r1 + TACHO.labio],
+  ];
+  // Labio arriba, una nervadura y la tapa con su borde.
+  const lineas = Ln([G.arcOf(F, 6, radioTacho(6), P)].join(""), { tone: "faint" });
+  const tapa = Ln(G.circleOf(F, TACHO.alto, TACHO.r1 - 1.2, P, 40), { tone: "lo" });
+  let svg = S(G.solidOf(perfil, F, P, { steps: 32 }), { tone: "mid", inner: lineas }) + tapa;
+  // Cada tacho gira un poco su racimo para que no se vean todos iguales.
+  const giro = ((n * 37) % 50) - 25;
+  const shapes = [record(A.solid(F, perfil, { name: id }))];
+  const hongos: { cerca: number; svg: string }[] = [];
+  for (const [grados, s, cuantos] of RACIMOS) {
+    for (let c = 0; c < cuantos; c++) {
+      // Los hongos miran hacia arriba (asi se leen de perfil), abiertos en abanico.
+      const a = rad(grados + giro + (c - (cuantos - 1) / 2) * 22);
+      const alto = s + c * 2.2 - (cuantos - 1) * 1.1;
+      const sube = rad(62 + c * 6);
+      const escala = 1 - Math.abs(c - (cuantos - 1) / 2) * 0.25;
+      const r = radioTacho(alto) - 0.3;
+      const base: P3 = [x + Math.cos(a) * r, y + Math.sin(a) * r, z + alto];
+      const dir: P3 = [Math.cos(a) * Math.cos(sube), Math.sin(a) * Math.cos(sube), Math.sin(sube)];
+      const FS = G.frameAlong(base, dir);
+      const largo = PIE.largo * escala;
+      const copa = COPA.map(([q, w]): [number, number] => [q * escala, w * escala]);
+      const hid = R.nameFor("tacho.hongo");
+      // Con la camara a 45°, mas cerca = mayor x + y (y mas alto, a igual planta).
+      hongos.push({ cerca: base[0] + base[1] + base[2] * 0.01, svg: S(G.disc(0, largo, PIE.r, FS, P, { steps: 10 }), { tone: "mid", crease: "none" }) + S(G.solidOf(copa, FS, P, { steps: 16 }), { tone: "hi", lit: true }) });
+      shapes.push(record(A.disc(FS, 0, largo, PIE.r, { name: `${hid}.pie`, owner: id })), record(A.solid(FS, copa, { name: hid, owner: id })));
+    }
+  }
+  svg += hongos
+    .sort((m, q) => m.cerca - q.cerca)
+    .map((h) => h.svg)
+    .join("");
+  put("atras", [x, y, z + TACHO.alto / 2], `<g data-tacho="${n}" display="none">${svg}</g>`, shapes, id);
+});
 
 // --- Piso, plastico y armado de capas --------------------------------------------------
 

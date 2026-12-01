@@ -11,7 +11,7 @@ import { SegmentedControl } from "@/components/kallampa/SegmentedControl";
 import { MonitoreoPanel } from "@/components/monitoreo/MonitoreoPanel";
 import { EquipoCard } from "@/components/monitoreo/vista/EquipoCard";
 import { useResumenEnVivo } from "@/components/monitoreo/vista/useResumenEnVivo";
-import { FiguraInvernadero } from "@/components/figuras/fructificacion/figure";
+import { FiguraInvernadero, type TachoFigura } from "@/components/figuras/fructificacion/figure";
 import { estadoFigura } from "@/components/figuras/fructificacion/model";
 import type { ArteFigura } from "@/components/figuras/tipos";
 import type { ModeloInvernadero } from "@/lib/invernadero-modelos";
@@ -28,6 +28,7 @@ export function MonitoreoInvernadero({ arte }: { arte: Partial<Record<ModeloInve
   const [carga, setCarga] = useState<{ data: Invernadero | null; error?: string; cargando: boolean }>({ data: null, cargando: true });
   const [elegidoManual, setElegido] = useState<string | undefined>(inicial);
   const { resumen, ahora, mqtt, vivo, enVivo } = useResumenEnVivo();
+  const [tachos, setTachos] = useState<TachoFigura[]>([]);
 
   useEffect(() => {
     let vigente = true;
@@ -36,6 +37,11 @@ export function MonitoreoInvernadero({ arte }: { arte: Partial<Record<ModeloInve
         (data) => vigente && setCarga({ data, cargando: false }),
         (err) => vigente && setCarga({ data: null, error: err instanceof Error ? err.message : undefined, cargando: false })
       )
+    );
+    // Tachos que fructifican aca (los dibuja la figura); si falla, la figura queda sin tachos.
+    apiFetch<{ numeroSeguimiento: string; batchId: { numeroLote: string } | null }[]>(`/api/recipientes?invernaderoId=${id}`).then(
+      (rs) => vigente && setTachos(rs.map((r) => ({ lote: r.batchId?.numeroLote ?? "—", codigo: r.numeroSeguimiento }))),
+      () => {}
     );
     return () => {
       vigente = false;
@@ -87,7 +93,7 @@ export function MonitoreoInvernadero({ arte }: { arte: Partial<Record<ModeloInve
             {(arteFigura || equipo) && (
               <div className={cn("grid items-start gap-3", arteFigura && "md:min-h-0 md:flex-1 md:grid-cols-[minmax(0,1fr)_minmax(20rem,24rem)]")}>
                 {arteFigura && (
-                  <FiguraInvernadero modelo={inv.modelo} arte={arteFigura} estado={estadoFigura(equipo, equipo ? enVivo(equipo.dispositivoId) : false)} nombre={inv.nombre} />
+                  <FiguraInvernadero modelo={inv.modelo} arte={arteFigura} estado={estadoFigura(equipo, equipo ? enVivo(equipo.dispositivoId) : false)} nombre={inv.nombre} tachos={tachos} />
                 )}
                 {equipo && (
                   <EquipoCard

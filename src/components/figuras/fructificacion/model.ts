@@ -8,14 +8,17 @@ export interface EstadoFigura {
   humedad: number | null;
   fueraTemp: "alta" | "baja" | null;
   fueraHum: "alta" | "baja" | null;
+  /** Alarmas vigentes del flotante (deposito del humidificador) y del sensor. */
+  aguaBaja: boolean;
+  sensorFalla: boolean;
 }
 
 /**
  * Los aparatos solo valen si el dato es vigente: el equipo respondio por la red
- * local o Influx lo ve conectado. Un "prendido" viejo no se anima.
+ * MQTT o Influx lo ve conectado. Un "prendido" viejo no se anima.
  */
 export function estadoFigura(e: EquipoResumen | null, enVivo: boolean): EstadoFigura {
-  if (!e) return { humidificador: null, extractor: null, temperatura: null, humedad: null, fueraTemp: null, fueraHum: null };
+  if (!e) return { humidificador: null, extractor: null, temperatura: null, humedad: null, fueraTemp: null, fueraHum: null, aguaBaja: false, sensorFalla: false };
   const vigente = enVivo || e.conexion === "conectado";
   return {
     humidificador: vigente ? e.aparatos.humidificador.on : null,
@@ -24,6 +27,8 @@ export function estadoFigura(e: EquipoResumen | null, enVivo: boolean): EstadoFi
     humedad: e.ahora.humedad,
     fueraTemp: e.fueraTemp,
     fueraHum: e.fueraHum,
+    aguaBaja: vigente && e.alarmas.includes("agua_vacia"),
+    sensorFalla: vigente && e.alarmas.includes("sensor_falla"),
   };
 }
 
