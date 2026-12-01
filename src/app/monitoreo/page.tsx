@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowLeftIcon, CornersInIcon, CornersOutIcon, WifiHighIcon } from "@phosphor-icons/react";
+import { ArrowLeftIcon, CornersInIcon, CornersOutIcon } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/kallampa/Logo";
 import { AlertasPanel } from "@/components/monitoreo/vista/AlertasPanel";
@@ -30,7 +30,7 @@ const visible = () => document.visibilityState === "visible";
 export default function MonitoreoPage() {
   const t = useTranslations("pages.monitoreo");
   const hace = useHace();
-  const { resumen: resumenVivo, error: resumenError, at: resumenAt, ahora, permiso, activo, conectar, vivo, enVivo } =
+  const { resumen: resumenVivo, error: resumenError, at: resumenAt, ahora, mqtt, vivo, enVivo } =
     useResumenEnVivo();
   const [gestion, setGestion] = useState<Carga<GestionResumen>>({ data: null, error: null });
   const [fullscreenOk, setFullscreenOk] = useState(false);
@@ -105,13 +105,8 @@ export default function MonitoreoPage() {
           </span>
         </div>
 
-        {!activo && permiso === "prompt" && equipos.length > 0 && (
-          <Button size="sm" onClick={conectar}>
-            <WifiHighIcon aria-hidden="true" />
-            {t("vivo.conectar")}
-          </Button>
-        )}
-        {permiso === "denied" && <p className="m-0 max-w-md text-xs text-danger-text">{t("vivo.denegado")}</p>}
+        {mqtt === "sin_config" && equipos.length > 0 && <p className="m-0 max-w-md text-xs text-text-subtle">{t("vivo.sinConfig")}</p>}
+        {mqtt === "error" && <p className="m-0 max-w-md text-xs text-danger-text">{t("vivo.error")}</p>}
 
         <div className="ml-auto flex items-center gap-3">
           <Reloj />
@@ -149,7 +144,7 @@ export default function MonitoreoPage() {
               equipo={equipo}
               invernadero={invernadero}
               ahora={ahora ?? 0}
-              vivo={activo ? (vivo[equipo.dispositivoId] ?? null) : null}
+              vivo={vivo[equipo.dispositivoId] ?? null}
             />
           ))
         )}

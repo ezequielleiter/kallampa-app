@@ -1,94 +1,70 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { parseSensors, urlSensors, type SensorsVivo } from "@/lib/monitoreo/vivo";
+import { useEffect, useState } from "react";
+import { apiFetch } from "@/lib/api-client";
+import { parseSensors, type SensorsVivo } from "@/lib/monitoreo/vivo";
 
-export type PermisoRed = "granted" | "prompt" | "denied";
-/** `sensors` null tras una falla (timeout, red, respuesta rara); `at` = ultima respuesta valida (epoch ms). */
+/** `sensors` null si el equipo esta offline; `at` = ultimo estado recibido (epoch ms). */
 export type Vivo = { sensors: SensorsVivo | null; at: number | null };
+/** sin_config = falta cargar el broker en Configuracion. */
+export type EstadoMqtt = "sin_config" | "conectando" | "conectado" | "error";
 
-// El equipo lee el sensor cada 2,5 s y atiende un pedido por vez: nunca mas de uno en vuelo ni mas seguido.
-const PAUSA_MS = 3000;
-const TIMEOUT_MS = 3000;
-
-const esperar = (ms: number, signal: AbortSignal) =>
-  new Promise<void>((res) => {
-    const id = setTimeout(res, ms);
-    signal.addEventListener("abort", () => (clearTimeout(id), res()), { once: true });
-  });
+type MqttConfig = { host: string; port: number; username: string; password: string };
 
 /**
- * Sondea `GET http://<dominio>/sensors` de cada equipo desde el navegador
- * (Local Network Access de Chrome: la pagina https pide permiso de "red
- * local" una vez). Arranca solo si el permiso ya esta concedido; si no,
- * con `conectar()` desde un clic.
+ * Suscribe a `kallampa/+/#` en el broker MQTT de la cuenta (WebSocket TLS) y
+ * devuelve el ultimo `estado` de cada equipo por su id (6 hex de la MAC, el
+ * mismo `influxId`). `estado` es retenido: llega enseguida al suscribirse.
  */
-export function useEnVivo(equipos: { dispositivoId: string; dominio: string }[]) {
-  const [permiso, setPermiso] = useState<PermisoRed>("prompt");
-  const [activo, setActivo] = useState(false);
+export function useEnVivo() {
+  const [estado, setEstado] = useState<EstadoMqtt>("conectando");
   const [vivo, setVivo] = useState<Record<string, Vivo>>({});
 
   useEffect(() => {
-    let status: PermissionStatus | null = null;
-    const sync = () => {
-      if (!status) return;
-      setPermiso(status.state);
-      if (status.state === "granted") setActivo(true);
+    let cerrar = () => {};
+    let cancelado = false;
+    (async () => {
+      const cfg = await apiFetch<MqttConfig>("/api/auth/mqtt").catch(() => null);
+      if (cancelado) return;
+      if (!cfg?.host) return setEstado(cfg ? "sin_config" : "error");
+      const { connect } = await import("mqtt");
+      if (cancelado) return;
+      const c = connect(`wss://${cfg.host}:${cfg.port}/mqtt`, {
+        username: cfg.username,
+        password: cfg.password,
+        reconnectPeriod: 5000,
+      });
+      cerrar = () => c.end(true);
+      // Los retenidos llegan en cualquier orden: un `estado` viejo despues de `online=0` no es vivo.
+      const offline = new Set<string>();
+      c.on("connect", () => {
+        setEstado("conectado");
+        c.subscribe("kallampa/+/#");
+      });
+      c.on("error", () => setEstado("error"));
+      c.on("offline", () => setEstado("error"));
+      c.on("message", (topic, payload) => {
+        const [, id, tipo] = topic.split("/");
+        if (!id) return;
+        const texto = payload.toString();
+        if (tipo === "online") {
+          if (texto !== "0") return void offline.delete(id);
+          offline.add(id);
+          setVivo((p) => ({ ...p, [id]: { sensors: null, at: p[id]?.at ?? null } }));
+        } else if (tipo === "estado" && !offline.has(id)) {
+          let sensors: SensorsVivo | null = null;
+          try {
+            sensors = parseSensors(JSON.parse(texto)?.sensores);
+          } catch {}
+          if (sensors) setVivo((p) => ({ ...p, [id]: { sensors, at: Date.now() } }));
+        }
+      });
+    })();
+    return () => {
+      cancelado = true;
+      cerrar();
     };
-    // Nombre desconocido (Safari/Firefox, Chrome viejo) ⇒ queda "prompt". Nunca "local-network-access".
-    navigator.permissions
-      ?.query({ name: "local-network" as PermissionName })
-      .then((s) => {
-        status = s;
-        sync();
-        s.addEventListener("change", sync);
-      })
-      .catch(() => {});
-    return () => status?.removeEventListener("change", sync);
   }, []);
 
-  // Clave estable: el resumen se refresca cada 60 s con objetos nuevos pero los mismos equipos.
-  const clave = JSON.stringify(equipos.map((e) => [e.dispositivoId, e.dominio]));
-
-  useEffect(() => {
-    if (!activo) return;
-    const ctrl = new AbortController();
-    const { signal } = ctrl;
-
-    const bucle = async (id: string, url: string) => {
-      while (!signal.aborted) {
-        if (document.visibilityState !== "visible") {
-          await esperar(1000, signal);
-          continue;
-        }
-        let sensors: SensorsVivo | null = null;
-        try {
-          const r = await fetch(url, {
-            mode: "cors",
-            cache: "no-store",
-            // Exime del bloqueo de contenido mixto (https → http local) y dispara el permiso de red local.
-            targetAddressSpace: "local",
-            signal: AbortSignal.any([signal, AbortSignal.timeout(TIMEOUT_MS)]),
-          } as RequestInit);
-          sensors = r.ok ? parseSensors(await r.json()) : null;
-        } catch {
-          sensors = null;
-        }
-        if (signal.aborted) return;
-        const at = sensors ? Date.now() : null;
-        setVivo((p) => ({ ...p, [id]: { sensors, at: at ?? p[id]?.at ?? null } }));
-        if (sensors) setPermiso((p) => (p === "prompt" ? "granted" : p));
-        await esperar(PAUSA_MS, signal);
-      }
-    };
-
-    for (const [id, dominio] of JSON.parse(clave) as [string, string][]) {
-      const url = urlSensors(dominio);
-      if (url) void bucle(id, url);
-    }
-    return () => ctrl.abort();
-  }, [activo, clave]);
-
-  const conectar = useCallback(() => setActivo(true), []);
-  return { permiso, activo, conectar, vivo };
+  return { estado, vivo };
 }

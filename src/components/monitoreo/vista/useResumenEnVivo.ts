@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { apiFetch } from "@/lib/api-client";
 import { aplicarVivo } from "@/lib/monitoreo/vivo";
 import type { EquipoResumen, ResumenMonitoreo } from "@/lib/monitoreo/tipos";
-import { useEnVivo } from "./useEnVivo";
+import { useEnVivo, type Vivo } from "./useEnVivo";
 
 const REFRESCO_MS = 60_000;
 
@@ -13,7 +13,7 @@ const visible = () => document.visibilityState === "visible";
 
 /**
  * Resumen de los equipos (Influx, cada 60 s con la pestana visible) con lo que
- * responde cada equipo en la red local (cada 3 s) pisando lo "ahora" de Influx.
+ * lo que publica cada equipo por MQTT (cada 10 s) pisando lo "ahora" de Influx.
  * Si un refresco falla se conservan los datos anteriores.
  */
 export function useResumenEnVivo() {
@@ -51,11 +51,11 @@ export function useResumenEnVivo() {
     };
   }, [cargar]);
 
-  const { permiso, activo, conectar, vivo } = useEnVivo(
-    (carga.data?.invernaderos ?? []).flatMap((inv) =>
-      inv.equipos.map((e) => ({ dispositivoId: e.dispositivoId, dominio: e.dominio }))
-    )
-  );
+  const { estado: mqtt, vivo: porId } = useEnVivo();
+  // MQTT identifica al equipo por el mismo id que Influx; la UI lo indexa por dispositivo.
+  const vivo: Record<string, Vivo> = {};
+  for (const inv of carga.data?.invernaderos ?? [])
+    for (const e of inv.equipos) if (e.influxId && porId[e.influxId]) vivo[e.dispositivoId] = porId[e.influxId];
   const mezclar = (e: EquipoResumen) => {
     const s = vivo[e.dispositivoId]?.sensors;
     return s ? aplicarVivo(e, s) : e;
@@ -66,5 +66,5 @@ export function useResumenEnVivo() {
   };
   const enVivo = (id: string) => vivo[id]?.sensors != null;
 
-  return { resumen, error: carga.error, at: carga.at, ahora, permiso, activo, conectar, vivo, enVivo };
+  return { resumen, error: carga.error, at: carga.at, ahora, mqtt, vivo, enVivo };
 }

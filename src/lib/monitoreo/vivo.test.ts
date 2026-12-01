@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { aplicarVivo, parseSensors, urlSensors, type SensorsVivo } from "./vivo";
+import { aplicarVivo, parseSensors, type SensorsVivo } from "./vivo";
 import type { EquipoResumen } from "./tipos";
 
 const FRUCT = {
@@ -30,15 +30,6 @@ const equipo = (over: Partial<EquipoResumen> = {}): EquipoResumen => ({
 });
 
 const vivo = (over: Partial<SensorsVivo> = {}): SensorsVivo => ({ ...parseSensors(FRUCT)!, ...over });
-
-describe("urlSensors", () => {
-  it("arma http://host[:puerto]/sensors", () => {
-    expect(urlSensors("fungi-colonizacion.local")).toBe("http://fungi-colonizacion.local/sensors");
-    expect(urlSensors("http://192.168.1.202/")).toBe("http://192.168.1.202/sensors");
-    expect(urlSensors("sensor.local:8080/panel")).toBe("http://sensor.local:8080/sensors");
-    expect(urlSensors("  ")).toBeNull();
-  });
-});
 
 describe("parseSensors", () => {
   it("acepta el JSON real del equipo", () => {

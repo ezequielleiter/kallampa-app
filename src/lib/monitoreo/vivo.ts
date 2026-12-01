@@ -1,7 +1,7 @@
 import { fuera } from "./resumen";
 import type { Alarma, EquipoResumen } from "./tipos";
 
-/** Lo que devuelve `GET http://<equipo>/sensors` (firmware propio, cada 2,5 s), ya validado. */
+/** `sensores` del topic MQTT `kallampa/<id>/estado` (mismas claves que `GET /sensors` del equipo), ya validado. */
 export interface SensorsVivo {
   temperature: number | null;
   humidity: number | null;
@@ -50,12 +50,6 @@ export function parseSensors(json: unknown): SensorsVivo | null {
   };
 }
 
-/** `dominio` del dispositivo (host o IP, con puerto/ruta/esquema opcionales) → URL de /sensors. */
-export function urlSensors(dominio: string): string | null {
-  const host = dominio.trim().replace(/^https?:\/\//i, "").split("/")[0];
-  return host ? `http://${host}/sensors` : null;
-}
-
 const aguaVacia = (w: SensorsVivo["water"]) => w === false || (typeof w === "string" && w !== "ok");
 
 /** El equipo con los datos "ahora" pisados por el vivo; graficas, rangos y datos de 24 h quedan de Influx. */
@@ -65,7 +59,7 @@ export function aplicarVivo(e: EquipoResumen, s: SensorsVivo): EquipoResumen {
   if (aguaVacia(s.water)) alarmas.unshift("agua_vacia");
   return {
     ...e,
-    // Responder es el latido instantaneo; "sin_influx" se conserva (no hay historial que mostrar).
+    // Publicar es el latido instantaneo; "sin_influx" se conserva (no hay historial que mostrar).
     conexion: e.conexion === "sin_influx" ? "sin_influx" : "conectado",
     ahora: { t: e.ahora.t, temperatura: s.temperature, humedad: s.humidity },
     fueraTemp: fuera(s.temperature, e.rangoTemp),

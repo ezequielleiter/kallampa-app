@@ -1,7 +1,19 @@
 {
   "components": {
     "accountSettingsDialog": {
-      "title": "Configuraciones de cuenta"
+      "title": "Configuraciones de cuenta",
+      "mqtt": {
+        "titulo": "Monitoreo en vivo (MQTT)",
+        "servidor": "Servidor",
+        "servidorAyuda": "El Cluster URL de HiveMQ. Se conecta por wss://<servidor>:<puerto>/mqtt.",
+        "puerto": "Puerto",
+        "usuario": "Usuario",
+        "password": "Contraseña",
+        "passwordGuardada": "Guardada. Dejala vacía para mantenerla.",
+        "guardar": "Guardar",
+        "guardado": "Servidor MQTT guardado. Recargá el monitoreo para aplicarlo.",
+        "error": "No se pudo guardar"
+      }
     },
     "batchHeader": {
       "editar": "Editar",

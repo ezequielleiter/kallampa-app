@@ -667,13 +667,13 @@
       },
       "vivo": {
         "enVivo": "Live",
-        "sinLocal": "No local connection",
-        "conectar": "Connect to devices",
-        "denegado": "Chrome blocked local network access. Allow it from the lock icon in the address bar → Local network.",
+        "sinLocal": "Offline",
         "haceSeg": "{n} s ago",
         "extPausa": "paused",
         "extEsperando": "waiting for humidity",
-        "extCambia": "changes in {t}"
+        "extCambia": "changes in {t}",
+        "sinConfig": "To see devices live, set up the MQTT server in Account settings.",
+        "error": "Could not connect to the MQTT server. Check server, username and password in Account settings."
       },
       "verMonitoreo": "Monitoring",
       "detalle": {

@@ -124,6 +124,8 @@
     "sin_conexion": "Couldn’t reach the server. Check your connection and try again.",
     "respuesta_invalida": "The server didn’t respond as expected. Try again in a moment.",
     "campo_requerido": "This field is required",
-    "valor_invalido": "Check this value"
+    "valor_invalido": "Check this value",
+    "mqtt_host_invalido": "Invalid MQTT server",
+    "mqtt_puerto_invalido": "Invalid port"
   }
 }

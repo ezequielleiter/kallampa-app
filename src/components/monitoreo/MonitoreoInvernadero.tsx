@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { ArrowLeftIcon, WifiHighIcon } from "@phosphor-icons/react";
+import { ArrowLeftIcon } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/kallampa/Logo";
 import { SegmentedControl } from "@/components/kallampa/SegmentedControl";
@@ -27,7 +27,7 @@ export function MonitoreoInvernadero({ arte }: { arte: Partial<Record<ModeloInve
   const inicial = useSearchParams().get("dispositivo") ?? undefined;
   const [carga, setCarga] = useState<{ data: Invernadero | null; error?: string; cargando: boolean }>({ data: null, cargando: true });
   const [elegidoManual, setElegido] = useState<string | undefined>(inicial);
-  const { resumen, ahora, permiso, activo, conectar, vivo, enVivo } = useResumenEnVivo();
+  const { resumen, ahora, mqtt, vivo, enVivo } = useResumenEnVivo();
 
   useEffect(() => {
     let vigente = true;
@@ -59,13 +59,8 @@ export function MonitoreoInvernadero({ arte }: { arte: Partial<Record<ModeloInve
           <h1 className="m-0 text-sm font-medium tracking-[0.12em] uppercase">{t("detalle.titulo")}</h1>
           {inv && <span className="truncate text-sm text-text-subtle">{inv.nombre}</span>}
         </div>
-        {!activo && permiso === "prompt" && equipos.length > 0 && (
-          <Button size="sm" onClick={conectar}>
-            <WifiHighIcon aria-hidden="true" />
-            {t("vivo.conectar")}
-          </Button>
-        )}
-        {permiso === "denied" && <p className="m-0 max-w-md text-xs text-danger-text">{t("vivo.denegado")}</p>}
+        {mqtt === "sin_config" && equipos.length > 0 && <p className="m-0 max-w-md text-xs text-text-subtle">{t("vivo.sinConfig")}</p>}
+        {mqtt === "error" && <p className="m-0 max-w-md text-xs text-danger-text">{t("vivo.error")}</p>}
         {arteFigura && vinculados.length > 1 && elegido && (
           <SegmentedControl aria-label={tc("dispositivo")} value={elegido} onChange={setElegido} options={vinculados.map((d) => ({ value: d._id, label: d.nombre }))} />
         )}
@@ -99,7 +94,7 @@ export function MonitoreoInvernadero({ arte }: { arte: Partial<Record<ModeloInve
                     equipo={equipo}
                     invernadero={inv}
                     ahora={ahora ?? 0}
-                    vivo={activo ? (vivo[equipo.dispositivoId] ?? null) : null}
+                    vivo={vivo[equipo.dispositivoId] ?? null}
                     enlace={false}
                   />
                 )}

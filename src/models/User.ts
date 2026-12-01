@@ -19,6 +19,8 @@ export interface UserDoc extends Document {
   passwordHash: string;
   apiKey: string;
   locale: Locale;
+  // Broker MQTT para el monitoreo en vivo (usuario de solo lectura; el navegador lo usa para suscribirse).
+  mqtt?: { host: string; port: number; username: string; password: string };
   createdAt: Date;
   updatedAt: Date;
 }
@@ -42,6 +44,11 @@ const userSchema = new Schema<UserDoc>(
     passwordHash: { type: String, required: true, select: false },
     apiKey: { type: String, required: true, unique: true, select: false },
     locale: { type: String, enum: LOCALES, default: "es" },
+    mqtt: {
+      type: { host: String, port: Number, username: String, password: String },
+      select: false,
+      _id: false,
+    },
   },
   { timestamps: true }
 );
