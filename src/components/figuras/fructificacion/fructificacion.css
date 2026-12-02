@@ -1,8 +1,9 @@
-/* Tokens de la figura del invernadero de fructificacion (solo tema oscuro). */
+/* Tokens de la figura del invernadero de fructificacion: tema claro, la misma
+   chapa que el invernadero de la landing (landing/figura/figura.css). */
 .fructificacion {
-  --fr-plastico: rgb(186 214 205 / 0.07);
-  --fr-plastico-borde: rgb(186 214 205 / 0.28);
-  --fr-hueco: #07090c;
+  --fr-plastico: rgb(255 255 255 / 0.22);
+  --fr-plastico-borde: rgb(28 39 51 / 0.2);
+  --fr-hueco: #1c2733;
 }
 .fructificacion .fr-plastico {
   fill: var(--fr-plastico);
@@ -14,7 +15,7 @@
   fill: var(--fr-hueco);
 }
 .fructificacion .fr-cubo {
-  fill: var(--anatomy-mid, #8a8f96);
+  fill: var(--anatomy-mid, #66716b);
 }
 .fructificacion .fr-rotor {
   stroke-width: 0.9;
@@ -57,16 +58,16 @@
   max-width: 16rem;
   padding: 6px 9px;
   border-radius: var(--radius-md, 6px);
-  background: #26333f;
-  box-shadow: 0 0 0 1px #36434e, 0 6px 18px rgb(0 0 0 / 0.35);
-  color: #e8ebe8;
+  background: #1c2733;
+  box-shadow: 0 6px 18px rgb(28 39 51 / 0.25);
+  color: #eef0ec;
   font: 12px/1.35 var(--font-tele, ui-monospace, monospace);
   white-space: pre-line;
   pointer-events: none;
 }
+/* Canvas premultiplicado con mezcla normal: la niebla es tinta sobre el papel claro. */
 .fructificacion .fr-gl {
   pointer-events: none;
-  mix-blend-mode: screen;
 }
 /* Respaldo SVG: solo sin WebGL y con el aparato prendido. */
 .fructificacion .fr-respaldo {
@@ -79,14 +80,31 @@
 .fr-tarjeta .iso-figure {
   margin: 0;
 }
-/* La tarjeta usa las superficies y bordes de la app (sala de control), no el gris del kit. */
-/* La figura es una pantalla oscura en tinta dentro del panel claro, como la banda
-   del celular en la landing: el kit y la niebla (mezcla screen) son de tema oscuro. */
-.fr-tarjeta {
-  --anatomy-card: #1c2733;
-  --anatomy-text: #c3cac5;
-  --anatomy-muted: #9aa49e;
+/* Paleta chapa de la landing sobre el tema claro del kit: tarjeta clara, tonos
+   gris verdoso y tinta azul-negra como acento. */
+.fr-tarjeta.iso[data-theme="light"] {
+  --anatomy-card: var(--color-surface-card);
+  --anatomy-text: var(--color-text-body);
+  --anatomy-strong: var(--color-text);
+  --anatomy-muted: var(--color-text-subtle);
   --anatomy-mono: var(--font-tele);
+  --anatomy-paper: #eef0ec;
+  --anatomy-face: #f7f8f5;
+  --anatomy-top: #fbfcfa;
+  --anatomy-shade-0: #c9cfca;
+  --anatomy-shade-1: #d5dad6;
+  --anatomy-shade-2: #e0e4e0;
+  --anatomy-shade-3: #e9ece8;
+  --anatomy-lit-top: #fbfcfa;
+  --anatomy-lit-shade: #e3e7e2;
+  --anatomy-hi: #1c2733;
+  --anatomy-mid: #66716b;
+  --anatomy-lo: #a3aca6;
+  --anatomy-faint: #c6ccc7;
+  --anatomy-lit: #1c2733;
+  --anatomy-halo: #66716b;
+  --anatomy-halo-opacity: 0.35;
+  --anatomy-dot: #1c2733;
 }
 .fr-tarjeta .iso-plate {
   padding: 44px 16px;
@@ -110,4 +128,27 @@
     width: min(100%, calc((100dvh - 210px) * 640 / 600));
     margin-inline: auto;
   }
+}
+.fr-tarjeta .iso-plate-corner[data-corner="title"] {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+/* Equipo prendido en amarillo señal, como en la landing. */
+.fructificacion [data-info] :is(.iso-fill, .iso-top, .iso-shade, .tb-body, .tb-shine, .tb-shade) {
+  transition: fill 450ms var(--anatomy-ease);
+}
+:is(.fructificacion[data-niebla] [data-info="humidificador"], .fructificacion[data-aire] [data-info="extractor"]) :is(.iso-fill, .iso-top, .tb-shine) {
+  fill: #f6d466;
+}
+:is(.fructificacion[data-niebla] [data-info="humidificador"], .fructificacion[data-aire] [data-info="extractor"]) :is(.iso-shade[data-shade="0"], .tb-shade) {
+  fill: #d9a913;
+}
+:is(.fructificacion[data-niebla] [data-info="humidificador"], .fructificacion[data-aire] [data-info="extractor"]) .iso-shade[data-shade="1"] {
+  fill: #e3b524;
+}
+:is(.fructificacion[data-niebla] [data-info="humidificador"], .fructificacion[data-aire] [data-info="extractor"]) :is(.iso-shade[data-shade="2"], .tb-body) {
+  fill: #edbf2e;
+}
+:is(.fructificacion[data-niebla] [data-info="humidificador"], .fructificacion[data-aire] [data-info="extractor"]) .iso-shade[data-shade="3"] {
+  fill: #f2c230;
 }

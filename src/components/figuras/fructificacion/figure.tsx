@@ -42,7 +42,7 @@ export function FiguraInvernadero({ arte, estado, nombre, tachos = [] }: { model
   };
   const conTachos = tachos.length ? ` · ${t("tachos", { n: tachos.length, hongos: [...new Set(tachos.map((x) => x.hongo))].join(", ") })}` : "";
   return (
-    <div className="iso fr-tarjeta">
+    <div className="iso fr-tarjeta" data-theme="light">
       <Plate fig={t("fig")} title={nombre} caption={t("pista")} readout={<span aria-live="polite">{lectura}</span>}>
         <FructificacionVivo arte={arte} estado={estado} label={`${nombre}: ${lectura}${conTachos}`} carteles={carteles} />
       </Plate>

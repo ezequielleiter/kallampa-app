@@ -1,6 +1,7 @@
 // Niebla del humidificador y aire de la turbina, en el espacio del mundo del dibujo
-// (cm) y con la misma camara que el SVG (GLSL_ISO del kit). Salida premultiplicada,
-// para mezclar con `screen` sobre el tema oscuro: solo suma luz.
+// (cm) y con la misma camara que el SVG (GLSL_ISO del kit). Salida premultiplicada
+// con mezcla normal sobre el papel claro: la niebla es una tinta gris azulada y el
+// aire una mas azul; la tinta solo crece con la densidad.
 import { ANCHO, ALERO, BOCA_CONDUCTO, BOCA_TURBINA, CANO_PVC, CODO, FONDO, SENSOR, TURBINA } from "./view";
 
 const f = (n: number) => n.toFixed(2);
@@ -155,9 +156,14 @@ void main() {
     a *= uAire;
   }
 
-  vec3 col = vec3(0.86, 0.92, 0.95) * tonemap(vec3(n * 0.22), 1.0) + vec3(0.55, 0.72, 0.86) * tonemap(vec3(a * 0.05), 1.0);
-  col += (jitter - 0.5) / 255.0 * step(0.0005, n + a);
-  col = max(col, 0.0);
-  gl_FragColor = vec4(col, max(col.r, max(col.g, col.b)));
+  // Cada tinta con su alfa; el aire va "sobre" la niebla (operador over, premultiplicado).
+  float an = 0.62 * tonemap(vec3(n * 0.22), 1.0).x;
+  float aa = 0.55 * tonemap(vec3(a * 0.05), 1.0).x;
+  vec3 tn = vec3(0.47, 0.58, 0.66);
+  vec3 ta = vec3(0.26, 0.45, 0.62);
+  float alfa = aa + an * (1.0 - aa);
+  vec3 col = ta * aa + tn * an * (1.0 - aa);
+  alfa = clamp(alfa + (jitter - 0.5) / 255.0 * step(0.0005, alfa), 0.0, 1.0);
+  gl_FragColor = vec4(min(col, vec3(alfa)), alfa);
 }
 `;
