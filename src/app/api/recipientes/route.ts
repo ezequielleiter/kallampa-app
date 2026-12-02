@@ -8,8 +8,9 @@ import FungusType from "@/models/FungusType";
 import { ok, fail, handleApiError, badRequest } from "@/lib/api-utils";
 import { requireAuth } from "@/lib/api-auth";
 import { createRecipienteSchema } from "@/lib/validations/recipiente.schema";
+import { validarCamaraRecipiente } from "@/lib/camara-recipiente";
 
-// GET /api/recipientes?batchId=  |  ?invernaderoId= (los que fructifican ahi, con el lote y su hongo)
+// GET /api/recipientes?batchId=  |  ?invernaderoId= (los que estan en esa camara, con el lote y su hongo)
 export async function GET(req: NextRequest) {
   try {
     const { userId } = await requireAuth(req);
@@ -22,7 +23,7 @@ export async function GET(req: NextRequest) {
     if (batchId) filter.batchId = batchId;
     if (invernaderoId) {
       if (!isValidObjectId(invernaderoId)) return ok([]);
-      Object.assign(filter, { invernaderoId, estado: "fructificando" });
+      Object.assign(filter, { invernaderoId, estado: { $in: ["incubando", "fructificando"] } });
     }
 
     const consulta = Recipiente.find(filter).populate("tipoSustratoId").sort({ numeroSeguimiento: 1 });
@@ -91,6 +92,8 @@ export async function POST(req: NextRequest) {
     // Correlativo por lote (no global): cuenta cuantos recipientes ya tiene
     // este batchId. No hace falta atomicidad de Counter aca (app de un solo
     // operador, los recipientes de un lote se crean en momentos distintos).
+    if (parsed.invernaderoId) await validarCamaraRecipiente(userId, parsed.invernaderoId, "incubacion");
+
     const cantidadExistente = await Recipiente.countDocuments({ userId, batchId: parsed.batchId });
     const numeroSeguimiento = `${batch.numeroLote}-R${String(cantidadExistente + 1).padStart(2, "0")}`;
 
@@ -104,6 +107,7 @@ export async function POST(req: NextRequest) {
       precioPorKg: parsed.precioPorKg,
       fechaInicioIncubacion: parsed.fechaInicioIncubacion,
       diasEsperadosIncubacion,
+      invernaderoId: parsed.invernaderoId ?? undefined,
       estado: "incubando",
     });
 

@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo } from "react";
-import { useForm } from "react-hook-form";
+import { useEffect, useMemo } from "react";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "@/lib/validations/zod";
 import { toast } from "sonner";
@@ -22,11 +22,13 @@ import { Badge } from "@/components/ui/badge";
 import { apiFetch } from "@/lib/api-client";
 import type { FungusType, Recipiente } from "@/lib/types";
 import { codigoCorto } from "./lote-view";
+import { CamaraSelect, camaraUnica, useCamaras } from "./CamaraSelect";
 
 function buildSchema(positivo: string) {
   return z.object({
     fechaInicioFructificacion: z.coerce.date(),
     diasEsperadosFructificacion: z.number(positivo).positive(positivo).optional(),
+    invernaderoId: z.string().nullable().optional(),
   });
 }
 type FructificarInput = z.infer<ReturnType<typeof buildSchema>>;
@@ -52,9 +54,13 @@ export function FructificarSheet({
 }: FructificarSheetProps) {
   const t = useTranslations("components.fructificarSheet");
   const schema = useMemo(() => buildSchema(t("errorPositivo")), [t]);
+  const camaras = useCamaras();
   const {
     register,
     handleSubmit,
+    control,
+    setValue,
+    getValues,
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(schema),
@@ -62,6 +68,12 @@ export function FructificarSheet({
       diasEsperadosFructificacion: fungusType.diasEsperadosDefault.fructificacion,
     },
   });
+
+  // Con una sola camara de fructificacion activa, viene elegida.
+  useEffect(() => {
+    const unica = camaraUnica(camaras, "fructificacion");
+    if (unica && getValues("invernaderoId") === undefined) setValue("invernaderoId", unica);
+  }, [camaras, getValues, setValue]);
 
   async function onSubmit(data: FructificarInput) {
     try {
@@ -107,6 +119,21 @@ export function FructificarSheet({
                 {...register("diasEsperadosFructificacion", {
                   setValueAs: (v) => (v === "" ? undefined : Number(v)),
                 })}
+              />
+            </Field>
+            <Field label={t("camara")} optional hint={t("camaraHint")}>
+              <Controller
+                control={control}
+                name="invernaderoId"
+                render={({ field }) => (
+                  <CamaraSelect
+                    camaras={camaras}
+                    tipo="fructificacion"
+                    value={field.value}
+                    onChange={field.onChange}
+                    ariaLabel={t("camara")}
+                  />
+                )}
               />
             </Field>
           </SheetBody>

@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { GitBranchIcon } from "@phosphor-icons/react";
@@ -14,7 +13,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SectionCard } from "@/components/kallampa/SectionCard";
 import { StatusTag } from "@/components/kallampa/StatusTag";
 import { ProgressDays } from "@/components/kallampa/ProgressDays";
@@ -22,7 +20,8 @@ import { EmptyState } from "@/components/kallampa/PageHeader";
 import { useFormat } from "@/components/kallampa/useFormat";
 import { alertaRecipiente } from "@/lib/recipiente-utils";
 import { apiFetch } from "@/lib/api-client";
-import type { Invernadero, Recipiente } from "@/lib/types";
+import type { Recipiente } from "@/lib/types";
+import { CamaraSelect, useCamaras } from "./CamaraSelect";
 import { codigoCorto } from "./lote-view";
 
 interface FructificacionSectionProps {
@@ -30,7 +29,6 @@ interface FructificacionSectionProps {
   onChanged: () => void;
 }
 
-const SIN_INVERNADERO = "";
 
 /**
  * Seccion "03 Fructificacion": recipientes que ya pasaron a fructificar.
@@ -40,20 +38,8 @@ const SIN_INVERNADERO = "";
 export function FructificacionSection({ recipientes, onChanged }: FructificacionSectionProps) {
   const t = useTranslations("components.fructificacionSection");
   const fmt = useFormat();
-  const [invernaderos, setInvernaderos] = useState<Invernadero[]>([]);
-
-  useEffect(() => {
-    apiFetch<Invernadero[]>("/api/invernaderos").then(setInvernaderos, () => {});
-  }, []);
-
-  const nombreInvernadero = (id?: string | null) => invernaderos.find((i) => i._id === id)?.nombre;
-  // Los inactivos solo aparecen si ya estan asignados.
-  const opciones = (r: Recipiente) => [
-    { value: SIN_INVERNADERO, label: t("sinInvernadero") },
-    ...invernaderos
-      .filter((i) => i.activo || i._id === r.invernaderoId)
-      .map((i) => ({ value: i._id, label: i.nombre })),
-  ];
+  const camaras = useCamaras();
+  const nombreInvernadero = (id?: string | null) => camaras.find((c) => c._id === id)?.nombre;
 
   async function asignar(r: Recipiente, invernaderoId: string | null) {
     try {
@@ -115,22 +101,15 @@ export function FructificacionSection({ recipientes, onChanged }: Fructificacion
                   </TableCell>
                   <TableCell>
                     {r.estado === "fructificando" ? (
-                      <Select
-                        items={opciones(r)}
-                        value={r.invernaderoId ?? SIN_INVERNADERO}
-                        onValueChange={(v) => void asignar(r, (v as string | null) || null)}
-                      >
-                        <SelectTrigger size="sm" className="w-full min-w-28 max-w-48" aria-label={t("invernaderoDe", { codigo: r.numeroSeguimiento })}>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {opciones(r).map((o) => (
-                            <SelectItem key={o.value} value={o.value}>
-                              {o.label}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
+                      <CamaraSelect
+                        camaras={camaras}
+                        tipo="fructificacion"
+                        value={r.invernaderoId}
+                        onChange={(id) => void asignar(r, id)}
+                        size="sm"
+                        className="w-full min-w-28 max-w-48"
+                        ariaLabel={t("invernaderoDe", { codigo: r.numeroSeguimiento })}
+                      />
                     ) : (
                       <span className="text-text-subtle">{nombreInvernadero(r.invernaderoId) ?? "—"}</span>
                     )}

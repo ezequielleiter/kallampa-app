@@ -1,5 +1,11 @@
 import mongoose, { Schema, Document, Model, Types } from "mongoose";
-import { MODELOS_INVERNADERO, type ModeloInvernadero } from "@/lib/invernadero-modelos";
+import {
+  MODELOS_INVERNADERO,
+  TIPOS_INVERNADERO,
+  TIPO_INVERNADERO_DEFAULT,
+  type ModeloInvernadero,
+  type TipoInvernadero,
+} from "@/lib/invernadero-modelos";
 
 // Dispositivo de monitoreo (microcontrolador) asociado al invernadero. La
 // app NO se comunica con el: solo guarda su dominio en la red local para
@@ -27,6 +33,7 @@ export interface Dispositivo {
 export interface InvernaderoDoc extends Document {
   userId: mongoose.Types.ObjectId;
   nombre: string;
+  tipo: TipoInvernadero;
   altoM: number;
   largoM: number;
   profundidadM: number;
@@ -64,6 +71,7 @@ const invernaderoSchema = new Schema<InvernaderoDoc>(
   {
     userId: { type: Schema.Types.ObjectId, ref: "User", required: true, index: true },
     nombre: { type: String, required: true, trim: true },
+    tipo: { type: String, enum: TIPOS_INVERNADERO, default: TIPO_INVERNADERO_DEFAULT },
     altoM: medida,
     largoM: medida,
     profundidadM: medida,

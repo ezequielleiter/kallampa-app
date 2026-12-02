@@ -6,6 +6,7 @@ import FungusType from "@/models/FungusType";
 import { ok, handleApiError, notFound, conflict, badRequest } from "@/lib/api-utils";
 import { requireAuth } from "@/lib/api-auth";
 import { fructificarRecipienteSchema } from "@/lib/validations/recipiente.schema";
+import { validarCamaraRecipiente } from "@/lib/camara-recipiente";
 
 export async function POST(
   req: NextRequest,
@@ -27,6 +28,8 @@ export async function POST(
       );
     }
 
+    if (parsed.invernaderoId) await validarCamaraRecipiente(userId, parsed.invernaderoId, "fructificacion");
+
     let diasEsperadosFructificacion = parsed.diasEsperadosFructificacion;
     if (diasEsperadosFructificacion === undefined) {
       const batch = await Batch.findOne({ _id: recipiente.batchId, userId }).lean();
@@ -40,6 +43,7 @@ export async function POST(
     recipiente.fechaInicioFructificacion = parsed.fechaInicioFructificacion;
     recipiente.diasEsperadosFructificacion = diasEsperadosFructificacion;
     recipiente.estado = "fructificando";
+    recipiente.set("invernaderoId", parsed.invernaderoId ?? null);
 
     await recipiente.save();
 

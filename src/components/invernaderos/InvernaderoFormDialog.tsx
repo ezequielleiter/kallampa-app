@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { MODELOS_INVERNADERO } from "@/lib/invernadero-modelos";
+import { MODELOS_INVERNADERO, TIPOS_INVERNADERO, TIPO_INVERNADERO_DEFAULT } from "@/lib/invernadero-modelos";
 import { Field } from "@/components/kallampa/Field";
 import { useFormat } from "@/components/kallampa/useFormat";
 import { useAppLocale } from "@/components/shared/LocaleProvider";
@@ -63,6 +63,7 @@ export function InvernaderoFormDialog({
     resolver: zodResolver(createInvernaderoSchema),
     defaultValues: {
       nombre: invernadero?.nombre ?? "",
+      tipo: invernadero?.tipo ?? TIPO_INVERNADERO_DEFAULT,
       notas: invernadero?.notas ?? "",
       // Los inputs son de texto (coma decimal); `setValueAs` los convierte.
       altoM: medidaInicial(invernadero?.altoM) as unknown as number,
@@ -118,6 +119,31 @@ export function InvernaderoFormDialog({
               aria-invalid={!!errors.nombre}
               autoFocus={!isEdit}
               {...register("nombre")}
+            />
+          </Field>
+
+          <Field label={t("tipo")}>
+            <Controller
+              control={control}
+              name="tipo"
+              render={({ field }) => (
+                <Select
+                  items={TIPOS_INVERNADERO.map((tipo) => ({ label: tCommon(`tiposCamara.${tipo}`), value: tipo }))}
+                  value={field.value ?? TIPO_INVERNADERO_DEFAULT}
+                  onValueChange={(v) => field.onChange(v ?? TIPO_INVERNADERO_DEFAULT)}
+                >
+                  <SelectTrigger className="w-full" aria-label={t("tipo")}>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {TIPOS_INVERNADERO.map((tipo) => (
+                      <SelectItem key={tipo} value={tipo}>
+                        {tCommon(`tiposCamara.${tipo}`)}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              )}
             />
           </Field>
 

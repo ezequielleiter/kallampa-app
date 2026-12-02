@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 import { clearSession, getSession, type Session } from "@/lib/session";
 import { AccountSettingsDialog } from "@/components/shared/AccountSettingsDialog";
 import { Logo } from "@/components/kallampa/Logo";
-import { NAV_GROUPS, navLinkForPath } from "@/components/shared/nav";
+import { NAV_GROUPS, NAV_INICIO, navLinkForPath, type NavLink } from "@/components/shared/nav";
 
 const itemClassName =
   "flex items-center gap-2.5 rounded-md px-2.5 py-[7px] text-[13.5px] transition-colors [&_svg]:size-4 [&_svg]:shrink-0";
@@ -44,12 +44,34 @@ export function SidebarContent() {
 
   const username = session?.user.username;
 
+  function renderLink(link: NavLink) {
+    const active = link.href === activeHref;
+    const Icon = link.icon;
+    return (
+      <Link
+        key={link.href}
+        href={link.href}
+        aria-current={active ? "page" : undefined}
+        className={cn(
+          itemClassName,
+          active
+            ? "bg-surface-selected text-foreground [&_svg]:text-accent"
+            : "text-text-muted hover:bg-hover hover:text-foreground"
+        )}
+      >
+        <Icon />
+        {t(link.key)}
+      </Link>
+    );
+  }
+
   return (
     <>
-      <Link href="/lotes" className="rounded-md px-2 pt-0.5 pb-[18px]">
+      <Link href="/inicio" className="rounded-md px-2 pt-0.5 pb-[18px]">
         <Logo size={24} />
       </Link>
       <nav className="flex flex-1 flex-col gap-4 overflow-y-auto">
+        <div className="flex flex-col gap-0.5">{renderLink(NAV_INICIO)}</div>
         {NAV_GROUPS.map((group) => (
           <div
             key={group.key}
@@ -63,26 +85,7 @@ export function SidebarContent() {
             >
               {t(`grupos.${group.key}`)}
             </span>
-            {group.links.map((link) => {
-              const active = link.href === activeHref;
-              const Icon = link.icon;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(
-                    itemClassName,
-                    active
-                      ? "bg-surface-selected text-foreground [&_svg]:text-accent"
-                      : "text-text-muted hover:bg-hover hover:text-foreground"
-                  )}
-                >
-                  <Icon />
-                  {t(link.key)}
-                </Link>
-              );
-            })}
+            {group.links.map(renderLink)}
           </div>
         ))}
       </nav>

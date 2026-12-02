@@ -16,6 +16,8 @@ export const createRecipienteSchema = z.object({
     .number()
     .positive("numero_positivo_requerido:Debe ser un número positivo")
     .optional(),
+  // Camara de incubacion (opcional).
+  invernaderoId: objectIdString.nullable().optional(),
 });
 export type CreateRecipienteInput = z.infer<typeof createRecipienteSchema>;
 
@@ -25,10 +27,12 @@ export const fructificarRecipienteSchema = z.object({
     .number()
     .positive("numero_positivo_requerido:Debe ser un número positivo")
     .optional(),
+  // Camara de fructificacion (opcional); sin ella el recipiente sale de la de incubacion.
+  invernaderoId: objectIdString.nullable().optional(),
 });
 export type FructificarRecipienteInput = z.infer<typeof fructificarRecipienteSchema>;
 
-// null = sin invernadero.
+// null = sin camara.
 export const asignarInvernaderoSchema = z.object({
   invernaderoId: objectIdString.nullable(),
 });
