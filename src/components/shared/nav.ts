@@ -11,6 +11,7 @@ import {
   StorefrontIcon,
   WrenchIcon,
   GaugeIcon,
+  SunHorizonIcon,
   type Icon,
 } from "@phosphor-icons/react";
 
@@ -23,6 +24,7 @@ export const NAV_GROUPS: { key: "cultivo" | "seguimiento" | "recursos"; links: N
   {
     key: "cultivo",
     links: [
+      { href: "/hoy", key: "hoy", icon: SunHorizonIcon },
       { href: "/lotes", key: "produccion", icon: PlantIcon },
       { href: "/clonacion", key: "micelio", icon: FlaskIcon },
       { href: "/invernaderos", key: "invernaderos", icon: ThermometerSimpleIcon },
@@ -56,6 +58,7 @@ export const NAV_LINKS: NavLink[] = [
 ];
 
 export type NavKey =
+  | "hoy"
   | "produccion"
   | "micelio"
   | "invernaderos"

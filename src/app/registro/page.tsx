@@ -54,7 +54,7 @@ export default function RegistroPage() {
         }),
       });
       saveSession(result);
-      router.push("/lotes");
+      router.push("/hoy");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t("genericError"));
     }

@@ -36,7 +36,7 @@ import { codigoCorto } from "./lote-view";
 // `RECIPIENTE_ESTADOS` desde `@/models/Recipiente` para re-exportarlo, y
 // cualquier import de ese archivo desde un Client Component arrastraría
 // mongoose entero al bundle del navegador (rompe `next build`).
-function buildSchema(msg: { frascos: string; sustrato: string; positivo: string }) {
+function buildSchema(msg: { frascos: string; sustrato: string; positivo: string; cantidad: string }) {
   const objectIdString = z.string().min(1, msg.sustrato);
   const positivo = z.number(msg.positivo).positive(msg.positivo);
   return z.object({
@@ -47,6 +47,8 @@ function buildSchema(msg: { frascos: string; sustrato: string; positivo: string 
     precioPorKg: positivo,
     fechaInicioIncubacion: z.coerce.date(),
     diasEsperadosIncubacion: positivo.optional(),
+    // Cuantos recipientes iguales se arman (un frasco suele alcanzar para 3 o 4 bolsas).
+    cantidad: z.number(msg.cantidad).int(msg.cantidad).min(1, msg.cantidad).max(MAX_CANTIDAD, msg.cantidad),
   });
 }
 type NuevoRecipienteInput = z.infer<ReturnType<typeof buildSchema>>;
@@ -64,6 +66,8 @@ interface NuevoRecipienteSheetProps {
 function todayInputValue() {
   return new Date().toISOString().slice(0, 10);
 }
+
+const MAX_CANTIDAD = 50;
 
 // Solo se reparte grano de frascos colonizados (o ya usados, cuyo grano a
 // veces se divide en mas de un recipiente).
@@ -86,6 +90,7 @@ export function NuevoRecipienteSheet({
         frascos: t("errorFrascos"),
         sustrato: t("errorSustrato"),
         positivo: t("errorPositivo"),
+        cantidad: t("errorCantidad", { max: MAX_CANTIDAD }),
       }),
     [t]
   );
@@ -102,6 +107,7 @@ export function NuevoRecipienteSheet({
       batchId,
       origenFrascoIds: [] as string[],
       diasEsperadosIncubacion: fungusType.diasEsperadosDefault.incubacion,
+      cantidad: 1,
     },
   });
 
@@ -112,23 +118,40 @@ export function NuevoRecipienteSheet({
         batchId,
         origenFrascoIds: [],
         diasEsperadosIncubacion: fungusType.diasEsperadosDefault.incubacion,
+        cantidad: 1,
       });
       apiFetch<SubstrateType[]>("/api/substrate-types?activo=true").then(setSubstrateTypes);
     });
   }, [open, batchId, fungusType, reset]);
 
-  async function onSubmit(data: NuevoRecipienteInput) {
+  async function onSubmit({ cantidad, ...data }: NuevoRecipienteInput) {
+    // De a uno y en orden: el servidor numera cada recipiente con el siguiente codigo.
+    const creados: Recipiente[] = [];
     try {
-      const recipiente = await apiFetch<Recipiente>("/api/recipientes", {
-        method: "POST",
-        body: JSON.stringify(data),
-      });
-      toast.success(t("successMessage", { codigo: codigoCorto(recipiente.numeroSeguimiento) }));
-      onOpenChange(false);
-      onSuccess();
+      for (let i = 0; i < cantidad; i++) {
+        creados.push(await apiFetch<Recipiente>("/api/recipientes", { method: "POST", body: JSON.stringify(data) }));
+      }
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : t("errorMessage"));
+      const motivo = err instanceof Error ? err.message : t("errorMessage");
+      // Si se cortaba a mitad, los que ya se crearon quedan: se avisa cuantos.
+      toast.error(creados.length ? t("errorParcial", { creados: creados.length, total: cantidad, motivo }) : motivo);
+      if (creados.length) {
+        onOpenChange(false);
+        onSuccess();
+      }
+      return;
     }
+    toast.success(
+      creados.length === 1
+        ? t("successMessage", { codigo: codigoCorto(creados[0].numeroSeguimiento) })
+        : t("successVarios", {
+            count: creados.length,
+            desde: codigoCorto(creados[0].numeroSeguimiento),
+            hasta: codigoCorto(creados[creados.length - 1].numeroSeguimiento),
+          })
+    );
+    onOpenChange(false);
+    onSuccess();
   }
 
   return (
@@ -193,6 +216,17 @@ export function NuevoRecipienteSheet({
                     </SelectContent>
                   </Select>
                 )}
+              />
+            </Field>
+
+            <Field label={t("cantidad")} hint={t("cantidadHelp")} error={errors.cantidad?.message}>
+              <Input
+                type="number"
+                inputMode="numeric"
+                min={1}
+                max={MAX_CANTIDAD}
+                aria-invalid={!!errors.cantidad}
+                {...register("cantidad", { setValueAs: (v) => (v === "" ? undefined : Number(v)) })}
               />
             </Field>
 

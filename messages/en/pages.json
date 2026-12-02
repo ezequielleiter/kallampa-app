@@ -689,8 +689,33 @@
           "sensorFalla": "Sensor · ⚠ reading failure",
           "tacho": "{hongo}\n{codigo}",
           "sinDato": "no data",
-          "sensorNombre": "Sensor"
+          "sensorNombre": "Sensor",
+          "cosechar": "Ready to harvest"
         }
+      }
+    },
+    "hoy": {
+      "title": "Today",
+      "loadError": "Could not load what's pending",
+      "enCurso": "{incubando} incubating, {fructificando} fruiting",
+      "invernaderos": "Greenhouses",
+      "paraHacer": "To do",
+      "vacio": "Nothing pending today: everything in progress is on time.",
+      "demorado": "late",
+      "abrirLote": "Open batch",
+      "verCalendario": "View calendar",
+      "grupos": {
+        "descartar": "Discard contaminated",
+        "cosechar": "Check for harvest",
+        "fructificar": "Move to fruiting",
+        "incubar": "Set up incubation",
+        "tareas": "Today's tasks"
+      },
+      "filas": {
+        "descartar": "{codigo} contaminated",
+        "cosechar": "{codigo}: day {dia} of {total} fruiting",
+        "fructificar": "{codigo}: day {dia} of {total} incubating",
+        "incubar": "{count, plural, one {# colonized jar ready} other {# colonized jars ready}}"
       }
     }
   }

@@ -23,8 +23,8 @@ import { codigoCorto } from "./lote-view";
 interface RecipienteEstadoDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  recipienteId: string;
-  numeroSeguimiento: string;
+  /** Uno o varios (accion masiva): todos pasan al mismo estado con el mismo motivo. */
+  recipientes: Pick<Recipiente, "_id" | "numeroSeguimiento">[];
   estadoObjetivo: Extract<RecipienteEstado, "finalizado" | "contaminado" | "descartado">;
   onSuccess: () => void;
 }
@@ -44,8 +44,7 @@ const DESCRIPCION_KEYS: Record<RecipienteEstadoDialogProps["estadoObjetivo"], st
 export function RecipienteEstadoDialog({
   open,
   onOpenChange,
-  recipienteId,
-  numeroSeguimiento,
+  recipientes,
   estadoObjetivo,
   onSuccess,
 }: RecipienteEstadoDialogProps) {
@@ -56,22 +55,33 @@ export function RecipienteEstadoDialog({
 
   async function handleConfirm() {
     setSubmitting(true);
+    const body = JSON.stringify({ estado: estadoObjetivo, motivo: motivo.trim() || undefined });
+    const estado = tEstado(estadoObjetivo).toLowerCase();
+    const res = await Promise.allSettled(
+      recipientes.map((r) => apiFetch<Recipiente>(`/api/recipientes/${r._id}/estado`, { method: "POST", body }))
+    );
     try {
-      await apiFetch<Recipiente>(`/api/recipientes/${recipienteId}/estado`, {
-        method: "POST",
-        body: JSON.stringify({ estado: estadoObjetivo, motivo: motivo.trim() || undefined }),
-      });
-      toast.success(
-        t("successMessage", {
-          codigo: codigoCorto(numeroSeguimiento),
-          estado: tEstado(estadoObjetivo).toLowerCase(),
-        })
-      );
-      setMotivo("");
-      onOpenChange(false);
-      onSuccess();
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : t("errorMessage"));
+      const fallidos = res.filter((r) => r.status === "rejected");
+      const ok = res.length - fallidos.length;
+      if (fallidos.length) {
+        const motivoError = (fallidos[0] as PromiseRejectedResult).reason;
+        toast.error(
+          res.length === 1
+            ? motivoError instanceof Error ? motivoError.message : t("errorMessage")
+            : t("errorParcial", { ok, total: res.length })
+        );
+      } else {
+        toast.success(
+          res.length === 1
+            ? t("successMessage", { codigo: codigoCorto(recipientes[0].numeroSeguimiento), estado })
+            : t("successVarios", { count: res.length, estado })
+        );
+      }
+      if (ok) {
+        setMotivo("");
+        onOpenChange(false);
+        onSuccess();
+      }
     } finally {
       setSubmitting(false);
     }
@@ -82,7 +92,9 @@ export function RecipienteEstadoDialog({
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>{t(TITULO_KEYS[estadoObjetivo])}</AlertDialogTitle>
-          <div className="text-[12.5px] text-text-muted tabular-nums">{numeroSeguimiento}</div>
+          <div className="text-[12.5px] text-text-muted tabular-nums">
+            {recipientes.map((r) => codigoCorto(r.numeroSeguimiento)).join(", ")}
+          </div>
           <AlertDialogDescription>{t(DESCRIPCION_KEYS[estadoObjetivo])}</AlertDialogDescription>
         </AlertDialogHeader>
         <Field label={t("motivo")} optional>

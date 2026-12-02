@@ -30,7 +30,8 @@
       "seguimiento": "Tracking",
       "recursos": "Resources"
     },
-    "monitoreo": "Monitoring view"
+    "monitoreo": "Monitoring view",
+    "hoy": "Today"
   },
   "auth": {
     "login": {

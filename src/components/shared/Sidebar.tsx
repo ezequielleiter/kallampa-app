@@ -46,7 +46,7 @@ export function SidebarContent() {
 
   return (
     <>
-      <Link href="/lotes" className="rounded-md px-2 pt-0.5 pb-[18px]">
+      <Link href="/hoy" className="rounded-md px-2 pt-0.5 pb-[18px]">
         <Logo size={24} />
       </Link>
       <nav className="flex flex-1 flex-col gap-4 overflow-y-auto">

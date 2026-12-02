@@ -44,6 +44,8 @@ function avanzar(c: Chorro, prendido: boolean, v: number, largo: number, dt: num
 export interface Carteles {
   aparatos: Record<string, string>;
   tachos: string[];
+  /** Por tacho (mismo orden): listo para cosechar. */
+  cosechar: boolean[];
 }
 
 /** Zoom por pixel de rueda: una muesca (~100 px) acerca ~16 %. */
@@ -121,8 +123,9 @@ export function FructificacionVivo({ arte, estado, label, carteles }: { arte: Ar
     atras.current?.querySelectorAll<SVGGElement>("[data-tacho]").forEach((g) => {
       if (Number(g.dataset.tacho) < cantidadTachos) g.removeAttribute("display");
       else g.setAttribute("display", "none");
+      g.toggleAttribute("data-cosechar", !!carteles.cosechar[Number(g.dataset.tacho)]);
     });
-  }, [cantidadTachos]);
+  }, [cantidadTachos, carteles.cosechar]);
 
   const mostrarCartel = (e: React.PointerEvent) => {
     const pieza = (e.target as Element).closest<SVGElement>("[data-info],[data-tacho]");

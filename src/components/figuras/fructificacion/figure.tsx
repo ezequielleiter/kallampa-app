@@ -14,6 +14,8 @@ export interface TachoFigura {
   /** Nombre del tipo de hongo del lote (p. ej. "Reishi"). */
   hongo: string;
   codigo: string;
+  /** Cumplio sus dias de fructificacion: se resalta para ir a cosecharlo. */
+  cosechar?: boolean;
 }
 
 export function FiguraInvernadero({ arte, estado, nombre, tachos = [] }: { modelo?: ModeloInvernadero | null; arte: ArteFigura | undefined; estado: EstadoFigura; nombre: string; tachos?: TachoFigura[] }) {
@@ -38,7 +40,8 @@ export function FiguraInvernadero({ arte, estado, nombre, tachos = [] }: { model
           ? `${t("cartel.sensorNombre")} · ${t("cartel.sinDato")}`
           : t("cartel.sensor", { temp: num(estado.temperatura), humedad: num(estado.humedad) }),
     },
-    tachos: tachos.map((x) => t("cartel.tacho", { hongo: x.hongo, codigo: x.codigo })),
+    tachos: tachos.map((x) => t("cartel.tacho", { hongo: x.hongo, codigo: x.codigo }) + (x.cosechar ? `\n${t("cartel.cosechar")}` : "")),
+    cosechar: tachos.map((x) => !!x.cosechar),
   };
   const conTachos = tachos.length ? ` · ${t("tachos", { n: tachos.length, hongos: [...new Set(tachos.map((x) => x.hongo))].join(", ") })}` : "";
   return (

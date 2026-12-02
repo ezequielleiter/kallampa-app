@@ -66,7 +66,7 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
       className={cn(
         "bg-(image:--rule-fade-soft) bg-[length:100%_1px] bg-bottom bg-no-repeat transition-colors",
         "hover:[background-image:linear-gradient(color-mix(in_srgb,var(--color-text)_4%,transparent),color-mix(in_srgb,var(--color-text)_4%,transparent)),var(--rule-fade-soft)] hover:bg-[length:100%_100%,100%_1px]",
-        "data-[state=selected]:bg-surface-selected",
+        "data-[state=selected]:bg-accent-900",
         className
       )}
       {...props}

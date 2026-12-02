@@ -96,7 +96,10 @@
       "cancelar": "Cancelar",
       "confirmar": "Pasar a fructificación",
       "successMessage": "{codigo} pasó a fructificación",
-      "errorMessage": "No se pudo pasar a fructificación"
+      "errorMessage": "No se pudo pasar a fructificación",
+      "errorParcial": "Pasaron {ok} de {total}. Revisá los que quedaron.",
+      "successVarios": "{count} recipientes pasaron a fructificación",
+      "varios": "{count} recipientes"
     },
     "editarLoteDialog": {
       "title": "Editar lote",
@@ -153,7 +156,13 @@
       "eliminadoMessage": "{codigo} eliminado",
       "eliminarErrorMessage": "No se pudo eliminar el frasco",
       "deshacer": "Deshacer",
-      "deshechoMessage": "{codigo} volvió a {estado}"
+      "deshechoMessage": "{codigo} volvió a {estado}",
+      "elegir": "Elegir {codigo}",
+      "elegirTodos": "Elegir todos los frascos",
+      "marcarComo": "Marcar {estado}",
+      "masivoMessage": "{count, plural, one {# frasco marcado} other {# frascos marcados}} como {estado}",
+      "masivoDeshecho": "{count, plural, one {Se deshizo el cambio de # frasco} other {Se deshizo el cambio de # frascos}}",
+      "errorMasivo": "{count, plural, one {No se pudo actualizar # frasco} other {No se pudieron actualizar # frascos}}"
     },
     "nuevoRecipienteSheet": {
       "loadJarsError": "No se pudieron cargar los frascos",
@@ -171,12 +180,17 @@
       "jarYaUsado": "ya usado en otro recipiente",
       "tipoSustrato": "Tipo de sustrato",
       "elegirSustrato": "Elegí un sustrato",
-      "pesoSustrato": "Peso de sustrato",
+      "pesoSustrato": "Peso de sustrato por recipiente",
       "precioPorKg": "Precio por kg",
       "fechaInicioIncubacion": "Inicio de incubación",
       "diasEsperadosIncubacion": "Días esperados",
       "cancelar": "Cancelar",
-      "crear": "Crear recipiente"
+      "crear": "Crear recipiente",
+      "cantidad": "Cantidad de recipientes",
+      "cantidadHelp": "Se crean todos iguales, cada uno con su número.",
+      "errorCantidad": "Ingresá un número entero entre 1 y {max}.",
+      "errorParcial": "Se crearon {creados} de {total}: {motivo}",
+      "successVarios": "{count} recipientes creados ({desde} a {hasta})"
     },
     "oleadaFormDialog": {
       "editTitle": "Editar oleada",
@@ -206,7 +220,9 @@
       "cancelar": "Cancelar",
       "confirmar": "Confirmar",
       "successMessage": "{codigo} marcado como {estado}",
-      "errorMessage": "No se pudo actualizar el recipiente"
+      "errorMessage": "No se pudo actualizar el recipiente",
+      "errorParcial": "Se actualizaron {ok} de {total}. Revisá los que quedaron.",
+      "successVarios": "{count} recipientes marcados como {estado}"
     },
     "recipientesTable": {
       "title": "Incubación",
@@ -226,7 +242,12 @@
       "pasarAFructificacion": "Pasar a fructificación",
       "marcarFinalizado": "Marcar finalizado",
       "marcarContaminado": "Marcar contaminado",
-      "marcarDescartado": "Marcar descartado"
+      "marcarDescartado": "Marcar descartado",
+      "elegir": "Elegir {codigo}",
+      "elegirTodos": "Elegir todos los recipientes en curso",
+      "finalizar": "Finalizar",
+      "contaminado": "Contaminado",
+      "descartar": "Descartar"
     },
     "tareaFormDialog": {
       "editTitle": "Editar tarea",
@@ -698,6 +719,11 @@
       "kgPorTacho": "≈ {kg} por tacho",
       "ultimoTacho": "el último queda con {kg}",
       "valorInvalido": "Ingresá una cantidad de sustrato y un tamaño de tacho mayores a 0"
+    },
+    "selectionBar": {
+      "label": "Acciones para {count} elegidos",
+      "elegidos": "{count, plural, one {# elegido} other {# elegidos}}",
+      "limpiar": "Quitar la selección"
     }
   }
 }

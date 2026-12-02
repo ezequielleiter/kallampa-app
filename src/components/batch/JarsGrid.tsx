@@ -26,11 +26,15 @@ import {
 } from "@/components/ui/alert-dialog";
 import { StateSelect } from "@/components/kallampa/StateSelect";
 import { EmptyState } from "@/components/kallampa/PageHeader";
+import { RowCheck, SelectionBar } from "@/components/kallampa/SelectionBar";
 import { JAR_ESTADOS, type JarEstado } from "@/lib/constants";
 import { apiFetch } from "@/lib/api-client";
 import type { Jar } from "@/lib/types";
 import { AgregarFrascosDialog } from "./AgregarFrascosDialog";
 import { codigoCorto } from "./lote-view";
+
+// Lo que se marca de a muchos en la sala; "usado" lo pone la incubacion sola.
+const MASIVOS: JarEstado[] = ["colonizado", "contaminado"];
 
 interface JarsGridProps {
   batchId: string;
@@ -46,6 +50,42 @@ export function JarsGrid({ batchId, numeroLote, jars, onChanged }: JarsGridProps
   const [agregarOpen, setAgregarOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<Jar | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [elegidos, setElegidos] = useState<Set<string>>(new Set());
+  const seleccion = jars.filter((j) => elegidos.has(j._id));
+  function elegir(id: string, v: boolean) {
+    setElegidos((prev) => {
+      const next = new Set(prev);
+      if (v) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+  }
+
+  // Todos los elegidos al mismo estado; el toast deshace devolviendo a cada uno el suyo.
+  async function handleEstadoMasivo(estado: JarEstado) {
+    const cambian = seleccion.filter((j) => j.estado !== estado);
+    setElegidos(new Set());
+    if (cambian.length === 0) return;
+    const res = await Promise.allSettled(cambian.map((j) => patchEstado(j, estado)));
+    const hechos = cambian.filter((_, i) => res[i].status === "fulfilled");
+    const fallidos = cambian.length - hechos.length;
+    if (fallidos) toast.error(t("errorMasivo", { count: fallidos }));
+    if (hechos.length) {
+      toast.success(t("masivoMessage", { count: hechos.length, estado: tEstado(estado).toLowerCase() }), {
+        duration: 8000,
+        action: {
+          label: t("deshacer"),
+          onClick: async () => {
+            const vuelta = await Promise.allSettled(hechos.map((j) => patchEstado(j, j.estado)));
+            if (vuelta.some((r) => r.status === "rejected")) toast.error(t("errorMessage"));
+            else toast.success(t("masivoDeshecho", { count: hechos.length }));
+            onChanged();
+          },
+        },
+      });
+    }
+    onChanged();
+  }
 
   async function patchEstado(jar: Jar, estado: JarEstado) {
     await apiFetch(`/api/jars/${jar._id}`, {
@@ -113,6 +153,13 @@ export function JarsGrid({ batchId, numeroLote, jars, onChanged }: JarsGridProps
         <Table minWidth={300}>
           <TableHeader>
             <TableRow>
+              <TableHead className="w-8">
+                <RowCheck
+                  checked={seleccion.length === jars.length}
+                  onChange={(v) => setElegidos(v ? new Set(jars.map((j) => j._id)) : new Set())}
+                  label={t("elegirTodos")}
+                />
+              </TableHead>
               <TableHead className="whitespace-normal md:whitespace-nowrap">{t("numeroGuia")}</TableHead>
               <TableHead>{t("estado")}</TableHead>
               <TableHead className="text-right">
@@ -122,7 +169,10 @@ export function JarsGrid({ batchId, numeroLote, jars, onChanged }: JarsGridProps
           </TableHeader>
           <TableBody>
             {jars.map((jar) => (
-              <TableRow key={jar._id}>
+              <TableRow key={jar._id} data-state={elegidos.has(jar._id) ? "selected" : undefined}>
+                <TableCell>
+                  <RowCheck checked={elegidos.has(jar._id)} onChange={(v) => elegir(jar._id, v)} label={t("elegir", { codigo: jar.numeroGuia })} />
+                </TableCell>
                 <TableCell>
                   {/* En el celular alcanza con "F01": el lote ya esta en la cabecera. */}
                   <span className="md:hidden">{codigoCorto(jar.numeroGuia)}</span>
@@ -165,6 +215,14 @@ export function JarsGrid({ batchId, numeroLote, jars, onChanged }: JarsGridProps
           </TableBody>
         </Table>
       )}
+
+      <SelectionBar count={seleccion.length} onClear={() => setElegidos(new Set())}>
+        {MASIVOS.map((estado) => (
+          <Button key={estado} size="sm" variant={estado === "colonizado" ? "default" : "destructive"} onClick={() => handleEstadoMasivo(estado)}>
+            {t("marcarComo", { estado: tEstado(estado).toLowerCase() })}
+          </Button>
+        ))}
+      </SelectionBar>
 
       <AgregarFrascosDialog
         open={agregarOpen}

@@ -30,7 +30,8 @@
       "seguimiento": "Seguimiento",
       "recursos": "Recursos"
     },
-    "monitoreo": "Vista de monitoreo"
+    "monitoreo": "Vista de monitoreo",
+    "hoy": "Hoy"
   },
   "auth": {
     "login": {
