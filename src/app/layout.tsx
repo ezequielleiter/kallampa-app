@@ -19,11 +19,11 @@ export const metadata: Metadata = {
 };
 
 // `data-theme` elige el bloque de tokens de src/styles/kallampa/tokens.css.
-// Hoy hay un solo tema (oscuro); para sumar otro, definir sus primitivos bajo
+// Hoy hay un solo tema (claro, el de la landing); para sumar otro, definir sus primitivos bajo
 // `[data-theme="<nombre>"]` y cambiar este atributo.
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" data-theme="kallampa-dark" className={`${archivo.variable} h-full`}>
+    <html lang="es" data-theme="kallampa-chapa" className={`${archivo.variable} h-full`}>
       <body className="min-h-full">
         <LocaleProvider>
           <AuthGate>{children}</AuthGate>

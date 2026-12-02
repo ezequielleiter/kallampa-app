@@ -59,7 +59,7 @@ export function SidebarContent() {
           >
             <span
               id={`nav-${group.key}`}
-              className="px-2.5 pb-1 text-[11px] tracking-[0.08em] text-text-subtle uppercase"
+              className="px-2.5 pb-1 text-[12.5px] font-medium text-text-subtle"
             >
               {t(`grupos.${group.key}`)}
             </span>

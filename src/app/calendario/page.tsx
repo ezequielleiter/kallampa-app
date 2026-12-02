@@ -190,7 +190,7 @@ export default function CalendarioPage() {
             {DIAS_SEMANA.map((d) => (
               <div
                 key={d}
-                className="px-2 pt-0.5 pb-1.5 text-[11px] tracking-[0.08em] text-text/60 uppercase"
+                className="px-2 pt-0.5 pb-1.5 text-[11px] text-text/60"
               >
                 {d}
               </div>

@@ -35,9 +35,9 @@ export function statusTone(estado: string): StatusTone {
   return TONE_BY_ESTADO[estado] ?? "done";
 }
 
-const BADGE_VARIANT: Record<StatusTone, "default" | "secondary" | "outline" | "destructive"> = {
+const BADGE_VARIANT: Record<StatusTone, "default" | "secondary" | "outline" | "destructive" | "rele"> = {
   progress: "secondary",
-  active: "default",
+  active: "rele",
   done: "outline",
   discarded: "outline",
   danger: "destructive",

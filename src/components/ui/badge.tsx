@@ -18,6 +18,8 @@ const badgeVariants = cva(
         secondary: "border-accent py-[2px] text-accent",
         outline: "bg-neutral-800 text-neutral-100",
         destructive: "bg-danger-bg text-danger-text",
+        // En marcha: verde rele, como en la landing.
+        rele: "bg-[color-mix(in_srgb,var(--color-rele)_16%,transparent)] text-(--color-rele-text)",
         ghost: "text-text-muted",
         link: "text-accent-300 underline-offset-4 hover:underline",
       },

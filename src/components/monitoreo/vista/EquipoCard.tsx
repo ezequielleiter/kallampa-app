@@ -78,7 +78,7 @@ export function EquipoCard({
     >
       <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-divider px-4 py-2">
         <div className="min-w-0">
-          <div className="truncate text-xs tracking-[0.08em] text-text-subtle uppercase">{invernadero.nombre}</div>
+          <div className="truncate text-xs text-text-subtle">{invernadero.nombre}</div>
           <h2 className="m-0 truncate text-[15px] font-medium">{equipo.nombre}</h2>
         </div>
         <div className="flex items-center gap-2 text-xs tabular-nums">
@@ -89,7 +89,7 @@ export function EquipoCard({
               s ? "bg-accent motion-safe:animate-pulse" : offline ? "bg-danger" : conexion === "conectado" && !sinLocal ? "bg-accent" : "bg-neutral-500"
             )}
           />
-          <span className={cn("font-medium tracking-[0.06em] uppercase", offline ? "text-danger-text" : "text-text-body")}>
+          <span className={cn("font-medium", offline ? "text-danger-text" : "text-text-body")}>
             {s ? t("vivo.enVivo") : sinLocal ? t("vivo.sinLocal") : t(`conexion.${conexion}`)}
           </span>
           {s ? (
@@ -211,9 +211,9 @@ function Lectura({
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
       <div className="flex items-baseline justify-between gap-2 text-xs">
-        <span className="tracking-[0.08em] text-text-subtle uppercase">{label}</span>
+        <span className="text-text-subtle">{label}</span>
         {fuera && (
-          <span className="flex items-center gap-0.5 font-medium tracking-[0.06em] text-danger-text uppercase">
+          <span className="flex items-center gap-0.5 font-medium text-danger-text">
             <Flecha aria-hidden="true" weight="fill" className="size-3" />
             {t(fuera)}
           </span>
@@ -267,7 +267,7 @@ function AparatoFila({
       <span className="ml-auto whitespace-nowrap text-text-subtle">{t("sala.uso24", { pct: fmt.pct(uso, 0) })}</span>
       <span
         className={cn(
-          "w-[7.5rem] shrink-0 rounded-sm px-1.5 py-0.5 text-right font-tele font-medium tracking-[0.04em] uppercase",
+          "w-[7.5rem] shrink-0 rounded-sm px-1.5 py-0.5 text-right font-tele font-medium",
           on ? "bg-accent/15 text-text-strong" : "text-text-subtle"
         )}
       >

@@ -18,7 +18,7 @@ export function Software() {
           <p className="mt-8 mb-0 text-[13px] text-[#9aa49e]">{t("nota")}</p>
         </div>
         <div className="mx-auto w-[min(100%,360px)] rounded-[40px] bg-[#0e141a] p-3 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.8)]">
-          <div className="overflow-hidden rounded-[30px] bg-bg px-3 pt-8 pb-5">
+          <div className="overflow-hidden rounded-[30px] bg-bg px-3 pt-8 pb-5 text-text">
             <GreenhousePanel />
           </div>
         </div>

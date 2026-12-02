@@ -57,7 +57,7 @@ function TraceNode({
       )}
     >
       <Icon className="size-4 shrink-0 text-accent" />
-      <span className="text-[11px] tracking-[0.08em] text-text-subtle uppercase">{label}</span>
+      <span className="text-[11px] text-text-subtle">{label}</span>
       <span className="font-medium tabular-nums">{code}</span>
       {children}
     </button>
@@ -338,7 +338,7 @@ export default function TrazabilidadPage() {
       {loteSeleccionado && (
         <div className="flex flex-col gap-4 rounded-lg bg-surface-card px-5 py-4 shadow-sm">
           <section className="flex flex-col gap-2">
-            <h2 className="m-0 text-xs font-normal tracking-[0.05em] text-accent uppercase">
+            <h2 className="m-0 text-xs font-normal text-accent">
               {t("whereFrom")}
             </h2>
             {ancestros.length === 0 ? (
@@ -389,7 +389,7 @@ export default function TrazabilidadPage() {
           </section>
 
           <section className="flex flex-col gap-2">
-            <h2 className="m-0 text-xs font-normal tracking-[0.05em] text-accent uppercase">
+            <h2 className="m-0 text-xs font-normal text-accent">
               {ancestros.length > 0
                 ? t("selectedLoteAndDescendants")
                 : t("loteAndDescendants")}

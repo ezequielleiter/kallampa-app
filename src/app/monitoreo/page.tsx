@@ -88,7 +88,7 @@ export default function MonitoreoPage() {
       <header className="flex flex-wrap items-center gap-x-6 gap-y-2">
         <div className="flex items-center gap-2.5">
           <Logo size={24} wordmark={false} />
-          <h1 className="m-0 text-sm font-medium tracking-[0.12em] uppercase">{t("sala.titulo")}</h1>
+          <h1 className="m-0 text-sm font-medium">{t("sala.titulo")}</h1>
         </div>
 
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs tabular-nums">
@@ -184,7 +184,7 @@ function Panel({
 }) {
   return (
     <section className="flex min-h-0 flex-col rounded-lg border border-divider bg-surface-card">
-      <h2 className="m-0 flex items-center justify-between border-b border-divider px-4 py-2.5 text-xs font-medium tracking-[0.08em] uppercase">
+      <h2 className="m-0 flex items-center justify-between border-b border-divider px-4 py-2.5 text-xs font-medium">
         <span>{titulo}</span>
         {contador != null && <span className="font-tele text-text-subtle tabular-nums">{contador}</span>}
       </h2>

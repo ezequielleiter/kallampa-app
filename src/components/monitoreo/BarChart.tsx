@@ -7,11 +7,13 @@ import { formatTick, xTicks, yDomain } from "@/lib/monitoreo/escalas";
 import type { Rango, SerieRow, TipoSerie } from "@/lib/monitoreo/tipos";
 import { formatDuracion, formatHora } from "./formato";
 
-// Enfasis: un color + gris sobre --surface-card (#26333f). El dato siempre
+// Enfasis: un color + gris sobre --surface-card (#eef0ec). El dato siempre
 // esta tambien en el tooltip y en la tabla de ciclos. No variar la opacidad
 // segun el tiempo prendido (eso va en el tooltip).
-export const COLOR_PRENDIDO = "#f2c230"; // --color-accent (amarillo señal)
-export const COLOR_APAGADO = "#5d6a74"; // entre neutral-600 y neutral-700
+// Prendido en el amarillo oscuro de la rampa (3:1 sobre la tarjeta; el amarillo
+// señal puro no llega), apagado en gris claro.
+export const COLOR_PRENDIDO = "#b8890f"; // entre accent-400 y accent-500
+export const COLOR_APAGADO = "#a3aca6"; // --color-neutral-700
 
 export interface RefLine {
   value: number;

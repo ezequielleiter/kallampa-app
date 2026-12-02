@@ -122,7 +122,7 @@ export function InvernaderoFormDialog({
           </Field>
 
           <div>
-            <p className="mb-2 text-xs tracking-[0.05em] text-text-subtle uppercase">
+            <p className="mb-2 text-[13px] font-medium text-text-subtle">
               {t("medidasTitle")}
             </p>
             <div className="grid grid-cols-3 gap-3">

@@ -62,7 +62,7 @@ export function MonitoreoInvernadero({ arte }: { arte: Partial<Record<ModeloInve
       <header className="flex flex-wrap items-center gap-x-6 gap-y-2">
         <div className="flex min-w-0 items-center gap-2.5">
           <Logo size={24} wordmark={false} />
-          <h1 className="m-0 text-sm font-medium tracking-[0.12em] uppercase">{t("detalle.titulo")}</h1>
+          <h1 className="m-0 text-sm font-medium">{t("detalle.titulo")}</h1>
           {inv && <span className="truncate text-sm text-text-subtle">{inv.nombre}</span>}
         </div>
         {mqtt === "sin_config" && equipos.length > 0 && <p className="m-0 max-w-md text-xs text-text-subtle">{t("vivo.sinConfig")}</p>}

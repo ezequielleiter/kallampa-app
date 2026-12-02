@@ -83,7 +83,7 @@ export function ContactSection() {
         <form
           onSubmit={handleSubmit(onSubmit)}
           noValidate
-          className="relative grid grid-cols-2 gap-3.5 rounded-md bg-[var(--l-tinta)] p-6 text-text lg:mt-3"
+          className="relative grid grid-cols-2 gap-3.5 rounded-md bg-[var(--l-clara)] p-6 shadow-[0_2px_0_var(--l-tinta)] lg:mt-3"
         >
           <Field
             className="col-span-full"
@@ -190,7 +190,7 @@ export function ContactSection() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="landing-btn cursor-pointer border-[var(--l-senal)] bg-transparent text-[var(--l-senal)] hover:bg-white/5 disabled:cursor-progress disabled:opacity-60"
+              className="landing-btn cursor-pointer bg-transparent disabled:cursor-progress disabled:opacity-60"
             >
               {estado === "enviado" && !isSubmitting && (
                 <CheckCircleIcon className="size-4" />

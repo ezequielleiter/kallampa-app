@@ -70,7 +70,7 @@ export function AlertasPanel({
 
   return (
     <section aria-labelledby="alertas-titulo" className="flex min-h-0 flex-col rounded-lg border border-divider bg-surface-card">
-      <h2 id="alertas-titulo" className="m-0 flex items-center justify-between border-b border-divider px-4 py-2.5 text-xs font-medium tracking-[0.08em] uppercase">
+      <h2 id="alertas-titulo" className="m-0 flex items-center justify-between border-b border-divider px-4 py-2.5 text-xs font-medium">
         <span>{t("sala.alertas")}</span>
         <span className={alertas.length ? "font-tele text-danger-text tabular-nums" : "font-tele text-text-subtle tabular-nums"}>
           {alertas.length}

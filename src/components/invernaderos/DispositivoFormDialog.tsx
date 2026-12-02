@@ -182,7 +182,7 @@ export function DispositivoFormDialog({
             </div>
           </Field>
 
-          <p className="mt-1 mb-0 text-xs tracking-[0.05em] text-text-subtle uppercase">
+          <p className="mt-1 mb-0 text-[13px] font-medium text-text-subtle">
             {t("monitoreoTitle")}
           </p>
           <Field

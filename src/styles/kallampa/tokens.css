@@ -8,61 +8,67 @@
  *  2. Semánticos (`--surface-*`, `--text-*`, `--status-*`, layout, movimiento):
  *     lo que consumen los componentes. No deberían tener colores literales.
  *
- * Hoy existe un único tema: `kallampa-dark` (también el default en :root).
+ * Hoy existe un único tema: `kallampa-chapa` (también el default en :root),
+ * la misma superficie que la landing.
  */
 
 :root,
-[data-theme="kallampa-dark"] {
-  color-scheme: dark;
+[data-theme="kallampa-chapa"] {
+  color-scheme: light;
 
   /* ---- Primitivos ----
-     Paleta de la landing (chapa, tinta, señal, relé): fondo azul tinta, texto
-     claro como la chapa, amarillo señal para lo activo y verde relé para lo
-     que esta en marcha. Los grises oscuros tiran a la tinta y los claros a la
-     chapa, como en la landing. */
-  --color-bg: #1c2733;
-  --color-surface: #26333f;
-  --color-text: #e8ebe8;
-  --color-accent: #f2c230;
-  --color-accent-2: #f8dd84;
-  --color-divider: color-mix(in srgb, var(--color-text) 14%, transparent);
-  --color-rele: #46a873;
+     Paleta de la landing: fondo gris chapa galvanizada, tarjetas mas claras,
+     texto tinta azul-negra. El amarillo señal es solo relleno de lo activo o
+     seleccionado (nunca texto ni contorno: no se lee sobre claro) y el verde
+     rele marca lo que esta en marcha. */
+  --color-bg: #dde1dc;
+  --color-surface: #eef0ec;
+  --color-text: #1c2733;
+  --color-divider: color-mix(in srgb, var(--color-text) 16%, transparent);
+  --color-rele: #2f7d55;
+  --color-rele-text: #245f41;
 
-  --color-neutral-100: #f1f3f1;
-  --color-neutral-200: #e2e6e3;
-  --color-neutral-300: #c9d0cb;
-  --color-neutral-400: #a6afa9;
-  --color-neutral-500: #87918c;
-  --color-neutral-600: #69746f;
-  --color-neutral-700: #4c5862;
-  --color-neutral-800: #36434e;
-  --color-neutral-900: #141c24;
+  /* Rampa de acento con los roles de la app: la base y los pasos claros se
+     usan como trazo y texto (tinta); los pasos 600–900 como relleno (amarillo). */
+  --color-accent: #1c2733;
+  --color-accent-2: #4f5a54;
+  --color-accent-100: #1c2733;
+  --color-accent-200: #1c2733;
+  --color-accent-300: #1c2733;
+  --color-accent-400: #6b5410;
+  --color-accent-500: #c99d1c;
+  --color-accent-600: #d9a913;
+  --color-accent-700: #e8b923;
+  --color-accent-800: #f2c230;
+  --color-accent-900: #f7e4a0;
 
-  --color-accent-100: #fdf4d3;
-  --color-accent-200: #f8dd84;
-  --color-accent-300: #f5cf5a;
-  --color-accent-400: #f3c63f;
-  --color-accent-500: #f2c230;
-  --color-accent-600: #c99d1c;
-  --color-accent-700: #8f7116;
-  --color-accent-800: #4d4114;
-  --color-accent-900: #3a3317;
+  /* Grises desde el fondo hacia la tinta: 900 es el mas cercano al fondo
+     (hundido), 100 el mas oscuro. */
+  --color-neutral-100: #1c2733;
+  --color-neutral-200: #2a343c;
+  --color-neutral-300: #3a453f;
+  --color-neutral-400: #4f5a54;
+  --color-neutral-500: #66716b;
+  --color-neutral-600: #7f8a84;
+  --color-neutral-700: #a3aca6;
+  --color-neutral-800: #c6ccc7;
+  --color-neutral-900: #d3d8d3;
 
   /* Banda de sección (superficies grandes de marketing). */
-  --color-section: #24303b;
-  --color-section-glow: #2c3a47;
-  --color-section-ghost: #3f4d59;
+  --color-section: #eef0ec;
+  --color-section-glow: #e6e9e5;
+  --color-section-ghost: #c6ccc7;
 
-  /* Peligro / contaminación: único color fuera de la paleta mono, bajo croma. */
-  --color-danger: oklch(0.64 0.13 28);
-  --color-danger-text: oklch(0.78 0.1 28);
-  --color-danger-bg: color-mix(in oklch, var(--color-danger) 18%, transparent);
+  /* Peligro / contaminación: único color fuera de la paleta, bajo croma. */
+  --color-danger: oklch(0.56 0.15 28);
+  --color-danger-text: oklch(0.46 0.14 28);
+  --color-danger-bg: color-mix(in oklch, var(--color-danger) 14%, transparent);
 
-  /* Elevación: en oscuro, borde fino + oscuridad ambiente. */
+  /* Elevación: borde fino y sombra corta de tinta. */
   --shadow-sm: 0 0 0 1px var(--color-neutral-800);
-  --shadow-md: 0 0 0 1px var(--color-neutral-700), 0 6px 18px rgba(0, 0, 0, 0.55);
-  --shadow-lg: 0 0 0 1px var(--color-neutral-500), 0 16px 40px rgba(0, 0, 0, 0.65);
-  --overlay-base: black;
+  --shadow-md: 0 0 0 1px var(--color-neutral-800), 0 6px 18px rgba(28, 39, 51, 0.12);
+  --shadow-lg: 0 0 0 1px var(--color-neutral-700), 0 16px 40px rgba(28, 39, 51, 0.2);
+  --overlay-base: #1c2733;
 }
 
 :root {
@@ -70,14 +76,15 @@
   --surface-page: var(--color-bg);
   --surface-card: var(--color-surface);
   --surface-inset: var(--color-neutral-900);
-  --surface-selected: var(--color-accent-900);
+  /* Seleccionado: amarillo señal pleno, como las llaves de la landing. */
+  --surface-selected: var(--color-accent-800);
   --surface-overlay: color-mix(in srgb, var(--overlay-base) 55%, transparent);
 
   /* ---- Semánticos: texto ---- */
   --text-strong: var(--color-text);
-  --text-body: color-mix(in srgb, var(--color-text) 78%, transparent);
-  --text-muted: color-mix(in srgb, var(--color-text) 64%, transparent);
-  --text-subtle: color-mix(in srgb, var(--color-text) 55%, transparent);
+  --text-body: color-mix(in srgb, var(--color-text) 88%, transparent);
+  --text-muted: color-mix(in srgb, var(--color-text) 76%, transparent);
+  --text-subtle: color-mix(in srgb, var(--color-text) 68%, transparent);
   --text-accent: var(--color-accent-300);
 
   /* ---- Estados de dominio ---- */
