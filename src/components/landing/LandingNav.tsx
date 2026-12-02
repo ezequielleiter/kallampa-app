@@ -58,21 +58,17 @@ export function LandingNav() {
   return (
     <nav
       aria-label={t("menu")}
-      className="relative z-[2] flex items-center gap-[var(--space-4)] py-[var(--space-3)]"
-      style={{
-        paddingInline:
-          "max(clamp(20px,5vw,72px),calc((100% - 1200px) / 2 + clamp(20px,5vw,72px)))",
-      }}
+      className="landing-wrap relative z-[2] flex items-center gap-6 py-4 text-[var(--l-tinta)] [--color-accent:var(--l-rele)] [--color-neutral-600:var(--l-acero)] [--color-text:var(--l-tinta)]"
     >
-      <Link href="/" className="mr-auto" aria-label="Kallampa">
+      <Link href="/" className="mr-auto no-underline!" aria-label="Kallampa">
         <Marca />
       </Link>
-      <div className="hidden items-center gap-[var(--space-4)] text-sm md:flex">
-        <a href="#modulos">{t("modulos")}</a>
-        <a href="#trazabilidad">{t("trazabilidad")}</a>
-        <a href="#invernaderos">{t("invernaderos")}</a>
-        <a href="#cooperativas">{t("cooperativas")}</a>
-        <a href="#contacto">{t("contacto")}</a>
+      <div className="hidden items-center gap-5 text-[14.5px] font-medium md:flex">
+        {(["control", "cultivos", "como", "panelSeccion", "contacto"] as const).map((k) => (
+          <a key={k} href={`#${k === "panelSeccion" ? "panel" : k}`} className="no-underline! hover:underline!">
+            {t(k)}
+          </a>
+        ))}
       </div>
       {conSesion ? (
         <Link href="/lotes" className="landing-btn">

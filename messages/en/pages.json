@@ -339,21 +339,50 @@
     },
     "landing": {
       "nav": {
-        "modulos": "Modules",
-        "trazabilidad": "Traceability",
-        "invernaderos": "Greenhouses",
+        "control": "What we automate",
+        "cultivos": "Crops",
+        "como": "How we work",
+        "panelSeccion": "Dashboard",
         "contacto": "Contact",
         "login": "Log in",
         "panel": "Go to dashboard",
-        "menu": "Main navigation",
-        "cooperativas": "About us"
+        "menu": "Main navigation"
       },
       "hero": {
-        "titulo1": "From mycelium to harvest.",
-        "titulo2": "Every batch, under control.",
-        "bajada": "Kallampa is the management system for mushroom farms: production, contamination control, cloning, traceability, costs and your greenhouse climate, in one place.",
-        "autoria": "Made by the Teo and Lawal worker cooperatives, grower to grower.",
-        "cta": "Request climate control"
+        "titulo": "We automate the climate of your grow.",
+        "bajada": "We install controllers for humidity, temperature, CO₂, exhaust, irrigation and lighting, and leave them running. We use them every day on our own mushroom farm.",
+        "figuraAria": "Cutaway greenhouse with its equipment: fogger, heater, exhaust fan, irrigation, lights, sensor and controller. Pick a variable to see which device turns on.",
+        "llaves": "Variables we automate"
+      },
+      "whatsapp": {
+        "cta": "Message us on WhatsApp",
+        "mensaje": "Hi, I want to automate my grow."
+      },
+      "variables": {
+        "humedad": {
+          "titulo": "Humidity",
+          "regla": "Below 85 %, the controller turns on the fogger until it reaches 92 %."
+        },
+        "temperatura": {
+          "titulo": "Temperature",
+          "regla": "Below 19 °C, it turns on the heater until it reaches 21 °C."
+        },
+        "co2": {
+          "titulo": "CO₂",
+          "regla": "The sensor reads CO₂ all the time. Above 900 ppm, it runs the exhaust fan until it drops below 800 ppm."
+        },
+        "extraccion": {
+          "titulo": "Exhaust",
+          "regla": "The exhaust fan renews the air on a schedule or when CO₂ or temperature climb too high."
+        },
+        "riego": {
+          "titulo": "Irrigation",
+          "regla": "Waters on a schedule or by sensor, drip by drip, in the right amount."
+        },
+        "luz": {
+          "titulo": "Lighting",
+          "regla": "Turns the lights on at 08:00 and off 12 hours later."
+        }
       },
       "panel": {
         "titulo": "Sample greenhouse",
@@ -368,103 +397,71 @@
         "extractor": "Exhaust fan",
         "calefactor": "Heater",
         "enEspera": "Standby",
-        "aria": "Sample greenhouse dashboard with live readings",
-        "proximamente": "Coming soon"
+        "aria": "Sample greenhouse dashboard with live readings"
       },
-      "traz": {
-        "titulo": "One batch, from strain to sale.",
-        "lote": "Sample batch OST-L-2026-007",
-        "especie": "Pleurotus djamor",
-        "etapas": {
-          "cepa": "Strain",
-          "clonacion": "Cloning",
-          "inoculacion": "Inoculation",
-          "incubacion": "Incubation",
-          "fructificacion": "Fruiting",
-          "cosecha": "Harvest",
-          "venta": "Sale"
+      "cultivos": {
+        "titulo": "For indoor crops.",
+        "texto": "We started with mushrooms, because that is what we grow. The same works for any space where climate decides the harvest.",
+        "propio": "What we grow",
+        "hongos": {
+          "titulo": "Mushrooms",
+          "texto": "Incubation and fruiting: high humidity, steady temperature and fresh air."
         },
-        "metas": {
-          "cepa": "P. djamor · M-03",
-          "clonacion": "G2 · plate 11",
-          "inoculacion": "120 bags · 09/02",
-          "incubacion": "14 days · 24 °C",
-          "fructificacion": "Greenhouse 02",
-          "cosecha": "38.4 kg · BE 82 %",
-          "venta": "Central market"
+        "hortalizas": {
+          "titulo": "Greenhouse vegetables",
+          "texto": "Temperature, ventilation and irrigation, so the greenhouse doesn't depend on opening and closing by hand."
+        },
+        "hidroponia": {
+          "titulo": "Hydroponics",
+          "texto": "Irrigation cycles, lighting and room climate."
+        },
+        "plantines": {
+          "titulo": "Seedlings",
+          "texto": "Even humidity and temperature at the most delicate stage."
+        },
+        "otro": "Another crop or another kind of facility?",
+        "otroLink": "Tell us what you need."
+      },
+      "proceso": {
+        "titulo": "How we work.",
+        "texto": "We don't sell a box for you to install: we come, set it up and leave it running with your crop.",
+        "escribis": {
+          "titulo": "You message us",
+          "texto": "Tell us what you grow, where, and what you want to automate."
+        },
+        "visita": {
+          "titulo": "We visit the site",
+          "texto": "We measure the space and see which equipment you have and what's missing."
+        },
+        "instalacion": {
+          "titulo": "We install",
+          "texto": "We mount the controllers and sensors and wire them to your equipment."
+        },
+        "ajuste": {
+          "titulo": "We tune and support",
+          "texto": "We set the ranges with you, fine-tune them with the crop running, and stay available."
         }
       },
-      "modulos": {
-        "titulo": "The whole growing cycle, connected.",
-        "produccion": {
-          "titulo": "Production",
-          "texto": "Log each batch by species, grain and substrate, follow its stages against the expected dates and record every flush. Yield and biological efficiency are calculated for you."
-        },
-        "contaminacion": {
-          "titulo": "Contamination control",
-          "texto": "Flag contaminated jars and containers with the reason, and trace each one back to its batch and its source jar.",
-          "alerta": "R14 · Trichoderma",
-          "origen": "Source: jar F03",
-          "proximamente": "record the agent and the sterilization run, and see where it repeats."
-        },
-        "clonacion": {
-          "titulo": "Cloning and mycelium",
-          "texto": "Clone from plates, bought mycelium or grain jars, make liquid culture and follow the batch → clone → batch tree of every crop.",
-          "madre": "Mother",
-          "placa": "plate 01",
-          "enPrueba": "testing",
-          "proximamente": "generations per strain with their yield, to decide which one to keep propagating."
-        },
-        "costos": {
-          "titulo": "Costs and sales",
-          "texto": "Each batch’s grain and substrate add up to its total cost and cost per kilo. With sales and losses logged, you see the real margin.",
-          "costoKg": "Cost per kg · OST-L-2026-007",
-          "sustrato": "Substrate",
-          "proximamente": "energy, labor and supplies assigned to each batch.",
-          "grano": "Grain",
-          "precioVenta": "Average sale price"
+      "panelIncluido": {
+        "titulo": "And you follow it from your phone.",
+        "texto": "Every installation comes with Kallampa, our dashboard: live temperature, humidity and CO₂, each day's history, and how long each device ran.",
+        "hongosTitulo": "If you grow mushrooms, also:",
+        "hongosTexto": "batches and stages, grain jars and substrate, flushes and biological efficiency, contamination, cloning, traceability for every jar, cost per kilo and sales.",
+        "nota": "Samples use example data.",
+        "ciclos": {
+          "titulo": "Heater · Greenhouse 02",
+          "hoy": "Today's cycles",
+          "total": "On today"
         },
         "lotes": {
-          "shiitake": "Shiitake",
           "ostra": "Pink oyster",
-          "melena": "Lion's mane",
-          "incubacion": "Incubation",
+          "shiitake": "Shiitake",
           "fructificacion": "Fruiting",
-          "inoculacion": "Inoculation"
-        },
-        "nota": "Samples use example data.",
-        "proximamente": "Coming soon"
-      },
-      "auto": {
-        "titulo": "Heating and humidity, under control.",
-        "texto": "We install our own ESP32 controllers that switch heating and humidification on within the configured ranges. In Kallampa you see temperature, humidity and how long each device ran, with its cycle table.",
-        "tagHumedad": "Relative humidity",
-        "tagTemperatura": "Temperature",
-        "tagCo2": "CO₂",
-        "tagAlertas": "Alerts",
-        "si": "If",
-        "activarRegla": "Enable rule: {regla}",
-        "reglasActivas": "{n, plural, one {# active rule} other {# active rules}}",
-        "reglas": {
-          "hrAccion": "Mister 30 s",
-          "hrMeta": "Fruiting · every 5 min",
-          "co2Accion": "Exhaust fan at 60 %",
-          "co2Meta": "Fruiting",
-          "tBajaAccion": "Heater",
-          "tBajaMeta": "All stages",
-          "tAltaAccion": "WhatsApp alert",
-          "tAltaMeta": "Incubation"
-        },
-        "proximamente": "Coming soon",
-        "reglasTitulo": "Per-stage rules from the dashboard",
-        "reglasTexto": "This is how you’ll set them, with CO₂ sensors and WhatsApp alerts."
+          "incubacion": "Incubation"
+        }
       },
       "contacto": {
-        "titulo": "We install climate control in your greenhouse.",
-        "texto": "Climate control needs controllers and sensors on site. Tell us about your farm and we’ll get in touch to assess the installation.",
-        "paso1": "Site visit and space measurement",
-        "paso2": "Installing the ESP32 controllers with their temperature and humidity sensors",
-        "paso3": "Setting the ranges and connecting your charts in Kallampa",
+        "titulo": "Tell us what you want to automate.",
         "nombre": "Name",
         "nombrePh": "Your name",
         "correo": "Email",
@@ -476,7 +473,7 @@
         "superficie": "Approx. area",
         "superficiePh": "E.g. 120 m²",
         "mensaje": "Message",
-        "mensajePh": "Species, stage you want to automate, location…",
+        "mensajePh": "What you grow, what you want to automate, where you are…",
         "enviar": "Send inquiry",
         "enviando": "Sending…",
         "enviado": "We got your inquiry and will get in touch.",
@@ -487,13 +484,6 @@
       "footer": {
         "desarrollado": "Developed as an inter-cooperative project by",
         "copyright": "© 2026 Kallampa"
-      },
-      "coop": {
-        "titulo1": "Made by two",
-        "titulo2": "worker cooperatives.",
-        "texto": "Kallampa grew out of our own mushroom farm. We use it every day in the lab and in the greenhouse, and we build it together across both cooperatives.",
-        "texto2": "The climate controllers are our own too, and we install them ourselves.",
-        "tipo": "Worker cooperative"
       }
     },
     "herramientas": {

@@ -7,13 +7,11 @@ import { formatTick, xTicks, yDomain } from "@/lib/monitoreo/escalas";
 import type { Rango, SerieRow, TipoSerie } from "@/lib/monitoreo/tipos";
 import { formatDuracion, formatHora } from "./formato";
 
-// Enfasis: un color + gris. Validados contra --surface-card (#232532) con
-// scripts/validate_palette.js del skill dataviz: separacion normal ΔE 16,4 y
-// CVD ΔE 15,3. El gris queda en 2,87:1 de contraste, por eso el dato siempre
+// Enfasis: un color + gris sobre --surface-card (#26333f). El dato siempre
 // esta tambien en el tooltip y en la tabla de ciclos. No variar la opacidad
 // segun el tiempo prendido (eso va en el tooltip).
-export const COLOR_PRENDIDO = "#9184d9"; // --color-accent
-export const COLOR_APAGADO = "#676b7b"; // entre neutral-600 y neutral-700
+export const COLOR_PRENDIDO = "#f2c230"; // --color-accent (amarillo señal)
+export const COLOR_APAGADO = "#5d6a74"; // entre neutral-600 y neutral-700
 
 export interface RefLine {
   value: number;

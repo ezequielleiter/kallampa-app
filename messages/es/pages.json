@@ -339,21 +339,50 @@
     },
     "landing": {
       "nav": {
-        "modulos": "Módulos",
-        "trazabilidad": "Trazabilidad",
-        "invernaderos": "Invernaderos",
+        "control": "Qué automatizamos",
+        "cultivos": "Cultivos",
+        "como": "Cómo trabajamos",
+        "panelSeccion": "Panel",
         "contacto": "Contacto",
         "login": "Iniciar sesión",
         "panel": "Ir al panel",
-        "menu": "Navegación principal",
-        "cooperativas": "Quiénes somos"
+        "menu": "Navegación principal"
       },
       "hero": {
-        "titulo1": "Del micelio a la cosecha.",
-        "titulo2": "Cada lote, bajo control.",
-        "bajada": "Kallampa es el sistema de gestión para cultivos de hongos: producción, control de contaminación, clonación, trazabilidad, costos y el clima de tus invernaderos, en un solo lugar.",
-        "autoria": "Hecho por las cooperativas de trabajo Teo y Lawal, de productor a productor.",
-        "cta": "Pedir el control de clima"
+        "titulo": "Automatizamos el clima de tu cultivo.",
+        "bajada": "Instalamos controladores de humedad, temperatura, CO₂, extracción, riego e iluminación, y los dejamos andando. Los usamos todos los días en nuestro propio cultivo de hongos.",
+        "figuraAria": "Invernadero en corte con sus equipos: nebulizador, calefactor, extractor, riego, luces, sensor y controlador. Elegí una variable para ver qué equipo se enciende.",
+        "llaves": "Variables que automatizamos"
+      },
+      "whatsapp": {
+        "cta": "Escribinos por WhatsApp",
+        "mensaje": "Hola, quiero automatizar mi cultivo."
+      },
+      "variables": {
+        "humedad": {
+          "titulo": "Humedad",
+          "regla": "Si baja de 85 %, el controlador prende el nebulizador hasta llegar a 92 %."
+        },
+        "temperatura": {
+          "titulo": "Temperatura",
+          "regla": "Si baja de 19 °C, prende el calefactor hasta llegar a 21 °C."
+        },
+        "co2": {
+          "titulo": "CO₂",
+          "regla": "El sensor mide el CO₂ todo el tiempo. Si pasa de 900 ppm, prende el extractor hasta bajar de 800 ppm."
+        },
+        "extraccion": {
+          "titulo": "Extracción",
+          "regla": "El extractor renueva el aire por horario o cuando el CO₂ o la temperatura suben de más."
+        },
+        "riego": {
+          "titulo": "Riego",
+          "regla": "Riega por horario o según el sensor, gota a gota y en la cantidad justa."
+        },
+        "luz": {
+          "titulo": "Iluminación",
+          "regla": "Prende las luces a las 08:00 y las apaga 12 horas después."
+        }
       },
       "panel": {
         "titulo": "Invernadero de ejemplo",
@@ -368,103 +397,71 @@
         "extractor": "Extractor",
         "calefactor": "Calefactor",
         "enEspera": "En espera",
-        "aria": "Ejemplo de panel de un invernadero con lecturas en vivo",
-        "proximamente": "Próximamente"
+        "aria": "Ejemplo de panel de un invernadero con lecturas en vivo"
       },
-      "traz": {
-        "titulo": "Un lote, de la cepa a la venta.",
-        "lote": "Lote de ejemplo OST-L-2026-007",
-        "especie": "Pleurotus djamor",
-        "etapas": {
-          "cepa": "Cepa",
-          "clonacion": "Clonación",
-          "inoculacion": "Inoculación",
-          "incubacion": "Incubación",
-          "fructificacion": "Fructificación",
-          "cosecha": "Cosecha",
-          "venta": "Venta"
+      "cultivos": {
+        "titulo": "Para cultivos bajo techo.",
+        "texto": "Empezamos por los hongos, que es lo que cultivamos. Lo mismo sirve para cualquier ambiente donde el clima define la cosecha.",
+        "propio": "Nuestro cultivo",
+        "hongos": {
+          "titulo": "Hongos",
+          "texto": "Incubación y fructificación: humedad alta, temperatura estable y aire renovado."
         },
-        "metas": {
-          "cepa": "P. djamor · M-03",
-          "clonacion": "G2 · placa 11",
-          "inoculacion": "120 bolsas · 02/09",
-          "incubacion": "14 días · 24 °C",
-          "fructificacion": "Invernadero 02",
-          "cosecha": "38,4 kg · EB 82 %",
-          "venta": "Mercado central"
+        "hortalizas": {
+          "titulo": "Hortalizas en invernadero",
+          "texto": "Temperatura, ventilación y riego, para que el invernadero no dependa de abrir y cerrar a mano."
+        },
+        "hidroponia": {
+          "titulo": "Hidroponía",
+          "texto": "Riego por ciclos, iluminación y clima del ambiente."
+        },
+        "plantines": {
+          "titulo": "Plantines y almácigos",
+          "texto": "Humedad y temperatura parejas en la etapa más delicada."
+        },
+        "otro": "¿Otro cultivo u otra instalación?",
+        "otroLink": "Contanos qué necesitás."
+      },
+      "proceso": {
+        "titulo": "Cómo trabajamos.",
+        "texto": "No vendemos una caja para que la instales vos: vamos, la montamos y la dejamos funcionando con tu cultivo.",
+        "escribis": {
+          "titulo": "Nos escribís",
+          "texto": "Nos contás qué cultivás, dónde y qué querés automatizar."
+        },
+        "visita": {
+          "titulo": "Visitamos el lugar",
+          "texto": "Medimos el espacio y vemos qué equipos tenés y cuáles hacen falta."
+        },
+        "instalacion": {
+          "titulo": "Instalamos",
+          "texto": "Montamos los controladores y los sensores, y los conectamos a tus equipos."
+        },
+        "ajuste": {
+          "titulo": "Ajustamos y acompañamos",
+          "texto": "Definimos los rangos con vos, los afinamos con el cultivo en marcha y seguimos a disposición."
         }
       },
-      "modulos": {
-        "titulo": "Todo el ciclo del cultivo, conectado.",
-        "produccion": {
-          "titulo": "Producción",
-          "texto": "Registrá cada lote por especie, grano y sustrato, seguí sus etapas con las fechas esperadas y cargá cada oleada. El rendimiento y la eficiencia biológica se calculan solos."
-        },
-        "contaminacion": {
-          "titulo": "Control de contaminación",
-          "texto": "Marcá frascos y recipientes contaminados, con el motivo, y seguí cada uno hasta su lote y su frasco de origen.",
-          "alerta": "R14 · Trichoderma",
-          "origen": "Origen: frasco F03",
-          "proximamente": "registrar el agente y la tanda de esterilización, y ver dónde se repite."
-        },
-        "clonacion": {
-          "titulo": "Clonación y micelio",
-          "texto": "Cloná desde placas, micelio comprado o frascos de grano, generá micelio líquido y seguí el árbol lote → clonación → lote de cada cultivo.",
-          "madre": "Madre",
-          "placa": "placa 01",
-          "enPrueba": "en prueba",
-          "proximamente": "generaciones por cepa con su rendimiento, para decidir cuál seguir propagando."
-        },
-        "costos": {
-          "titulo": "Costos y ventas",
-          "texto": "El grano y el sustrato de cada lote suman el costo total y el costo por kilo. Con las ventas y las mermas cargadas, ves el margen real.",
-          "costoKg": "Costo por kg · OST-L-2026-007",
-          "sustrato": "Sustrato",
-          "proximamente": "energía, mano de obra e insumos asignados a cada lote.",
-          "grano": "Grano",
-          "precioVenta": "Precio promedio de venta"
+      "panelIncluido": {
+        "titulo": "Y lo seguís desde el celular.",
+        "texto": "Cada instalación viene con Kallampa, nuestro panel: temperatura, humedad y CO₂ en vivo, el historial de cada día y cuánto estuvo prendido cada equipo.",
+        "hongosTitulo": "Si cultivás hongos, además:",
+        "hongosTexto": "lotes y etapas, frascos y sustrato, oleadas y eficiencia biológica, contaminación, clonación, trazabilidad de cada frasco, costos por kilo y ventas.",
+        "nota": "Las muestras usan datos de ejemplo.",
+        "ciclos": {
+          "titulo": "Calefactor · Invernadero 02",
+          "hoy": "Ciclos de hoy",
+          "total": "Encendido hoy"
         },
         "lotes": {
-          "shiitake": "Shiitake",
           "ostra": "Ostra rosada",
-          "melena": "Melena de león",
-          "incubacion": "Incubación",
+          "shiitake": "Shiitake",
           "fructificacion": "Fructificación",
-          "inoculacion": "Inoculación"
-        },
-        "nota": "Las muestras usan datos de ejemplo.",
-        "proximamente": "Próximamente"
-      },
-      "auto": {
-        "titulo": "Calefacción y humedad, bajo control.",
-        "texto": "Instalamos controladores propios con ESP32 que prenden la calefacción y la humidificación según los rangos configurados. En Kallampa ves la temperatura, la humedad y cuánto estuvo prendido cada equipo, con su tabla de ciclos.",
-        "tagHumedad": "Humedad relativa",
-        "tagTemperatura": "Temperatura",
-        "tagCo2": "CO₂",
-        "tagAlertas": "Alertas",
-        "si": "Si",
-        "activarRegla": "Activar regla: {regla}",
-        "reglasActivas": "{n, plural, one {# regla activa} other {# reglas activas}}",
-        "reglas": {
-          "hrAccion": "Nebulizador 30 s",
-          "hrMeta": "Fructificación · cada 5 min",
-          "co2Accion": "Extractor al 60 %",
-          "co2Meta": "Fructificación",
-          "tBajaAccion": "Calefactor",
-          "tBajaMeta": "Todas las etapas",
-          "tAltaAccion": "Alerta por WhatsApp",
-          "tAltaMeta": "Incubación"
-        },
-        "proximamente": "Próximamente",
-        "reglasTitulo": "Reglas por etapa desde el panel",
-        "reglasTexto": "Así vas a poder definirlas, con sensores de CO₂ y avisos por WhatsApp."
+          "incubacion": "Incubación"
+        }
       },
       "contacto": {
-        "titulo": "Instalamos el control de clima en tu invernadero.",
-        "texto": "El control de clima necesita controladores y sensores en el lugar. Contanos sobre tu cultivo y te contactamos para evaluar la instalación.",
-        "paso1": "Visita técnica y medición del espacio",
-        "paso2": "Instalación de los controladores ESP32 con sus sensores de temperatura y humedad",
-        "paso3": "Configuración de los rangos y conexión con tus gráficos en Kallampa",
+        "titulo": "Contanos qué querés automatizar.",
         "nombre": "Nombre",
         "nombrePh": "Tu nombre",
         "correo": "Correo",
@@ -476,7 +473,7 @@
         "superficie": "Superficie aprox.",
         "superficiePh": "Ej.: 120 m²",
         "mensaje": "Mensaje",
-        "mensajePh": "Especies, etapa que querés automatizar, ubicación…",
+        "mensajePh": "Qué cultivás, qué querés automatizar, dónde estás…",
         "enviar": "Enviar consulta",
         "enviando": "Enviando…",
         "enviado": "Recibimos tu consulta, te vamos a contactar.",
@@ -487,13 +484,6 @@
       "footer": {
         "desarrollado": "Desarrollado de forma intercooperativa por",
         "copyright": "© 2026 Kallampa"
-      },
-      "coop": {
-        "titulo1": "Hecho por dos",
-        "titulo2": "cooperativas de trabajo.",
-        "texto": "Kallampa nace de nuestro propio cultivo de hongos. Lo usamos todos los días en el laboratorio y en la carpa, y lo desarrollamos en forma intercooperativa.",
-        "texto2": "Los controladores de clima también son propios, y los instalamos nosotros.",
-        "tipo": "Cooperativa de trabajo"
       }
     },
     "herramientas": {

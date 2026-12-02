@@ -1,47 +1,165 @@
-/* Landing de Kallampa (fuente: "Kallampa Landing.dc.html" de Claude Design).
-   Animaciones propias de la landing; las comunes (k-grow, k-cap, k-spin,
-   k-blink) vienen de src/styles/kallampa/motion.css. Todo se apaga con
-   prefers-reduced-motion (regla global en motion.css). */
+/* Landing de Kallampa: chapa galvanizada, tinta azul-negra y amarillo señal, como
+   las etiquetas de un tablero electrico. Titulos en Archivo ensanchada.
+   Paleta:
+     chapa  #dde1dc  fondo
+     clara  #eef0ec  superficies (la figura)
+     tinta  #1c2733  texto y bandas oscuras
+     acero  #4f5a54  texto secundario (4.9:1 sobre chapa)
+     señal  #f2c230  lo encendido y la accion principal
+     rele   #2f7d55  estado "en marcha" */
 
-@keyframes l-tip {
-  0%,
-  100% {
-    opacity: 0.25;
-    transform: scale(0.6);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1);
-  }
+.landing {
+  --l-chapa: #dde1dc;
+  --l-clara: #eef0ec;
+  --l-tinta: #1c2733;
+  --l-acero: #4f5a54;
+  --l-senal: #f2c230;
+  --l-rele: #2f7d55;
+  min-height: 100dvh;
+  overflow: clip;
+  color: var(--l-tinta);
+  background: var(--l-chapa);
+  font-family: var(--font-brand), system-ui, sans-serif;
+  text-wrap: pretty;
+  color-scheme: light;
 }
-@keyframes l-ring {
-  0% {
-    transform: scale(0.6);
-    opacity: 0.9;
-  }
-  100% {
-    transform: scale(2.4);
-    opacity: 0;
-  }
+.landing ::selection {
+  background: var(--l-senal);
+  color: var(--l-tinta);
 }
+.landing :focus-visible {
+  outline: 2px solid var(--l-tinta);
+  outline-offset: 3px;
+}
+
+.landing a:not(.landing-btn) {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.landing a:not(.landing-btn):hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Contenedor de 1240px con gutter fluido. */
+.landing-wrap {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 64px);
+}
+
+/* Titulos: Archivo ensanchada y pesada, como letra de chapa. */
+.l-display {
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+.landing-h2 {
+  margin: 0;
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: clamp(30px, 3.6vw, 48px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.landing-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1.5px solid var(--l-tinta);
+  border-radius: 4px;
+  color: var(--l-tinta);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background 160ms ease-out,
+    transform 160ms ease-out;
+}
+.landing-btn:hover {
+  background: rgb(28 39 51 / 0.07);
+}
+.landing-btn:active {
+  transform: translateY(1px);
+}
+/* Accion principal: amarillo señal con tinta. */
+.landing-btn-solid {
+  padding: 14px 20px;
+  font-size: 16px;
+  background: var(--l-senal);
+  box-shadow: 0 2px 0 var(--l-tinta);
+}
+.landing-btn-solid:hover {
+  background: #f6d055;
+}
+.landing-btn-solid:active {
+  box-shadow: 0 1px 0 var(--l-tinta);
+}
+/* Sobre fondo amarillo, el boton va en tinta. */
+.landing-btn-tinta {
+  background: var(--l-tinta);
+  color: var(--l-senal);
+  box-shadow: none;
+}
+.landing-btn-tinta:hover {
+  background: #2a3846;
+}
+
+/* Llaves de variable debajo de la figura, como las etiquetas de un tablero. */
+.l-llave {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1.5px solid rgb(28 39 51 / 0.28);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--l-tinta);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 200ms ease-out,
+    border-color 200ms ease-out;
+}
+.l-llave:hover {
+  border-color: var(--l-tinta);
+}
+.l-llave[aria-pressed="true"] {
+  border-color: var(--l-tinta);
+  background: var(--l-senal);
+}
+
+/* Entrada del hero: un solo momento al cargar. */
 @keyframes l-rise {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
     transform: none;
   }
 }
-@keyframes l-fill {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
+.landing-rise {
+  animation: l-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-rise {
+    animation: none;
   }
 }
+
+/* Gota del nebulizador en el panel del celular. */
 @keyframes l-drip {
   0% {
     transform: translateY(-3px);
@@ -56,83 +174,3 @@
   }
 }
 
-.landing {
-  min-height: 100dvh;
-  overflow: hidden;
-  color: var(--color-text);
-  text-wrap: pretty;
-  background: var(--color-bg);
-}
-.landing a:not(.landing-btn) {
-  color: var(--color-accent-300);
-  text-decoration: none;
-}
-.landing a:not(.landing-btn):hover {
-  color: var(--color-accent-100);
-}
-
-/* Contenedor de 1200px con el gutter fluido del diseño. */
-.landing-wrap {
-  max-width: 1200px;
-  margin-inline: auto;
-  padding-inline: clamp(20px, 5vw, 72px);
-}
-
-/* Banda de seccion (trazabilidad, contacto). */
-.landing-band {
-  background: var(--color-section);
-}
-
-.landing-h2 {
-  font-weight: 500;
-  font-size: clamp(28px, 3.4vw, 40px);
-  line-height: 1.15;
-  letter-spacing: -0.015em;
-  margin: 12px 0 0;
-}
-
-/* Entrada del hero y aparicion al hacer scroll (scroll-driven donde el
-   navegador lo soporta; si no, el elemento queda visible). */
-.landing-rise {
-  animation: l-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-.landing-reveal {
-  animation: l-rise linear both;
-  animation-timeline: view();
-  animation-range: entry 0% entry 70%;
-}
-.landing-fill {
-  transform-origin: left;
-  animation: l-fill 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-timeline: view();
-  animation-range: entry 10% entry 100%;
-}
-
-.landing-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--color-accent);
-  color: var(--color-accent);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.2;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background var(--dur-fast) var(--ease-out);
-}
-.landing-btn:hover {
-  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
-}
-/* Llamado principal: relleno de acento. */
-.landing-btn-solid {
-  padding: 11px 18px;
-  font-size: 15px;
-  background: var(--color-accent);
-  color: var(--color-bg);
-}
-.landing-btn-solid:hover {
-  background: var(--color-accent-300);
-}

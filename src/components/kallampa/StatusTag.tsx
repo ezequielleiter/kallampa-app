@@ -82,7 +82,7 @@ export function StatusDot({ estado, className }: { estado: string; className?: s
       className={cn(
         "inline-block size-2 shrink-0 rounded-full",
         tone === "progress" && "shadow-[inset_0_0_0_1.5px_var(--color-accent)]",
-        tone === "active" && "bg-accent",
+        tone === "active" && "bg-(--status-active)",
         (tone === "done" || tone === "discarded") && "bg-neutral-500",
         tone === "danger" && "bg-danger",
         className

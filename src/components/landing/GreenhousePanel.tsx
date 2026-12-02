@@ -66,12 +66,12 @@ export function GreenhousePanel() {
     label: string;
     value: string;
     unit: string;
-    target: string | null;
+    target: string;
     s: ReturnType<typeof spark>;
   }[] = [
     { icon: DropIcon, label: t("humedad"), value: fmt.number(last(hum), 1), unit: "% HR", target: "85–92 %", s: spark(hum, 80, 96, 85, 92) },
     { icon: ThermometerSimpleIcon, label: t("temperatura"), value: fmt.number(last(temp), 1), unit: "°C", target: "20–23 °C", s: spark(temp, 18.5, 24.5, 20, 23) },
-    { icon: WindIcon, label: t("co2"), value: fmt.number(last(co2), 0), unit: "ppm", target: null, s: spark(co2, 550, 1050, 600, 900) },
+    { icon: WindIcon, label: t("co2"), value: fmt.number(last(co2), 0), unit: "ppm", target: "< 900 ppm", s: spark(co2, 550, 1050, 600, 900) },
   ];
 
   const muted = "text-text/62";
@@ -79,8 +79,7 @@ export function GreenhousePanel() {
     <div
       role="img"
       aria-label={t("aria")}
-      className="landing-rise flex w-full max-w-[460px] flex-col gap-1.5 justify-self-end rounded-lg bg-surface p-5 shadow-md"
-      style={{ animationDelay: ".35s", animationDuration: "1s" }}
+      className="flex w-full flex-col gap-1.5 rounded-lg bg-surface p-4 shadow-md"
     >
       <div className="flex items-center justify-between gap-3 pb-2.5">
         <div>
@@ -96,20 +95,20 @@ export function GreenhousePanel() {
       {lecturas.map((r) => (
         <div
           key={r.label}
-          className="grid grid-cols-[28px_minmax(0,1fr)_120px] items-center gap-3 border-t border-divider py-3"
+          className="grid grid-cols-[24px_minmax(0,1fr)_88px] items-center gap-3 border-t border-divider py-3"
         >
           <r.icon className="size-5 text-accent" />
           <div>
-            <div className={`text-xs tracking-[0.05em] uppercase ${muted}`}>{r.label}</div>
+            <div className={`text-[12.5px] ${muted}`}>{r.label}</div>
             <div className="mt-[3px] flex items-baseline gap-1 tabular-nums">
               <span className="text-[26px] font-medium tracking-[-0.01em]">{r.value}</span>
               <span className={`text-[13px] ${muted}`}>{r.unit}</span>
             </div>
             <div className="mt-0.5 text-xs text-text/55">
-              {r.target ? t("objetivo", { v: r.target }) : t("proximamente")}
+              {t("objetivo", { v: r.target })}
             </div>
           </div>
-          <svg viewBox="0 0 120 36" width="120" height="36" aria-hidden="true" className="overflow-visible">
+          <svg viewBox="0 0 120 36" aria-hidden="true" className="h-auto w-full overflow-visible">
             <rect x="0" y={r.s.bandY} width="120" height={r.s.bandH} fill="var(--color-accent-900)" opacity=".7" />
             <path d={r.s.path} fill="none" stroke="var(--color-accent)" strokeWidth="1.5" strokeLinejoin="round" />
             <circle cx="120" cy={r.s.lastY} r="3" fill="var(--color-accent-200)" />
@@ -126,7 +125,7 @@ export function GreenhousePanel() {
         <Actuador
           icon={<FanIcon className="size-[18px] text-neutral-400" />}
           nombre={t("extractor")}
-          estado={t("proximamente")}
+          estado={t("enEspera")}
         />
         <Actuador
           icon={<ThermometerSimpleIcon className="size-[18px] text-neutral-400" />}

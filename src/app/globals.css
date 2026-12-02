@@ -74,7 +74,7 @@
   --color-popover: var(--surface-card);
   --color-popover-foreground: var(--color-text);
   --color-primary: var(--color-accent);
-  --color-primary-foreground: var(--color-accent-100);
+  --color-primary-foreground: var(--color-bg);
   --color-secondary: var(--surface-inset);
   --color-secondary-foreground: var(--color-text);
   --color-muted: var(--surface-inset);
@@ -105,6 +105,10 @@
 @layer base {
   * {
     @apply border-border;
+  }
+  /* Titulos de pagina ensanchados, como en la landing (Archivo, eje wdth). */
+  h1 {
+    font-stretch: 115%;
   }
   html {
     @apply font-sans;
@@ -167,7 +171,8 @@
   background:
     radial-gradient(
       60rem 40rem at 100% 0%,
-      color-mix(in srgb, var(--color-accent) 18%, transparent),
+      /* Tinta mas clara, no el acento: amarillo sobre azul da oliva. */
+      color-mix(in srgb, var(--color-section-ghost) 45%, transparent),
       transparent 60%
     ),
     radial-gradient(

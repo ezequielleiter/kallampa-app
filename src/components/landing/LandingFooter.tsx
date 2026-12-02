@@ -5,10 +5,10 @@ import { useTranslations } from "next-intl";
 export function LandingFooter() {
   const t = useTranslations("pages.landing.footer");
   const chip =
-    "flex h-[34px] items-center gap-2 rounded-md px-3 text-text shadow-sm";
+    "flex h-[34px] items-center gap-2 rounded-[4px] bg-[var(--l-tinta)] px-3 font-semibold text-[#e8ebe8]";
   return (
-    <div className="landing-wrap pb-14">
-      <footer className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pt-8 text-[13px] leading-none text-text/55">
+    <div className="landing-wrap py-10">
+      <footer className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-[13.5px] leading-none text-[var(--l-acero)]">
         <div className="flex flex-wrap items-center gap-3">
           <span>{t("desarrollado")}</span>
           <div className="flex items-center gap-2.5">

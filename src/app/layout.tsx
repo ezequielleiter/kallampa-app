@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 import { AuthGate } from "@/components/shared/AuthGate";
 import { LocaleProvider } from "@/components/shared/LocaleProvider";
 import { Toaster } from "@/components/ui/sonner";
 
-const inter = Inter({
+// Archivo variable con el eje de ancho: la misma letra que la landing; los
+// titulos van ensanchados (font-stretch, ver globals.css).
+const archivo = Archivo({
   variable: "--font-brand",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  axes: ["wdth"],
 });
 
 export const metadata: Metadata = {
@@ -21,7 +23,7 @@ export const metadata: Metadata = {
 // `[data-theme="<nombre>"]` y cambiar este atributo.
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" data-theme="kallampa-dark" className={`${inter.variable} h-full`}>
+    <html lang="es" data-theme="kallampa-dark" className={`${archivo.variable} h-full`}>
       <body className="min-h-full">
         <LocaleProvider>
           <AuthGate>{children}</AuthGate>

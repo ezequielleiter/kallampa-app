@@ -15,40 +15,43 @@
 [data-theme="kallampa-dark"] {
   color-scheme: dark;
 
-  /* ---- Primitivos ---- */
-  --color-bg: #161826;
-  --color-surface: #232532;
-  --color-text: #e9e9ed;
-  --color-accent: #9184d9;
-  --color-accent-2: #a7a1db;
-  --color-divider: color-mix(in srgb, var(--color-text) 16%, transparent);
+  /* ---- Primitivos ----
+     Paleta de la landing (chapa, tinta, señal, relé): fondo azul tinta, texto
+     claro como la chapa, amarillo señal para lo activo y verde relé para lo
+     que esta en marcha. Los grises oscuros tiran a la tinta y los claros a la
+     chapa, como en la landing. */
+  --color-bg: #1c2733;
+  --color-surface: #26333f;
+  --color-text: #e8ebe8;
+  --color-accent: #f2c230;
+  --color-accent-2: #f8dd84;
+  --color-divider: color-mix(in srgb, var(--color-text) 14%, transparent);
+  --color-rele: #46a873;
 
-  --color-neutral-100: #f3f5fe;
-  --color-neutral-200: #e4e7f5;
-  --color-neutral-300: #cfd3e5;
-  --color-neutral-400: #b2b6ca;
-  --color-neutral-500: #9397ab;
-  --color-neutral-600: #75798c;
-  --color-neutral-700: #595d6c;
-  --color-neutral-800: #3f424d;
-  --color-neutral-900: #292b31;
+  --color-neutral-100: #f1f3f1;
+  --color-neutral-200: #e2e6e3;
+  --color-neutral-300: #c9d0cb;
+  --color-neutral-400: #a6afa9;
+  --color-neutral-500: #87918c;
+  --color-neutral-600: #69746f;
+  --color-neutral-700: #4c5862;
+  --color-neutral-800: #36434e;
+  --color-neutral-900: #141c24;
 
-  --color-accent-100: #f5f4ff;
-  --color-accent-200: #e7e5fe;
-  --color-accent-300: #d2cefd;
-  --color-accent-400: #b5abfc;
-  --color-accent-500: #968ae0;
-  --color-accent-600: #796cbf;
-  --color-accent-700: #5d5294;
-  --color-accent-800: #423a6a;
-  --color-accent-900: #2b2741;
+  --color-accent-100: #fdf4d3;
+  --color-accent-200: #f8dd84;
+  --color-accent-300: #f5cf5a;
+  --color-accent-400: #f3c63f;
+  --color-accent-500: #f2c230;
+  --color-accent-600: #c99d1c;
+  --color-accent-700: #8f7116;
+  --color-accent-800: #4d4114;
+  --color-accent-900: #3a3317;
 
-  /* Banda de sección de la landing (trazabilidad, contacto): índigo saturado
-     de fondo con resplandor y trazo "fantasma". Solo para superficies
-     grandes de marketing, no para la interfaz del panel. */
-  --color-section: #262a60;
-  --color-section-glow: #353b80;
-  --color-section-ghost: #4c5397;
+  /* Banda de sección (superficies grandes de marketing). */
+  --color-section: #24303b;
+  --color-section-glow: #2c3a47;
+  --color-section-ghost: #3f4d59;
 
   /* Peligro / contaminación: único color fuera de la paleta mono, bajo croma. */
   --color-danger: oklch(0.64 0.13 28);
@@ -78,7 +81,7 @@
   --text-accent: var(--color-accent-300);
 
   /* ---- Estados de dominio ---- */
-  --status-active: var(--color-accent);
+  --status-active: var(--color-rele);
   --status-progress: var(--color-accent);
   --status-done: var(--color-neutral-500);
   --status-danger: var(--color-danger);

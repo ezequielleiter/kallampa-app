@@ -28,7 +28,7 @@ Lo hacen productores para productores: dos cooperativas que cultivan y diseñan 
 ## Capabilities and Constraints
 
 - Aplicación (panel desde `/lotes`): lotes, clonación, invernaderos, inventario, calendario, notas, estadísticas, trazabilidad, identificador, herramientas (calculadoras de sustrato y de tachos) y ventas.
-- Landing pública en `/`. Tiene **dos objetivos con el mismo peso**: presentar el software y vender la instalación del control de clima (por el formulario de contacto).
+- Landing pública en `/`. Su objetivo principal es **vender automatización del clima para cultivos bajo techo** (hongos primero; también hortalizas, hidroponía y plantines): humedad, temperatura, CO₂, extracción, riego e iluminación, con instalación en el lugar. El contacto es por WhatsApp (`NEXT_PUBLIC_WHATSAPP`), con el formulario como alternativa. El software aparece como el panel que viene con la instalación.
 - En español e inglés (next-intl, `messages/`).
 - Producción en Vercel + MongoDB Atlas; el registro de cuentas está cerrado por defecto en producción (`REGISTRO_HABILITADO`).
 - InfluxDB es opcional: sin configurarlo, el monitoreo responde que no está configurado y el resto de la app funciona igual.
@@ -36,7 +36,7 @@ Lo hacen productores para productores: dos cooperativas que cultivan y diseñan 
 
 ## Brand Commitments
 
-- **Identidad cooperativa (obligatoria):** tiene que notarse que Kallampa lo hacen las cooperativas de trabajo Teo y Lawal en forma intercooperativa.
+- **Identidad cooperativa:** Kallampa lo hacen las cooperativas de trabajo Teo y Lawal en forma intercooperativa. En la landing se nombran solo en el footer.
 - Nombre: Kallampa, con su origen quechua. Ícono actual en `src/app/icon.svg`; hay más material de marca en `public/brand/`.
 - Vocabulario de productor a productor: frasco, grano, sustrato, recipiente, placa, oleada, eficiencia biológica.
 

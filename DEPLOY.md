@@ -39,6 +39,7 @@ No hace falta crear colecciones ni índices: Mongoose los crea en la primera con
    | `INFLUX_BUCKET` | ej. `cultivo` |
    | `INFLUX_TOKEN` | token con **lectura** sobre el bucket |
    | `REGISTRO_HABILITADO` | `true` (solo para crear tu cuenta, ver paso 4) |
+   | `NEXT_PUBLIC_WHATSAPP` | número de WhatsApp de la landing, solo dígitos (ej. `5491122334455`); sin él, el botón lleva al formulario |
 
 4. *Deploy*.
 
