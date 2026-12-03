@@ -40,6 +40,8 @@ No hace falta crear colecciones ni índices: Mongoose los crea en la primera con
    | `INFLUX_TOKEN` | token con **lectura** sobre el bucket |
    | `REGISTRO_HABILITADO` | `true` (solo para crear tu cuenta, ver paso 4) |
    | `NEXT_PUBLIC_WHATSAPP` | número de WhatsApp de la landing, solo dígitos (ej. `5491122334455`); sin él, el botón lleva al formulario |
+   | `RESEND_API_KEY` | API key de [Resend](https://resend.com) para avisar por mail cada consulta del formulario |
+   | `CONTACTO_EMAIL` | mail que recibe las consultas (el de tu cuenta de Resend si usás el remitente de prueba) |
 
 4. *Deploy*.
 
