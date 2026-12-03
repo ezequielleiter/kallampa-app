@@ -1,8 +1,11 @@
 import { cn } from "@/lib/utils";
+import { PLACA, PLACA_K } from "./logo-paths";
 
 /**
- * Simbolo de Kallampa (opcion 2e): sombrero y pie sobre una linea de suelo,
- * micelio debajo en acento. Wordmark en minusculas, Inter 500.
+ * Logo de Kallampa: placa de tablero en tinta con KALLAMPA y dos tornillos en
+ * amarillo señal (Archivo ancha 800, en contornos). Sin wordmark, la placa
+ * cuadrada con la K (sin tornillos, que a tamaño de icono no se leen).
+ * `size` es el alto en px.
  */
 export function Logo({
   size = 24,
@@ -15,49 +18,25 @@ export function Logo({
   animated?: boolean;
   className?: string;
 }) {
+  const p = wordmark ? PLACA : PLACA_K;
+  const [, , w, h] = p.viewBox.split(" ").map(Number);
   return (
-    <span
-      className={cn("inline-flex items-center font-medium tracking-[-0.02em] text-text", className)}
-      style={{ gap: Math.round(size / 3), fontSize: Math.round(size * 0.62) }}
+    <svg
+      viewBox={p.viewBox}
+      height={size}
+      width={Math.round((size * w) / h)}
+      role="img"
+      aria-label="Kallampa"
+      className={cn("shrink-0", className)}
+      style={
+        animated
+          ? { transformOrigin: "50% 100%", animation: "k-cap .8s .2s cubic-bezier(.2,.7,.2,1) both" }
+          : undefined
+      }
     >
-      <svg
-        viewBox="0 0 48 48"
-        width={size}
-        height={size}
-        aria-hidden="true"
-        className="shrink-0 overflow-visible"
-      >
-        <g
-          style={
-            animated
-              ? {
-                  transformBox: "fill-box",
-                  transformOrigin: "50% 100%",
-                  animation: "k-cap .8s 1.3s cubic-bezier(.2,.7,.2,1) both",
-                }
-              : undefined
-          }
-        >
-          <path d="M11 20 A13 11 0 0 1 37 20 Q24 23 11 20 Z" fill="currentColor" />
-          <path d="M21.6 21.4 L22.2 30 H25.8 L26.4 21.4 Z" fill="currentColor" />
-        </g>
-        <path
-          d="M24 30 L16 36 L9 38 M16 36 L14 43 M24 30 L32 36 L39 38 M32 36 L34 43 M24 30 V44"
-          pathLength={animated ? 1 : undefined}
-          strokeDasharray={animated ? 1 : undefined}
-          fill="none"
-          stroke="var(--color-accent)"
-          strokeWidth={size < 32 ? 2.2 : 1.6}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          style={
-            animated
-              ? { animation: "k-grow 1.4s .2s cubic-bezier(.3,.6,.3,1) both" }
-              : undefined
-          }
-        />
-      </svg>
-      {wordmark ? <span>kallampa</span> : <span className="sr-only">Kallampa</span>}
-    </span>
+      <path d={p.placa} fill="var(--color-text, #1c2733)" />
+      <path d={p.letras} fill="var(--color-accent-800, #f2c230)" />
+      {p.ranuras && <path d={p.ranuras} fill="var(--color-text, #1c2733)" />}
+    </svg>
   );
 }

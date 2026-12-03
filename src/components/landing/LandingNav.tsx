@@ -5,47 +5,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { SignInIcon, SquaresFourIcon } from "@phosphor-icons/react";
 import { getSession } from "@/lib/session";
-
-/** Logo con la animacion de entrada del diseño (micelio que crece + sombrero). */
-function Marca() {
-  return (
-    <span className="flex items-center gap-2 text-lg font-medium tracking-[-0.02em]">
-      <svg viewBox="0 0 48 48" width="28" height="28" aria-hidden="true" className="flex-none overflow-visible">
-        <defs>
-          <linearGradient id="kgnd" x1="0" x2="1">
-            <stop offset="0" stopColor="var(--color-neutral-600)" stopOpacity="0" />
-            <stop offset=".25" stopColor="var(--color-neutral-600)" />
-            <stop offset=".75" stopColor="var(--color-neutral-600)" />
-            <stop offset="1" stopColor="var(--color-neutral-600)" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <g
-          style={{
-            transformBox: "fill-box",
-            transformOrigin: "50% 100%",
-            animation: "k-cap .8s 1.3s cubic-bezier(.2,.7,.2,1) both",
-          }}
-        >
-          <path d="M11 20 A13 11 0 0 1 37 20 Q24 23 11 20 Z" fill="var(--color-text)" />
-          <path d="M21.6 21.4 L22.2 30 H25.8 L26.4 21.4 Z" fill="var(--color-text)" />
-        </g>
-        <path d="M3 30 H45" stroke="url(#kgnd)" strokeWidth="1" />
-        <path
-          d="M24 30 L16 36 L9 38 M16 36 L14 43 M24 30 L32 36 L39 38 M32 36 L34 43 M24 30 V44"
-          pathLength={1}
-          strokeDasharray={1}
-          fill="none"
-          stroke="var(--color-accent)"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          style={{ animation: "k-grow 1.4s .2s cubic-bezier(.3,.6,.3,1) both" }}
-        />
-      </svg>
-      kallampa
-    </span>
-  );
-}
+import { Logo } from "@/components/kallampa/Logo";
 
 export function LandingNav() {
   const t = useTranslations("pages.landing.nav");
@@ -61,7 +21,7 @@ export function LandingNav() {
       className="landing-wrap relative z-[2] flex items-center gap-6 py-4 text-[var(--l-tinta)] [--color-accent:var(--l-rele)] [--color-neutral-600:var(--l-acero)] [--color-text:var(--l-tinta)]"
     >
       <Link href="/" className="mr-auto no-underline!" aria-label="Kallampa">
-        <Marca />
+        <Logo size={30} animated />
       </Link>
       <div className="hidden items-center gap-5 text-[14.5px] font-medium md:flex">
         {(["control", "cultivos", "como", "panelSeccion", "contacto"] as const).map((k) => (
