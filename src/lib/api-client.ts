@@ -54,7 +54,7 @@ export async function apiFetch<T>(input: string, init?: RequestInit): Promise<T>
       if (typeof window !== "undefined" && !PUBLIC_ROUTES.includes(window.location.pathname)) {
         // apiFetch no es un componente: no hay useRouter() disponible acá.
         // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-        window.location.href = "/login";
+        window.location.href = `/login?volver=${encodeURIComponent(window.location.pathname)}`;
       }
     }
     const fallback = json.error || "Error de red";

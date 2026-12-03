@@ -35,7 +35,8 @@
       "metaFructificacion": "{count} fruiting",
       "margen": "Margin",
       "margenNote": "revenue − costs",
-      "sinVentasAun": "No sales yet"
+      "sinVentasAun": "No sales yet",
+      "etiquetas": "Labels"
     },
     "lotePendientes": {
       "title": "Pending",

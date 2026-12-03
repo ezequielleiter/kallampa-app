@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
-import { TreeStructureIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { QrCodeIcon, TreeStructureIcon, WarningCircleIcon } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState, PageContainer } from "@/components/kallampa/PageHeader";
@@ -20,6 +20,7 @@ import { FrascosLiquidosSection } from "@/components/clonacion/FrascosLiquidosSe
 import { apiFetch } from "@/lib/api-client";
 import { diasTranscurridos } from "@/lib/recipiente-utils";
 import type { ClonacionDetail } from "@/lib/types";
+import { hrefEtiquetas } from "@/lib/etiqueta-codigo";
 
 export default function ClonacionDetailPage() {
   const params = useParams<{ id: string }>();
@@ -189,9 +190,18 @@ export default function ClonacionDetailPage() {
               )}
             </div>
           </div>
-          <Button variant="outline" size="sm" render={<Link href="/trazabilidad" />}>
-            <TreeStructureIcon /> {t("viewTraceability")}
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              render={<Link href={hrefEtiquetas([...clonacion.placas.map((p) => p.numeroPlaca), ...clonacion.frascosLiquidos.map((f) => f.numeroGuia)])} />}
+            >
+              <QrCodeIcon /> {t("etiquetas")}
+            </Button>
+            <Button variant="outline" size="sm" render={<Link href="/trazabilidad" />}>
+              <TreeStructureIcon /> {t("viewTraceability")}
+            </Button>
+          </div>
         </div>
 
         <div className="mt-5">

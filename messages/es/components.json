@@ -35,7 +35,8 @@
       "metaFructificacion": "{count} fructificando",
       "margen": "Margen",
       "margenNote": "ingresos − costos",
-      "sinVentasAun": "Sin ventas aún"
+      "sinVentasAun": "Sin ventas aún",
+      "etiquetas": "Etiquetas"
     },
     "lotePendientes": {
       "title": "Pendientes",

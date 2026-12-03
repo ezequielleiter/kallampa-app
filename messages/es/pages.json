@@ -202,7 +202,8 @@
       "fechaInicio": "Fecha de inicio",
       "diasEsperados": "Días esperados",
       "recetaAgar": "Receta de agar",
-      "micelioLiquido": "Micelio líquido"
+      "micelioLiquido": "Micelio líquido",
+      "etiquetas": "Etiquetas"
     },
     "trazabilidad": {
       "loadError": "No se pudo cargar la trazabilidad",
@@ -738,6 +739,22 @@
       "eficienciaBiologica": "Eficiencia biológica",
       "costoPorKg": "Costo por kg",
       "promedioLotes": "promedio de los lotes"
+    },
+    "etiquetas": {
+      "title": "Etiquetas",
+      "subtitle": "{count, plural, one {# etiqueta} other {# etiquetas}} en {hojas, plural, one {# hoja A4} other {# hojas A4}} de 24 (70 × 37 mm). Cada QR abre su lote o su clonación.",
+      "imprimir": "Imprimir",
+      "desde": "Empezar en la etiqueta",
+      "desdeHint": "Para aprovechar una hoja ya empezada: del 1 al {max}, de izquierda a derecha y de arriba abajo.",
+      "vacia": "No hay etiquetas para imprimir. Abrí un lote o una clonación y tocá Etiquetas.",
+      "cargando": "Cargando…",
+      "hoja": "Hoja {n}",
+      "volver": "Volver"
+    },
+    "escaneo": {
+      "buscando": "Buscando {codigo}…",
+      "noEncontrada": "No encontramos nada con el código {codigo} en tu cuenta.",
+      "volver": "Ir al inicio"
     }
   }
 }

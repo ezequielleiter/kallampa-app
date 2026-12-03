@@ -10,7 +10,7 @@ import { getSession } from "@/lib/session";
 // "/" es la landing publica; el panel arranca en /inicio.
 const PUBLIC_ROUTES = ["/", "/login", "/registro"];
 // Con sesion pero sin sidebar ni topbar (pantalla de monitoreo para dejar a la vista).
-const SIN_MARCO = ["/monitoreo"];
+const SIN_MARCO = ["/monitoreo", "/etiquetas"];
 
 export function AuthGate({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -23,7 +23,8 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
     if (esRutaPublica) return;
     const session = getSession();
     if (!session) {
-      router.replace("/login");
+      // Volver despues del login a donde iba (por ejemplo, el QR de una etiqueta).
+      router.replace(`/login?volver=${encodeURIComponent(pathname ?? "/inicio")}`);
       return;
     }
     void Promise.resolve().then(() => setAutenticado(true));

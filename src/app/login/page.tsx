@@ -37,7 +37,9 @@ export default function LoginPage() {
         body: JSON.stringify(data),
       });
       saveSession(result);
-      router.push("/inicio");
+      // Solo rutas propias: "//otro.sitio" o una URL completa no se siguen.
+      const volver = new URLSearchParams(window.location.search).get("volver");
+      router.push(volver?.startsWith("/") && !volver.startsWith("//") ? volver : "/inicio");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t("genericError"));
     }

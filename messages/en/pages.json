@@ -202,7 +202,8 @@
       "fechaInicio": "Start date",
       "diasEsperados": "Expected days",
       "recetaAgar": "Agar recipe",
-      "micelioLiquido": "Liquid mycelium"
+      "micelioLiquido": "Liquid mycelium",
+      "etiquetas": "Labels"
     },
     "trazabilidad": {
       "loadError": "Could not load traceability",
@@ -738,6 +739,22 @@
       "eficienciaBiologica": "Biological efficiency",
       "costoPorKg": "Cost per kg",
       "promedioLotes": "batch average"
+    },
+    "etiquetas": {
+      "title": "Labels",
+      "subtitle": "{count, plural, one {# label} other {# labels}} on {hojas, plural, one {# A4 sheet} other {# A4 sheets}} of 24 (70 × 37 mm). Each QR opens its batch or cloning.",
+      "imprimir": "Print",
+      "desde": "Start at label",
+      "desdeHint": "To use a sheet you already started: 1 to {max}, left to right and top to bottom.",
+      "vacia": "There are no labels to print. Open a batch or a cloning and tap Labels.",
+      "cargando": "Loading…",
+      "hoja": "Sheet {n}",
+      "volver": "Back"
+    },
+    "escaneo": {
+      "buscando": "Looking up {codigo}…",
+      "noEncontrada": "Nothing with code {codigo} was found in your account.",
+      "volver": "Go home"
     }
   }
 }
