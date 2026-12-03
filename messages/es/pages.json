@@ -755,6 +755,45 @@
       "buscando": "Buscando {codigo}…",
       "noEncontrada": "No encontramos nada con el código {codigo} en tu cuenta.",
       "volver": "Ir al inicio"
+    },
+    "ficha": {
+      "crumb": "Escaneo",
+      "buscando": "Buscando la etiqueta…",
+      "noEncontrada": "No encontramos nada con el código {codigo} en tu cuenta.",
+      "etiqueta": "Etiqueta {codigo}",
+      "escanearOtra": "Escanear otra",
+      "verLote": "Ver lote {lote}",
+      "verClonacion": "Ver clonación {lote}",
+      "tipo": {
+        "jar": "Frasco de grano",
+        "recipiente": "Recipiente",
+        "placa": "Placa",
+        "frascoLiquido": "Frasco de micelio líquido",
+        "lote": "Lote",
+        "clonacion": "Clonación"
+      },
+      "de": "de {hongo}",
+      "fecha": {
+        "jar": "Inoculado el",
+        "recipiente": "Inicio de la etapa",
+        "placa": "Sembrada el",
+        "frascoLiquido": "Preparado el"
+      },
+      "grano": "Grano",
+      "sustrato": "Sustrato",
+      "camara": "Cámara",
+      "sinCamara": "Sin cámara asignada",
+      "cosecha": "Cosecha",
+      "cosechaValor": "{kg} en {oleadas, plural, one {# oleada} other {# oleadas}}",
+      "origen": "Salió de",
+      "derivados": {
+        "jar": "Se usó en",
+        "recipiente": "Se clonó en",
+        "placa": "Se usó en",
+        "frascoLiquido": "Se inoculó en"
+      },
+      "sinDerivados": "Todavía no se usó en nada.",
+      "dias": "Días"
     }
   }
 }

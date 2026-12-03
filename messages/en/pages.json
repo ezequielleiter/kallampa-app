@@ -755,6 +755,45 @@
       "buscando": "Looking up {codigo}…",
       "noEncontrada": "Nothing with code {codigo} was found in your account.",
       "volver": "Go home"
+    },
+    "ficha": {
+      "crumb": "Scan",
+      "buscando": "Looking up the label…",
+      "noEncontrada": "Nothing in your account matches the code {codigo}.",
+      "etiqueta": "Label {codigo}",
+      "escanearOtra": "Scan another",
+      "verLote": "Open batch {lote}",
+      "verClonacion": "Open cloning {lote}",
+      "tipo": {
+        "jar": "Grain jar",
+        "recipiente": "Container",
+        "placa": "Plate",
+        "frascoLiquido": "Liquid culture jar",
+        "lote": "Batch",
+        "clonacion": "Cloning"
+      },
+      "de": "of {hongo}",
+      "fecha": {
+        "jar": "Inoculated on",
+        "recipiente": "Stage started on",
+        "placa": "Poured on",
+        "frascoLiquido": "Prepared on"
+      },
+      "grano": "Grain",
+      "sustrato": "Substrate",
+      "camara": "Chamber",
+      "sinCamara": "No chamber assigned",
+      "cosecha": "Harvest",
+      "cosechaValor": "{kg} over {oleadas, plural, one {# flush} other {# flushes}}",
+      "origen": "Came from",
+      "derivados": {
+        "jar": "Used in",
+        "recipiente": "Cloned into",
+        "placa": "Used in",
+        "frascoLiquido": "Inoculated into"
+      },
+      "sinDerivados": "Not used in anything yet.",
+      "dias": "Days"
     }
   }
 }

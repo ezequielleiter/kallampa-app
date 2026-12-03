@@ -54,12 +54,14 @@ describe("codigoDeQr", () => {
     ["http://localhost:3000/e/C-2026-001-P12?x=1", "C-2026-001-P12"],
     ["https://x.app/e/L-2026-003-R01%20", "L-2026-003-R01"],
     ["l-2026-003-f01", "L-2026-003-F01"],
+    ["https://kallampa-app.vercel.app/e/ENK-L-2026-006-F05", "ENK-L-2026-006-F05"],
+    ["gd-c-2026-002-p03", "GD-C-2026-002-P03"],
     ["  C-2026-010-L03 ", "C-2026-010-L03"],
   ])("%s → %s", (texto, codigo) => {
     expect(codigoDeQr(texto)).toBe(codigo);
   });
 
-  it.each(["https://otro-sitio.com/promo", "WIFI:S:casa;T:WPA;P:1234;;", "XL-2026-003-F01", "L-2026-003-X01", "100%"])("%s no es una etiqueta", (texto) => {
+  it.each(["https://otro-sitio.com/promo", "WIFI:S:casa;T:WPA;P:1234;;", "XL-2026-003-F01", "ABCDE-L-2026-003-F01", "L-2026-003-X01", "100%"])("%s no es una etiqueta", (texto) => {
     expect(codigoDeQr(texto)).toBeNull();
   });
 });

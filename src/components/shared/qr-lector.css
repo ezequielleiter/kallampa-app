@@ -1,0 +1,59 @@
+/* Visor del lector de QR: esquinas de apuntar mientras busca y, al leer una
+   etiqueta, un recuadro amarillo señal que se ajusta sobre el QR (como la
+   camara del celular). Sobre el video el amarillo se lee bien. */
+
+.qr-visor {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md, 8px);
+  background: #000;
+}
+
+.qr-mira,
+.qr-marca-capa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.qr-mira path {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.9);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 160ms ease-out;
+}
+.qr-visor[data-encontrado] .qr-mira path {
+  opacity: 0;
+}
+
+.qr-marca {
+  fill: rgb(242 194 48 / 0.22);
+  stroke: var(--color-accent-800, #f2c230);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+/* Un QR que no es una etiqueta: se marca apagado y punteado, sin festejo. */
+.qr-marca[data-ajeno] {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.6);
+  stroke-dasharray: 6 6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .qr-marca:not([data-ajeno]) {
+    animation: qr-ajusta 260ms cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+  }
+}
+@keyframes qr-ajusta {
+  from {
+    opacity: 0;
+    transform: scale(1.35);
+    stroke-width: 2;
+  }
+}

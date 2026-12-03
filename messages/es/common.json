@@ -79,7 +79,9 @@
         "sinCamara": "No encontramos ninguna cámara en este dispositivo.",
         "inseguro": "La cámara solo funciona si la app está en https.",
         "otra": "No se pudo abrir la cámara. Cerrá otras apps que la estén usando y probá de nuevo."
-      }
+      },
+      "encontrado": "Etiqueta {codigo}",
+      "abriendo": "Abriendo la ficha…"
     }
   },
   "estados": {

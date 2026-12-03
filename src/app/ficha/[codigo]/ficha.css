@@ -1,0 +1,150 @@
+/* Ficha del lector de QR: arriba la etiqueta tal como esta pegada en la pieza
+   (blanca, tinta negra, esquinas de troquel), abajo lo que dice de ella. */
+
+.ficha {
+  display: flex;
+  max-width: 560px;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Todo en unidades del ancho de la etiqueta (cqi): es la impresa de 70 × 37 mm
+   a escala, 1 mm = 100/70 cqi. El marco es el contenedor que mide ese ancho. */
+.ficha-marco {
+  container-type: inline-size;
+  width: min(100%, 420px);
+}
+.ficha-etiqueta {
+  display: grid;
+  margin: 0;
+  aspect-ratio: 70 / 37;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 4.3cqi;
+  padding: 4.3cqi 5.7cqi;
+  border-radius: 10px;
+  background: #fff;
+  color: #000;
+  box-shadow:
+    0 0 0 1px rgb(28 39 51 / 0.1),
+    0 1px 0 rgb(28 39 51 / 0.12),
+    0 14px 30px -18px rgb(28 39 51 / 0.45);
+}
+
+.ficha-qr {
+  width: 40cqi;
+  aspect-ratio: 1;
+}
+.ficha-qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ficha-codigo {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.35em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.ficha-lote {
+  font-size: 5cqi;
+  font-weight: 600;
+  white-space: nowrap;
+}
+/* La pieza en grande y ensanchada: es lo que se lee de lejos en la estanteria. */
+.ficha-pieza {
+  font-size: 14cqi;
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.01em;
+}
+
+/* Entrada: la etiqueta "se apoya" una sola vez, como respuesta al escaneo. */
+@media (prefers-reduced-motion: no-preference) {
+  .ficha-etiqueta {
+    animation: ficha-apoya 420ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  }
+}
+@keyframes ficha-apoya {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(1.04) rotate(-1.2deg);
+  }
+}
+
+.ficha-detalle {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ficha-cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.ficha-datos {
+  display: grid;
+  margin: 0;
+  grid-template-columns: auto 1fr;
+  border-top: 1px solid var(--color-divider);
+}
+.ficha-datos > div {
+  display: contents;
+}
+.ficha-datos dt,
+.ficha-datos dd {
+  margin: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-divider);
+  font-size: 14px;
+}
+.ficha-datos dt {
+  padding-right: 24px;
+  color: var(--color-neutral-400);
+}
+
+.ficha-enlaces {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ficha-enlaces ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+.ficha-enlace {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px 4px 10px;
+  border-radius: 6px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  font-size: 13.5px;
+  color: inherit;
+  text-decoration: none;
+}
+.ficha-enlace:hover {
+  box-shadow: 0 0 0 1px var(--color-neutral-600);
+}
+.ficha-enlace:focus-visible {
+  outline: 2px solid var(--color-ring, var(--color-accent));
+  outline-offset: 2px;
+}
+
+.ficha-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

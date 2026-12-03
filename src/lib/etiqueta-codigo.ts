@@ -73,6 +73,7 @@ export function codigoDeQr(texto: string): string | null {
   } catch {
     // Un % suelto: se busca en el texto tal cual.
   }
-  const m = crudo.match(/(?:^|[/\s])([LC]-\d{4}-\d{3}-[FRPL]\d{2,})(?:$|[?#\s])/i);
+  // El numero de lote puede llevar adelante el prefijo de la especie (1 a 4 letras): ENK-L-2026-006-F05.
+  const m = crudo.match(/(?:^|[/\s])((?:[A-Z]{1,4}-)?[LC]-\d{4}-\d{3}-[FRPL]\d{2,})(?:$|[?#\s])/i);
   return m ? m[1].toUpperCase() : null;
 }

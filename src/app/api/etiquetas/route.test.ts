@@ -37,6 +37,18 @@ describe("GET /api/etiquetas", () => {
     const rec = await buscar(recipiente.numeroSeguimiento);
     expect(rec.status).toBe(200);
     expect(rec.json.data).toMatchObject({ tipo: "recipiente", estado: "incubando", href: `/lotes/${batch._id}` });
+    // Ficha: el frasco sabe en que recipiente termino y el recipiente de que frasco salio.
+    expect(jar.json.data.ficha.derivados).toEqual([
+      expect.objectContaining({ tipo: "recipiente", codigo: recipiente.numeroSeguimiento, href: `/lotes/${batch._id}` }),
+    ]);
+    expect(jar.json.data.ficha.fecha).toBeTruthy();
+    expect(rec.json.data.ficha).toMatchObject({
+      origen: [{ tipo: "jar", codigo: batch.jars[0].numeroGuia }],
+      pesoKg: recipiente.pesoSustratoKg,
+      oleadas: 0,
+      cosechadoKg: 0,
+    });
+    expect(rec.json.data.ficha.sustrato).toBeTruthy();
   });
 
   it("encuentra placas y frascos líquidos, con su clonación", async () => {
@@ -56,6 +68,8 @@ describe("GET /api/etiquetas", () => {
     const liq = await buscar(liquido.numeroGuia);
     expect(liq.status).toBe(200);
     expect(liq.json.data).toMatchObject({ tipo: "frascoLiquido", href: `/clonacion/${clonacion._id}` });
+    expect(placa.json.data.ficha.derivados).toEqual([expect.objectContaining({ tipo: "frascoLiquido", codigo: liquido.numeroGuia })]);
+    expect(liq.json.data.ficha.origen).toEqual([expect.objectContaining({ tipo: "placa", codigo: clonacion.placas[0].numeroPlaca })]);
   });
 
   it("no muestra etiquetas de otro usuario", async () => {
