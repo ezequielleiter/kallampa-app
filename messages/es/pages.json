@@ -690,7 +690,8 @@
           "sensorFalla": "Sensor · ⚠ falla de lectura",
           "tacho": "{hongo}\n{codigo}",
           "sinDato": "sin datos",
-          "sensorNombre": "Sensor"
+          "sensorNombre": "Sensor",
+          "cosechar": "Listo para cosechar"
         }
       }
     },
@@ -737,6 +738,30 @@
       "eficienciaBiologica": "Eficiencia biológica",
       "costoPorKg": "Costo por kg",
       "promedioLotes": "promedio de los lotes"
+    },
+    "hoy": {
+      "title": "Hoy",
+      "loadError": "No se pudo cargar lo pendiente",
+      "enCurso": "{incubando} incubando, {fructificando} fructificando",
+      "invernaderos": "Invernaderos",
+      "paraHacer": "Para hacer",
+      "vacio": "Nada pendiente para hoy: todo lo que está en curso va en tiempo.",
+      "demorado": "demorado",
+      "abrirLote": "Abrir lote",
+      "verCalendario": "Ver calendario",
+      "grupos": {
+        "descartar": "Descartar contaminados",
+        "cosechar": "Revisar para cosechar",
+        "fructificar": "Pasar a fructificación",
+        "incubar": "Armar incubación",
+        "tareas": "Tareas del día"
+      },
+      "filas": {
+        "descartar": "{codigo} contaminado",
+        "cosechar": "{codigo}: día {dia} de {total} de fructificación",
+        "fructificar": "{codigo}: día {dia} de {total} de incubación",
+        "incubar": "{count, plural, one {# frasco colonizado listo} other {# frascos colonizados listos}}"
+      }
     }
   }
 }

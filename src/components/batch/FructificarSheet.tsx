@@ -36,7 +36,8 @@ type FructificarInput = z.infer<ReturnType<typeof buildSchema>>;
 interface FructificarSheetProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  recipiente: Recipiente;
+  /** Uno o varios (accion masiva): todos arrancan la fructificacion con la misma fecha. */
+  recipientes: Recipiente[];
   fungusType: FungusType;
   onSuccess: () => void;
 }
@@ -48,7 +49,7 @@ function todayInputValue() {
 export function FructificarSheet({
   open,
   onOpenChange,
-  recipiente,
+  recipientes,
   fungusType,
   onSuccess,
 }: FructificarSheetProps) {
@@ -76,16 +77,27 @@ export function FructificarSheet({
   }, [camaras, getValues, setValue]);
 
   async function onSubmit(data: FructificarInput) {
-    try {
-      await apiFetch<Recipiente>(`/api/recipientes/${recipiente._id}/fructificar`, {
-        method: "POST",
-        body: JSON.stringify(data),
-      });
-      toast.success(t("successMessage", { codigo: codigoCorto(recipiente.numeroSeguimiento) }));
+    const body = JSON.stringify(data);
+    const res = await Promise.allSettled(
+      recipientes.map((r) => apiFetch<Recipiente>(`/api/recipientes/${r._id}/fructificar`, { method: "POST", body }))
+    );
+    const fallidos = res.filter((r) => r.status === "rejected");
+    const ok = res.length - fallidos.length;
+    if (fallidos.length) {
+      const motivo = (fallidos[0] as PromiseRejectedResult).reason;
+      toast.error(
+        res.length === 1 ? (motivo instanceof Error ? motivo.message : t("errorMessage")) : t("errorParcial", { ok, total: res.length })
+      );
+    } else {
+      toast.success(
+        res.length === 1
+          ? t("successMessage", { codigo: codigoCorto(recipientes[0].numeroSeguimiento) })
+          : t("successVarios", { count: res.length })
+      );
+    }
+    if (ok) {
       onOpenChange(false);
       onSuccess();
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : t("errorMessage"));
     }
   }
 
@@ -96,7 +108,7 @@ export function FructificarSheet({
           <SheetHeader
             meta={
               <Badge variant="secondary" className="tabular-nums">
-                {recipiente.numeroSeguimiento}
+                {recipientes.length === 1 ? recipientes[0].numeroSeguimiento : t("varios", { count: recipientes.length })}
               </Badge>
             }
           >

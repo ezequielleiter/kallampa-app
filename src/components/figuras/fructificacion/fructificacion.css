@@ -152,3 +152,19 @@
 :is(.fructificacion[data-niebla] [data-info="humidificador"], .fructificacion[data-aire] [data-info="extractor"]) .iso-shade[data-shade="3"] {
   fill: #f2c230;
 }
+/* Tacho que cumplio sus dias de fructificacion: en amarillo, para ir a cosecharlo. */
+.fructificacion [data-tacho][data-cosechar] :is(.iso-fill, .iso-top) {
+  fill: #f6d466;
+}
+.fructificacion [data-tacho][data-cosechar] .iso-shade[data-shade="0"] {
+  fill: #d9a913;
+}
+.fructificacion [data-tacho][data-cosechar] .iso-shade[data-shade="1"] {
+  fill: #e3b524;
+}
+.fructificacion [data-tacho][data-cosechar] .iso-shade[data-shade="2"] {
+  fill: #edbf2e;
+}
+.fructificacion [data-tacho][data-cosechar] .iso-shade[data-shade="3"] {
+  fill: #f2c230;
+}

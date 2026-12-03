@@ -243,8 +243,7 @@ function RecipienteCosecha({
       <RecipienteEstadoDialog
         open={finalizarOpen}
         onOpenChange={setFinalizarOpen}
-        recipienteId={recipiente._id}
-        numeroSeguimiento={recipiente.numeroSeguimiento}
+        recipientes={[recipiente]}
         estadoObjetivo="finalizado"
         onSuccess={onChanged}
       />

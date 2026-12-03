@@ -7,7 +7,7 @@ import { Sidebar } from "@/components/shared/Sidebar";
 import { BreadcrumbsProvider } from "@/components/shared/Breadcrumbs";
 import { getSession } from "@/lib/session";
 
-// "/" es la landing publica; el panel arranca en /lotes.
+// "/" es la landing publica; el panel arranca en /inicio.
 const PUBLIC_ROUTES = ["/", "/login", "/registro"];
 // Con sesion pero sin sidebar ni topbar (pantalla de monitoreo para dejar a la vista).
 const SIN_MARCO = ["/monitoreo"];

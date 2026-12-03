@@ -36,7 +36,8 @@
       "recursos": "Resources"
     },
     "monitoreo": "Monitoring view",
-    "inicio": "Home"
+    "inicio": "Home",
+    "hoy": "Today"
   },
   "auth": {
     "login": {

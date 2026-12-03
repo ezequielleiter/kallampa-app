@@ -31,6 +31,7 @@ import { SectionCard } from "@/components/kallampa/SectionCard";
 import { StatusTag } from "@/components/kallampa/StatusTag";
 import { ProgressDays } from "@/components/kallampa/ProgressDays";
 import { EmptyState } from "@/components/kallampa/PageHeader";
+import { RowCheck, SelectionBar } from "@/components/kallampa/SelectionBar";
 import { useFormat } from "@/components/kallampa/useFormat";
 import { RECIPIENTE_ESTADOS_TERMINALES } from "@/lib/constants";
 import { alertaRecipiente, getOrigenFrascosLabel } from "@/lib/recipiente-utils";
@@ -86,11 +87,31 @@ export function RecipientesTable({
         ariaLabel={t("camaraDe", { codigo: r.numeroSeguimiento })}
       />
     ) : null;
-  const [fructificarTarget, setFructificarTarget] = useState<Recipiente | null>(null);
+  const [fructificarTarget, setFructificarTarget] = useState<Recipiente[] | null>(null);
   const [estadoTarget, setEstadoTarget] = useState<{
-    recipiente: Recipiente;
+    recipientes: Recipiente[];
     estado: EstadoObjetivo;
   } | null>(null);
+  // Seleccion para acciones masivas (solo recipientes que no terminaron).
+  const [elegidos, setElegidos] = useState<Set<string>>(new Set());
+  const activos = recipientes.filter((r) => !RECIPIENTE_ESTADOS_TERMINALES.includes(r.estado));
+  const seleccion = activos.filter((r) => elegidos.has(r._id));
+  const todosIncubando = seleccion.length > 0 && seleccion.every((r) => r.estado === "incubando");
+  function elegir(id: string, v: boolean) {
+    setElegidos((prev) => {
+      const next = new Set(prev);
+      if (v) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+  }
+  function terminarAccion() {
+    setElegidos(new Set());
+    onChanged();
+  }
+  function casilla(r: Recipiente) {
+    return <RowCheck checked={elegidos.has(r._id)} onChange={(v) => elegir(r._id, v)} label={t("elegir", { codigo: r.numeroSeguimiento })} />;
+  }
 
   function acciones(r: Recipiente) {
     return (
@@ -109,24 +130,24 @@ export function RecipientesTable({
         />
         <DropdownMenuContent align="end" className="min-w-52">
           {r.estado === "incubando" && (
-            <DropdownMenuItem onClick={() => setFructificarTarget(r)}>
+            <DropdownMenuItem onClick={() => setFructificarTarget([r])}>
               <ArrowRightIcon /> {t("pasarAFructificacion")}
             </DropdownMenuItem>
           )}
           <DropdownMenuItem
-            onClick={() => setEstadoTarget({ recipiente: r, estado: "finalizado" })}
+            onClick={() => setEstadoTarget({ recipientes: [r], estado: "finalizado" })}
           >
             <CheckIcon /> {t("marcarFinalizado")}
           </DropdownMenuItem>
           <DropdownMenuItem
             variant="destructive"
-            onClick={() => setEstadoTarget({ recipiente: r, estado: "contaminado" })}
+            onClick={() => setEstadoTarget({ recipientes: [r], estado: "contaminado" })}
           >
             <WarningCircleIcon /> {t("marcarContaminado")}
           </DropdownMenuItem>
           <DropdownMenuItem
             variant="destructive"
-            onClick={() => setEstadoTarget({ recipiente: r, estado: "descartado" })}
+            onClick={() => setEstadoTarget({ recipientes: [r], estado: "descartado" })}
           >
             <TrashIcon /> {t("marcarDescartado")}
           </DropdownMenuItem>
@@ -163,6 +184,7 @@ export function RecipientesTable({
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex min-w-0 flex-wrap items-center gap-2">
+                      {!esTerminal && casilla(r)}
                       <span className="text-[13.5px] font-medium tabular-nums">
                         {r.numeroSeguimiento}
                       </span>
@@ -189,6 +211,15 @@ export function RecipientesTable({
           <Table minWidth={840} containerClassName="hidden md:block">
             <TableHeader>
               <TableRow>
+                <TableHead className="w-8">
+                  {activos.length > 0 && (
+                    <RowCheck
+                      checked={seleccion.length === activos.length}
+                      onChange={(v) => setElegidos(v ? new Set(activos.map((r) => r._id)) : new Set())}
+                      label={t("elegirTodos")}
+                    />
+                  )}
+                </TableHead>
                 <TableHead>{t("numeroSeguimiento")}</TableHead>
                 <TableHead>{t("origen")}</TableHead>
                 <TableHead>{t("sustrato")}</TableHead>
@@ -207,7 +238,8 @@ export function RecipientesTable({
                 const dias = diasIncubacion(r);
                 const demorado = r.estado === "incubando" && alertaRecipiente(r).demorado;
                 return (
-                  <TableRow key={r._id}>
+                  <TableRow key={r._id} data-state={elegidos.has(r._id) && !esTerminal ? "selected" : undefined}>
+                    <TableCell>{!esTerminal && casilla(r)}</TableCell>
                     <TableCell>{r.numeroSeguimiento}</TableCell>
                     <TableCell className="max-w-48 truncate text-text-muted">
                       {getOrigenFrascosLabel(r)}
@@ -242,6 +274,22 @@ export function RecipientesTable({
               })}
             </TableBody>
           </Table>
+          <SelectionBar count={seleccion.length} onClear={() => setElegidos(new Set())}>
+            {todosIncubando && (
+              <Button size="sm" onClick={() => setFructificarTarget(seleccion)}>
+                <ArrowRightIcon /> {t("pasarAFructificacion")}
+              </Button>
+            )}
+            <Button size="sm" onClick={() => setEstadoTarget({ recipientes: seleccion, estado: "finalizado" })}>
+              <CheckIcon /> {t("finalizar")}
+            </Button>
+            <Button size="sm" variant="destructive" onClick={() => setEstadoTarget({ recipientes: seleccion, estado: "contaminado" })}>
+              <WarningCircleIcon /> {t("contaminado")}
+            </Button>
+            <Button size="sm" variant="destructive" onClick={() => setEstadoTarget({ recipientes: seleccion, estado: "descartado" })}>
+              <TrashIcon /> {t("descartar")}
+            </Button>
+          </SelectionBar>
         </>
       )}
 
@@ -260,9 +308,9 @@ export function RecipientesTable({
           onOpenChange={(open) => {
             if (!open) setFructificarTarget(null);
           }}
-          recipiente={fructificarTarget}
+          recipientes={fructificarTarget}
           fungusType={fungusType}
-          onSuccess={onChanged}
+          onSuccess={terminarAccion}
         />
       )}
 
@@ -272,10 +320,9 @@ export function RecipientesTable({
           onOpenChange={(open) => {
             if (!open) setEstadoTarget(null);
           }}
-          recipienteId={estadoTarget.recipiente._id}
-          numeroSeguimiento={estadoTarget.recipiente.numeroSeguimiento}
+          recipientes={estadoTarget.recipientes}
           estadoObjetivo={estadoTarget.estado}
-          onSuccess={onChanged}
+          onSuccess={terminarAccion}
         />
       )}
     </SectionCard>

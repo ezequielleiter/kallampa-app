@@ -17,7 +17,8 @@ import type { ArteFigura } from "@/components/figuras/tipos";
 import type { ModeloInvernadero } from "@/lib/invernadero-modelos";
 import { apiFetch } from "@/lib/api-client";
 import { cn } from "@/lib/utils";
-import type { Invernadero } from "@/lib/types";
+import { alertaRecipiente } from "@/lib/recipiente-utils";
+import type { Invernadero, Recipiente } from "@/lib/types";
 
 /** Monitoreo de un invernadero: figura en vivo (si su modelo tiene), tarjeta del equipo y graficas. */
 export function MonitoreoInvernadero({ arte }: { arte: Partial<Record<ModeloInvernadero, ArteFigura>> }) {
@@ -39,8 +40,18 @@ export function MonitoreoInvernadero({ arte }: { arte: Partial<Record<ModeloInve
       )
     );
     // Tachos que fructifican aca (los dibuja la figura); si falla, la figura queda sin tachos.
-    apiFetch<{ numeroSeguimiento: string; batchId: { fungusTypeId: { nombre: string } | null } | null }[]>(`/api/recipientes?invernaderoId=${id}`).then(
-      (rs) => vigente && setTachos(rs.map((r) => ({ hongo: r.batchId?.fungusTypeId?.nombre ?? "—", codigo: r.numeroSeguimiento }))),
+    type TachoApi = Recipiente & { batchId: { fungusTypeId: { nombre: string } | null } | null };
+    apiFetch<TachoApi[]>(`/api/recipientes?invernaderoId=${id}`).then(
+      (rs) =>
+        vigente &&
+        setTachos(
+          rs.map((r) => {
+            // Cumplio los dias de fructificacion: se resalta en la figura.
+            const a = alertaRecipiente(r);
+            const cosechar = a.diasTranscurridos !== null && a.diasEsperados !== null && a.diasTranscurridos >= a.diasEsperados;
+            return { hongo: r.batchId?.fungusTypeId?.nombre ?? "—", codigo: r.numeroSeguimiento, cosechar };
+          })
+        ),
       () => {}
     );
     return () => {

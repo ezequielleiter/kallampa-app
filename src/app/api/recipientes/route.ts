@@ -10,7 +10,7 @@ import { requireAuth } from "@/lib/api-auth";
 import { createRecipienteSchema } from "@/lib/validations/recipiente.schema";
 import { validarCamaraRecipiente } from "@/lib/camara-recipiente";
 
-// GET /api/recipientes?batchId=  |  ?invernaderoId= (los que estan en esa camara, con el lote y su hongo)
+// GET /api/recipientes?batchId=&estado=a,b  |  ?invernaderoId= (los que estan en esa camara, con el lote y su hongo)
 export async function GET(req: NextRequest) {
   try {
     const { userId } = await requireAuth(req);
@@ -18,9 +18,11 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url);
     const batchId = searchParams.get("batchId");
     const invernaderoId = searchParams.get("invernaderoId");
+    const estado = searchParams.get("estado");
 
     const filter: Record<string, unknown> = { userId };
     if (batchId) filter.batchId = batchId;
+    if (estado) filter.estado = { $in: estado.split(",").map((e) => e.trim()).filter(Boolean) };
     if (invernaderoId) {
       if (!isValidObjectId(invernaderoId)) return ok([]);
       Object.assign(filter, { invernaderoId, estado: { $in: ["incubando", "fructificando"] } });

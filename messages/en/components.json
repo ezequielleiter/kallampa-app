@@ -98,7 +98,10 @@
       "successMessage": "{codigo} moved to fruiting",
       "errorMessage": "Could not move to fruiting",
       "camara": "Fruiting chamber",
-      "camaraHint": "When it starts fruiting it leaves the incubation chamber."
+      "camaraHint": "When it starts fruiting it leaves the incubation chamber.",
+      "errorParcial": "{ok} of {total} moved. Check the rest.",
+      "successVarios": "{count} containers moved to fruiting",
+      "varios": "{count} containers"
     },
     "editarLoteDialog": {
       "title": "Edit batch",
@@ -155,7 +158,13 @@
       "eliminadoMessage": "{codigo} deleted",
       "eliminarErrorMessage": "Could not delete the jar",
       "deshacer": "Undo",
-      "deshechoMessage": "{codigo} is back to {estado}"
+      "deshechoMessage": "{codigo} is back to {estado}",
+      "elegir": "Select {codigo}",
+      "elegirTodos": "Select all jars",
+      "marcarComo": "Mark {estado}",
+      "masivoMessage": "{count, plural, one {# jar marked} other {# jars marked}} as {estado}",
+      "masivoDeshecho": "{count, plural, one {Undid the change on # jar} other {Undid the change on # jars}}",
+      "errorMasivo": "{count, plural, one {Could not update # jar} other {Could not update # jars}}"
     },
     "nuevoRecipienteSheet": {
       "loadJarsError": "Could not load the jars",
@@ -173,14 +182,19 @@
       "jarYaUsado": "already used in another container",
       "tipoSustrato": "Substrate type",
       "elegirSustrato": "Choose a substrate",
-      "pesoSustrato": "Substrate weight",
+      "pesoSustrato": "Substrate weight per container",
       "precioPorKg": "Price per kg",
       "fechaInicioIncubacion": "Incubation start",
       "diasEsperadosIncubacion": "Expected days",
       "cancelar": "Cancel",
       "crear": "Create container",
       "camara": "Incubation chamber",
-      "camaraHint": "Where it will incubate. If you only have one, it is already selected."
+      "camaraHint": "Where it will incubate. If you only have one, it is already selected.",
+      "cantidad": "Number of containers",
+      "cantidadHelp": "They are all created the same, each with its own number.",
+      "errorCantidad": "Enter a whole number between 1 and {max}.",
+      "errorParcial": "{creados} of {total} were created: {motivo}",
+      "successVarios": "{count} containers created ({desde} to {hasta})"
     },
     "oleadaFormDialog": {
       "editTitle": "Edit flush",
@@ -210,7 +224,9 @@
       "cancelar": "Cancel",
       "confirmar": "Confirm",
       "successMessage": "{codigo} marked as {estado}",
-      "errorMessage": "Could not update the container"
+      "errorMessage": "Could not update the container",
+      "errorParcial": "{ok} of {total} were updated. Check the rest.",
+      "successVarios": "{count} containers marked as {estado}"
     },
     "recipientesTable": {
       "title": "Incubation",
@@ -233,7 +249,12 @@
       "marcarDescartado": "Mark discarded",
       "camara": "Chamber",
       "camaraDe": "Chamber for {codigo}",
-      "errorCamara": "Could not save the chamber"
+      "errorCamara": "Could not save the chamber",
+      "elegir": "Select {codigo}",
+      "elegirTodos": "Select all active containers",
+      "finalizar": "Finish",
+      "contaminado": "Contaminated",
+      "descartar": "Discard"
     },
     "tareaFormDialog": {
       "editTitle": "Edit task",
@@ -709,6 +730,11 @@
     },
     "camaraSelect": {
       "sinCamara": "No chamber"
+    },
+    "selectionBar": {
+      "label": "Actions for {count} selected",
+      "elegidos": "{count} selected",
+      "limpiar": "Clear selection"
     }
   }
 }
