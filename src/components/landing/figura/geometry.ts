@@ -455,7 +455,12 @@ const COPA: [number, number][] = [
 const radioTacho = (s: number) => TACHO.r0 + ((TACHO.r1 - TACHO.r0) * s) / TACHO.alto;
 const rad = (g: number) => (g * Math.PI) / 180;
 
-LUGARES.forEach(([x, y, z], n) => {
+// La carpa de ejemplo no va llena: un tacho si y uno no, alternado entre estantes y niveles.
+const orden = (eje: 0 | 1 | 2) => [...new Set(LUGARES.map((l) => l[eje]))].sort((a, b) => a - b);
+const [XS, YS, ZS] = [orden(0), orden(1), orden(2)];
+const TACHOS = LUGARES.filter(([x, y, z]) => (XS.indexOf(x) + YS.indexOf(y) + ZS.indexOf(z)) % 2 === 0);
+
+TACHOS.forEach(([x, y, z], n) => {
   const id = R.nameFor("tacho");
   const F = G.frameAlong([x, y, z], [0, 0, 1]);
   const perfil: [number, number][] = [
@@ -539,7 +544,7 @@ deAparato("calefactor", () => {
 /** La manguera va apenas sobre la malla, sujeta con un precinto a cada travesaño. */
 const RIEGO = { x: ANCHO - 5, r: 0.7, z: ESTANTES.derecha.niveles[1] + CANO + 0.4 + 0.7 + 0.5 };
 /** Goteros a la altura de cada tacho del estante. */
-const GOTEROS = LUGARES.filter(([x, , z]) => x > MEDIO_X && z > 60).map(([, y]) => y);
+const GOTEROS = TACHOS.filter(([x, , z]) => x > MEDIO_X && z > 60).map(([, y]) => y);
 deAparato("riego", () => {
   tubo(
     "atras",
@@ -687,23 +692,36 @@ export const ADELANTE =
   Ln(puerta, { tone: "lo" }) +
   Dots([tirador], { size: 0.8, tone: "mid" });
 
-// Efectos (solo SVG, la landing no usa WebGL): niebla, aire, calor y agua con trazos
-// que avanzan. Cada linea nace en su boca y termina libre (se desvanece en el aire).
-const voluta = (desde: P3, hacia: (s: number) => P3, largo: number) =>
-  Ln(path(Array.from({ length: 13 }, (_, i) => hacia((i / 12) * largo)).map((q) => G.add3(desde, q))), { tone: "mid", flow: true, free: "end" });
+// Efectos (solo SVG, la landing no usa WebGL). Aire y calor: rafagas, un solo trazo
+// corto que recorre cada linea de punta a punta (pathLength 100), asi entra y sale
+// sin cortarse. Humedad: gotitas que derivan sobre una bruma difusa. El ritmo de cada
+// linea (--i) lo desfasa figura.css para que no avancen todas juntas.
+const N = 20;
+const trazo = (clase: string, i: number, desde: P3, hacia: (s: number) => P3, largo: number) =>
+  `<path class="iso-line ${clase}" pathLength="100" style="--i:${i}" d="${path(Array.from({ length: N + 1 }, (_, n) => G.add3(desde, hacia((n / N) * largo))))}"/>`;
+const ola = (s: number, paso: number, fase: number) => Math.sin(s / paso + fase);
+
+const niebla = [-2.4, -0.8, 0.8, 2.4].map((dx, i) => (s: number): P3 => [dx * (1 + s / 14) + ola(s, 7, i) * 1.4, -s, -0.005 * s * s - i * 0.6 + ola(s, 9, i * 2) * 0.8]);
 export const EFECTOS =
+  `<defs><filter id="fl-difuso" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>` +
   `<g class="fl-fx" data-fx="humidificador">` +
-  [-1.6, 0, 1.6]
-    .map((dx, i) => voluta(CODO.boca, (s) => [dx * (1 + s / 18), -s, -0.004 * s * s - i * 0.8], 40 + i * 6))
-    .join("") +
+  niebla.map((f, i) => trazo("fl-bruma", i, CODO.boca, f, 38 + i * 5)).join("") +
+  niebla.map((f, i) => trazo("fl-gota", i, CODO.boca, f, 42 + i * 6)).join("") +
   `</g><g class="fl-fx" data-fx="extraccion">` +
-  [-9, 0, 9]
-    .map((dx, i) => Ln(path([[T.x + dx * 1.6, T.boca + 34, T.z + 4 + i * 3], [T.x + dx * 0.5, T.boca + 12, T.z + 1], [T.x, T.boca + 0.5, T.z]]), { tone: "mid", flow: true, free: "start" }))
+  // Entra por la toma (cinco hilos que convergen) y sale afuera abriendose en abanico.
+  [-15, -10, -5, 0, 5, 10, 15]
+    .map((dx, i) => trazo("fl-aire", i, [T.x + dx * 1.5, T.boca + 36, T.z + 3 + (i % 3) * 3], (s) => {
+      const u = s / 36;
+      return [-dx * 1.5 * u + ola(s, 6, i) * (1 - u) * 1.6, -s, -(3 + (i % 3) * 3) * u];
+    }, 36))
     .join("") +
-  [-5, 0, 5].map((dx) => voluta([T.x, T.afuera - 0.5, T.z], (s) => [dx * (s / 30), -s, dx * 0.1 * (s / 30)], 46)).join("") +
+  [-8, -4.8, -1.6, 1.6, 4.8, 8]
+    .map((dx, i) => trazo("fl-aire", i + 7, [T.x, T.afuera - 0.5, T.z], (s) => [dx * (s / 26) + ola(s, 5, i) * (s / 40), -s, ola(s, 7, i * 1.7) * (s / 30)], 48))
+    .join("") +
   `</g><g class="fl-fx" data-fx="calefactor">` +
-  [1, 3, 5]
-    .map((i) => voluta([aletaX(i) + CAL.ancho / 2, CAL.y + CAL.d / 2, CAL.z0 + CAL.alto + 1], (s) => [Math.sin(s / 5 + i) * 1.6, 0, s], 26))
+  // Aire caliente: sube de entre las aletas en volutas que se abren con la altura.
+  [0.3, 1, 1.7, 2.4, 3.1, 3.8, 4.5, 5.2, 5.9]
+    .map((a, i) => trazo("fl-calor", i, [aletaX(a) + CAL.ancho / 2, CAL.y + CAL.d / 2, CAL.z0 + CAL.alto + 0.8], (s) => [ola(s, 4.5, i * 1.3) * (0.6 + s / 16), ola(s, 6, i) * (s / 22), s], 30 + (i % 3) * 5))
     .join("") +
   `</g><g class="fl-fx" data-fx="riego">` +
   GOTEROS.map((y) => Ln(path([[RIEGO.x, y, RIEGO.z + RIEGO.r + 1.4], [RIEGO.x - 6, y, RIEGO.z + 3], [RIEGO.x - 12, y, RIEGO.z + 1.5]]), { tone: "mid", flow: true, free: "end" })).join("") +

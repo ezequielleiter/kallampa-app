@@ -351,7 +351,7 @@
       },
       "hero": {
         "titulo": "Automatizamos el clima de tu cultivo.",
-        "bajada": "Instalamos controladores de humedad, temperatura, CO₂, extracción, riego e iluminación, y los dejamos andando. Los usamos todos los días en nuestro propio cultivo de hongos.",
+        "bajada": "Diseñamos e instalamos sistemas de automatización para cultivos bajo techo: humedad, temperatura, CO₂, ventilación, riego e iluminación, con monitoreo en tiempo real.",
         "figuraAria": "Invernadero en corte con sus equipos: nebulizador, calefactor, extractor, riego, luces, sensor y controlador. Elegí una variable para ver qué equipo se enciende.",
         "llaves": "Variables que automatizamos"
       },
@@ -402,7 +402,7 @@
       },
       "cultivos": {
         "titulo": "Para cultivos bajo techo.",
-        "texto": "Empezamos por los hongos, que es lo que cultivamos. Lo mismo sirve para cualquier ambiente donde el clima define la cosecha.",
+        "texto": "Cada cultivo necesita su propio clima. Ajustamos los rangos y los equipos a lo que producís y a la etapa en la que está.",
         "propio": "Nuestro cultivo",
         "hongos": {
           "titulo": "Hongos",

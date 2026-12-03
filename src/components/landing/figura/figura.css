@@ -107,9 +107,67 @@
 .fl-stage .fl-fx[data-activo] {
   opacity: 1;
 }
-.fl-stage .fl-fx .iso-line {
-  stroke: #1c2733;
-  stroke-width: 0.9;
+/* Riego: gotas en azul, en el trazo del kit (periodo 8, divide el -32 de iso-flow). */
+.fl-stage [data-fx="riego"] .iso-line {
+  stroke: #2f7fb5;
+  stroke-width: 1.4;
+  stroke-dasharray: 5 3;
+}
+
+/* Aire y calor: una rafaga corta recorre cada linea (pathLength 100). Cada linea
+   tiene su ritmo y su desfase (--i), asi el aire no avanza en fila. */
+.fl-stage :is(.fl-aire, .fl-calor) {
+  stroke-width: 0.8;
+  stroke-dasharray: 34 100;
+  stroke-dashoffset: -38;
+  animation: fl-rafaga calc(1.3s + var(--i) * 0.19s) cubic-bezier(0.4, 0, 0.6, 1) calc(var(--i) * -0.53s) infinite;
+}
+.fl-stage .fl-aire {
+  stroke: #3d4a56;
+}
+.fl-stage .fl-calor {
+  stroke: #d4572a;
+  stroke-dasharray: 42 100;
+  animation-duration: calc(1.7s + var(--i) * 0.17s);
+}
+@keyframes fl-rafaga {
+  from {
+    stroke-dashoffset: 42;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+/* Humedad: gotitas que derivan y una bruma difusa que respira debajo. */
+.fl-stage .fl-gota {
+  stroke: #2f7fb5;
+  stroke-width: 1.3;
+  stroke-dasharray: 0.01 7;
+  animation: fl-deriva calc(2.4s + var(--i) * 0.3s) linear calc(var(--i) * -0.7s) infinite;
+}
+@keyframes fl-deriva {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+.fl-stage .fl-bruma {
+  stroke: #2f7fb5;
+  stroke-width: 6;
+  opacity: 0.14;
+  filter: url(#fl-difuso);
+  animation: fl-respira calc(2.6s + var(--i) * 0.4s) ease-in-out calc(var(--i) * -0.9s) infinite alternate;
+}
+@keyframes fl-respira {
+  from {
+    opacity: 0.07;
+  }
+  to {
+    opacity: 0.18;
+  }
+}
+.fl-stage[data-quieto] :is(.fl-aire, .fl-calor, .fl-gota, .fl-bruma) {
+  animation: none;
 }
 .fl-stage[data-quieto] .fl-led {
   animation: none;

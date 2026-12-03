@@ -93,14 +93,15 @@ export function Invernadero({ arte, activo, onElegir, label }: { arte: ArteLandi
         role="img"
         aria-label={label}
         focusable="false"
-        dangerouslySetInnerHTML={{ __html: arte.atras + arte.efectos }}
+        dangerouslySetInnerHTML={{ __html: arte.atras }}
       />
       <svg
         className="iso-svg fl-capa fl-adelante"
         viewBox={`0 0 ${width} ${height}`}
         aria-hidden="true"
         focusable="false"
-        dangerouslySetInnerHTML={{ __html: arte.adelante }}
+        // Efectos arriba de todo: debajo de estantes y tachos no se veian.
+        dangerouslySetInnerHTML={{ __html: arte.adelante + arte.efectos }}
       />
     </div>
   );

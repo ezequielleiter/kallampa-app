@@ -103,7 +103,7 @@ export function Hero({ arte }: { arte: ArteLanding }) {
         </div>
 
         <div
-          className="landing-rise lg:col-start-2 lg:row-span-2 lg:row-start-1"
+          className="landing-rise l-hero-figura lg:col-start-2 lg:row-span-2 lg:row-start-1"
           style={{ animationDelay: ".2s" }}
         >
           <div className="rounded-md bg-[var(--l-clara)] px-2 pt-2 shadow-[0_1px_0_rgb(28_39_51/0.18),0_18px_40px_-24px_rgb(28_39_51/0.45)]">

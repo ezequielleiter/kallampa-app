@@ -351,7 +351,7 @@
       },
       "hero": {
         "titulo": "We automate the climate of your grow.",
-        "bajada": "We install controllers for humidity, temperature, CO₂, exhaust, irrigation and lighting, and leave them running. We use them every day on our own mushroom farm.",
+        "bajada": "We design and install automation systems for indoor growing: humidity, temperature, CO₂, ventilation, irrigation and lighting, with real-time monitoring.",
         "figuraAria": "Cutaway greenhouse with its equipment: fogger, heater, exhaust fan, irrigation, lights, sensor and controller. Pick a variable to see which device turns on.",
         "llaves": "Variables we automate"
       },
@@ -402,7 +402,7 @@
       },
       "cultivos": {
         "titulo": "For indoor crops.",
-        "texto": "We started with mushrooms, because that is what we grow. The same works for any space where climate decides the harvest.",
+        "texto": "Every crop needs its own climate. We set the ranges and the equipment for what you grow and the stage it is in.",
         "propio": "What we grow",
         "hongos": {
           "titulo": "Mushrooms",
