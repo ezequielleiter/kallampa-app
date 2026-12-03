@@ -16,4 +16,4 @@ Los gráficos de calefacción/humidificación de los invernaderos leen InfluxDB 
 
 ## Deploy
 
-Producción: Vercel + MongoDB Atlas, sin previews (push a `master` = producción). Pasos y variables en [`DEPLOY.md`](DEPLOY.md). El registro de cuentas se controla con `REGISTRO_HABILITADO` (`src/lib/registro.ts`): sin definir queda cerrado en producción.
+Producción: Vercel + MongoDB Atlas, sin previews (push a `main` = producción). Pasos y variables en [`DEPLOY.md`](DEPLOY.md). El registro de cuentas se controla con `REGISTRO_HABILITADO` (`src/lib/registro.ts`): sin definir queda cerrado en producción.

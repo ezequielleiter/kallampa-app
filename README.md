@@ -143,7 +143,7 @@ messages/           # textos en español e inglés
 
 ## Deploy
 
-Producción corre en **Vercel** con **MongoDB Atlas**. Cada push a `master` despliega. La guía paso a paso (Atlas, variables y primer uso) está en [`DEPLOY.md`](DEPLOY.md).
+Producción corre en **Vercel** con **MongoDB Atlas**. Cada push a `main` despliega. La guía paso a paso (Atlas, variables y primer uso) está en [`DEPLOY.md`](DEPLOY.md).
 
 ## Pendientes
 

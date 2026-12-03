@@ -1,6 +1,6 @@
 # Deploy a producción: Vercel + MongoDB Atlas
 
-La app es un Next.js estándar: Vercel la detecta sola. La base es MongoDB Atlas (arranca vacía) y el monitoreo lee InfluxDB. Todo se configura con variables de entorno (ver `.env.example`). No hay deploys de preview: cada push a `master` va directo a producción.
+La app es un Next.js estándar: Vercel la detecta sola. La base es MongoDB Atlas (arranca vacía) y el monitoreo lee InfluxDB. Todo se configura con variables de entorno (ver `.env.example`). No hay deploys de preview: cada push a `main` va directo a producción.
 
 ## 1. MongoDB Atlas
 
@@ -21,12 +21,12 @@ No hace falta crear colecciones ni índices: Mongoose los crea en la primera con
 2. Desde este proyecto:
    ```bash
    git remote add origin git@github.com:TU_USUARIO/TU_REPO.git
-   git push -u origin master
+   git push -u origin main
    ```
 
 ## 3. Vercel
 
-1. *Add New → Project* → importá el repo. Framework: **Next.js** (detectado). Rama de producción: **`master`**.
+1. *Add New → Project* → importá el repo. Framework: **Next.js** (detectado). Rama de producción: **`main`**.
 2. *Settings → Git*: desactivá los deploys de preview (no se usan; así un push a otra rama no despliega nada).
 3. *Settings → Environment Variables* (entorno **Production**):
 
