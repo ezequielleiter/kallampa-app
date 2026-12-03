@@ -224,6 +224,7 @@ export interface MakeRecipienteOpts extends AuthOpts {
   precioPorKg?: number;
   fechaInicioIncubacion?: string;
   diasEsperadosIncubacion?: number;
+  invernaderoId?: string;
 }
 
 /** Crea un recipiente a partir de uno o mas frascos de grano ya colonizados (Jar). */
@@ -245,6 +246,7 @@ export async function makeRecipiente(opts: MakeRecipienteOpts) {
       ...(opts.diasEsperadosIncubacion !== undefined
         ? { diasEsperadosIncubacion: opts.diasEsperadosIncubacion }
         : {}),
+      ...(opts.invernaderoId ? { invernaderoId: opts.invernaderoId } : {}),
     },
   });
   if (status !== 201) {
@@ -455,6 +457,7 @@ export async function makeInvernadero(opts: AuthOpts & Record<string, unknown>) 
   return json.data as {
     _id: string;
     nombre: string;
+    tipo: string;
     altoM: number;
     largoM: number;
     profundidadM: number;

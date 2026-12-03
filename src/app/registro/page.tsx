@@ -54,7 +54,7 @@ export default function RegistroPage() {
         }),
       });
       saveSession(result);
-      router.push("/hoy");
+      router.push("/inicio");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t("genericError"));
     }

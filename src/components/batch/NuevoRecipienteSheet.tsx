@@ -30,6 +30,7 @@ import { StatusTag } from "@/components/kallampa/StatusTag";
 import { apiFetch } from "@/lib/api-client";
 import type { FungusType, Jar, Recipiente, SubstrateType } from "@/lib/types";
 import { codigoCorto } from "./lote-view";
+import { CamaraSelect, camaraUnica, useCamaras } from "./CamaraSelect";
 
 // Schema LOCAL, no importado de `src/lib/validations/recipiente.schema.ts`
 // (que sí ya tiene el shape equivalente): ese archivo importa
@@ -47,6 +48,7 @@ function buildSchema(msg: { frascos: string; sustrato: string; positivo: string;
     precioPorKg: positivo,
     fechaInicioIncubacion: z.coerce.date(),
     diasEsperadosIncubacion: positivo.optional(),
+    invernaderoId: z.string().nullable().optional(),
     // Cuantos recipientes iguales se arman (un frasco suele alcanzar para 3 o 4 bolsas).
     cantidad: z.number(msg.cantidad).int(msg.cantidad).min(1, msg.cantidad).max(MAX_CANTIDAD, msg.cantidad),
   });
@@ -83,6 +85,9 @@ export function NuevoRecipienteSheet({
 }: NuevoRecipienteSheetProps) {
   const t = useTranslations("components.nuevoRecipienteSheet");
   const [substrateTypes, setSubstrateTypes] = useState<SubstrateType[]>([]);
+  const camaras = useCamaras();
+  // Con una sola camara de incubacion activa, viene elegida.
+  const camaraDefault = camaraUnica(camaras, "incubacion");
 
   const schema = useMemo(
     () =>
@@ -100,6 +105,8 @@ export function NuevoRecipienteSheet({
     handleSubmit,
     control,
     reset,
+    getValues,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(schema),
@@ -123,6 +130,13 @@ export function NuevoRecipienteSheet({
       apiFetch<SubstrateType[]>("/api/substrate-types?activo=true").then(setSubstrateTypes);
     });
   }, [open, batchId, fungusType, reset]);
+
+  useEffect(() => {
+    if (!open || !camaraDefault) return;
+    void Promise.resolve().then(() => {
+      if (getValues("invernaderoId") == null) setValue("invernaderoId", camaraDefault);
+    });
+  }, [open, camaraDefault, getValues, setValue]);
 
   async function onSubmit({ cantidad, ...data }: NuevoRecipienteInput) {
     // De a uno y en orden: el servidor numera cada recipiente con el siguiente codigo.
@@ -283,6 +297,21 @@ export function NuevoRecipienteSheet({
                 />
               </Field>
             </div>
+            <Field label={t("camara")} optional hint={t("camaraHint")}>
+              <Controller
+                control={control}
+                name="invernaderoId"
+                render={({ field }) => (
+                  <CamaraSelect
+                    camaras={camaras}
+                    tipo="incubacion"
+                    value={field.value}
+                    onChange={field.onChange}
+                    ariaLabel={t("camara")}
+                  />
+                )}
+              />
+            </Field>
           </SheetBody>
           <SheetFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>

@@ -8,12 +8,16 @@
     "breadcrumb": "Breadcrumb",
     "actions": "Actions",
     "user": "User",
-    "hechoPor": "Made by the Teo and Lawal worker cooperatives"
+    "hechoPor": "Made by the Teo and Lawal worker cooperatives",
+    "tiposCamara": {
+      "incubacion": "Incubation",
+      "fructificacion": "Fruiting"
+    }
   },
   "nav": {
     "produccion": "Batches",
     "micelio": "Clonings",
-    "invernaderos": "Greenhouses",
+    "invernaderos": "Chambers",
     "calendario": "Calendar",
     "trazabilidad": "Traceability",
     "notas": "Notes",
@@ -26,12 +30,13 @@
     "ventas": "Sales",
     "openMenu": "Open menu",
     "grupos": {
-      "cultivo": "Growing",
-      "seguimiento": "Tracking",
+      "produccion": "Production",
+      "invernaderos": "Chambers",
+      "negocio": "Business",
       "recursos": "Resources"
     },
     "monitoreo": "Monitoring view",
-    "hoy": "Today"
+    "inicio": "Home"
   },
   "auth": {
     "login": {

@@ -82,10 +82,10 @@
       "acciones": "Actions",
       "pasarAFructificacion": "Move to fruiting",
       "clonar": "Clone",
-      "invernadero": "Greenhouse",
-      "sinInvernadero": "No greenhouse",
-      "invernaderoDe": "Greenhouse for {codigo}",
-      "errorInvernadero": "Could not save the greenhouse"
+      "invernadero": "Chamber",
+      "sinInvernadero": "No chamber",
+      "invernaderoDe": "Chamber for {codigo}",
+      "errorInvernadero": "Could not save the chamber"
     },
     "fructificarSheet": {
       "title": "Move to fruiting",
@@ -97,6 +97,8 @@
       "confirmar": "Move to fruiting",
       "successMessage": "{codigo} moved to fruiting",
       "errorMessage": "Could not move to fruiting",
+      "camara": "Fruiting chamber",
+      "camaraHint": "When it starts fruiting it leaves the incubation chamber.",
       "errorParcial": "{ok} of {total} moved. Check the rest.",
       "successVarios": "{count} containers moved to fruiting",
       "varios": "{count} containers"
@@ -186,6 +188,8 @@
       "diasEsperadosIncubacion": "Expected days",
       "cancelar": "Cancel",
       "crear": "Create container",
+      "camara": "Incubation chamber",
+      "camaraHint": "Where it will incubate. If you only have one, it is already selected.",
       "cantidad": "Number of containers",
       "cantidadHelp": "They are all created the same, each with its own number.",
       "errorCantidad": "Enter a whole number between 1 and {max}.",
@@ -243,6 +247,9 @@
       "marcarFinalizado": "Mark finished",
       "marcarContaminado": "Mark contaminated",
       "marcarDescartado": "Mark discarded",
+      "camara": "Chamber",
+      "camaraDe": "Chamber for {codigo}",
+      "errorCamara": "Could not save the chamber",
       "elegir": "Select {codigo}",
       "elegirTodos": "Select all active containers",
       "finalizar": "Finish",
@@ -419,8 +426,8 @@
       "emptyState": "No batches match the search."
     },
     "invernaderoFormDialog": {
-      "newTitle": "New greenhouse",
-      "editTitle": "Edit greenhouse",
+      "newTitle": "New chamber",
+      "editTitle": "Edit chamber",
       "nombre": "Name",
       "nombrePlaceholder": "e.g. Tent 1",
       "medidasTitle": "Size",
@@ -434,17 +441,18 @@
       "notasPlaceholder": "e.g. polycarbonate roof, 2 fans",
       "precioKwh": "Price per kWh",
       "precioKwhHint": "What your electricity provider charges; used to estimate the heating cost.",
-      "crear": "Create greenhouse",
+      "crear": "Create chamber",
       "guardar": "Save changes",
       "createdMessage": "{nombre} created",
       "updatedMessage": "{nombre} saved",
-      "errorMessage": "Couldn't save the greenhouse",
-      "modelo": "Greenhouse model",
+      "errorMessage": "Couldn't save the chamber",
+      "modelo": "Chamber model",
       "modeloNinguno": "No model",
       "modeloHint": "If it matches a built one, the live drawing shows in monitoring.",
       "modelos": {
         "kallampa_fructificacion_1": "Kallampa fruiting 1"
-      }
+      },
+      "tipo": "Type"
     },
     "dispositivoFormDialog": {
       "newTitle": "Add device",
@@ -524,7 +532,7 @@
       "consumoEnergia": "Consumption",
       "consumoCosto": "Cost",
       "consumoCostoNota": "at {precio}/kWh",
-      "consumoSinPrecio": "Set the price per kWh on the greenhouse",
+      "consumoSinPrecio": "Set the price per kWh on the chamber",
       "consumoPotenciaNota": "{kw} kW heater",
       "consumoSinPotencia": "Set the heater power on the device to estimate consumption in kWh and its cost.",
       "colConsumo": "Consumption"
@@ -719,6 +727,9 @@
       "kgPorTacho": "≈ {kg} per bucket",
       "ultimoTacho": "the last one gets {kg}",
       "valorInvalido": "Enter a substrate amount and a bucket size greater than 0"
+    },
+    "camaraSelect": {
+      "sinCamara": "No chamber"
     },
     "selectionBar": {
       "label": "Actions for {count} selected",

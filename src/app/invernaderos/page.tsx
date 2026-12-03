@@ -39,6 +39,7 @@ import { InvernaderoFormDialog } from "@/components/invernaderos/InvernaderoForm
 import { superficieM2, volumenM3 } from "@/components/invernaderos/medidas";
 import { apiFetch } from "@/lib/api-client";
 import type { Invernadero } from "@/lib/types";
+import { TIPO_INVERNADERO_DEFAULT } from "@/lib/invernadero-modelos";
 
 type Filtro = "activos" | "inactivos" | "todos";
 
@@ -141,6 +142,7 @@ export default function InvernaderosPage() {
             <TableHeader>
               <TableRow>
                 <TableHead>{t("colNombre")}</TableHead>
+                <TableHead>{t("colTipo")}</TableHead>
                 <TableHead>{t("colMedidas")}</TableHead>
                 <TableHead className="text-right">{t("colSuperficie")}</TableHead>
                 <TableHead className="text-right">{t("colVolumen")}</TableHead>
@@ -172,6 +174,7 @@ export default function InvernaderosPage() {
                       </div>
                     )}
                   </TableCell>
+                  <TableCell>{tCommon(`tiposCamara.${inv.tipo ?? TIPO_INVERNADERO_DEFAULT}`)}</TableCell>
                   <TableCell className="text-text-body">
                     {t("medidas", { alto: m(inv.altoM), largo: m(inv.largoM), prof: m(inv.profundidadM) })}
                   </TableCell>

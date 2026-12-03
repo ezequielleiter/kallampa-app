@@ -2,11 +2,10 @@ import type { NextRequest } from "next/server";
 import dbConnect from "@/lib/mongodb";
 import Recipiente from "@/models/Recipiente";
 import Batch from "@/models/Batch";
-import Invernadero from "@/models/Invernadero";
-import { isValidObjectId } from "mongoose";
 import { ok, handleApiError, notFound, conflict } from "@/lib/api-utils";
 import { requireAuth } from "@/lib/api-auth";
 import { asignarInvernaderoSchema } from "@/lib/validations/recipiente.schema";
+import { validarCamaraRecipiente } from "@/lib/camara-recipiente";
 
 // Necesario para que el frontend prellene el formulario de "nueva
 // clonación" cuando se llega desde "Clonar este recipiente": necesita saber
@@ -35,7 +34,7 @@ export async function GET(
   }
 }
 
-// PATCH: asigna (o quita, con null) el invernadero de un recipiente que esta fructificando.
+// PATCH: asigna (o quita, con null) la camara de un recipiente que incuba o fructifica.
 export async function PATCH(
   req: NextRequest,
   ctx: { params: Promise<{ id: string }> }
@@ -48,14 +47,14 @@ export async function PATCH(
 
     const recipiente = await Recipiente.findOne({ _id: id, userId });
     if (!recipiente) throw notFound("recipiente_no_encontrado:Recipiente no encontrado");
-    if (recipiente.estado !== "fructificando") {
+    if (recipiente.estado !== "incubando" && recipiente.estado !== "fructificando") {
       throw conflict(
-        "recipiente_no_fructificando:Solo se puede asignar invernadero a un recipiente que esta fructificando"
+        "recipiente_sin_camara:Solo se puede asignar cámara a un recipiente que está incubando o fructificando"
       );
     }
     if (invernaderoId) {
-      const existe = isValidObjectId(invernaderoId) && (await Invernadero.exists({ _id: invernaderoId, userId }));
-      if (!existe) throw notFound("invernadero_no_encontrado:Invernadero no encontrado");
+      const tipo = recipiente.estado === "incubando" ? "incubacion" : "fructificacion";
+      await validarCamaraRecipiente(userId, invernaderoId, tipo);
     }
 
     recipiente.set("invernaderoId", invernaderoId);

@@ -37,7 +37,7 @@ export default function LoginPage() {
         body: JSON.stringify(data),
       });
       saveSession(result);
-      router.push("/hoy");
+      router.push("/inicio");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t("genericError"));
     }

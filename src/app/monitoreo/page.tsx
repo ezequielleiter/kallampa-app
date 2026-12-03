@@ -116,7 +116,7 @@ export default function MonitoreoPage() {
               <span className="max-sm:sr-only">{pantallaCompleta ? t("salirPantallaCompleta") : t("pantallaCompleta")}</span>
             </Button>
           )}
-          <Button variant="outline" size="sm" render={<Link href="/hoy" />}>
+          <Button variant="outline" size="sm" render={<Link href="/inicio" />}>
             <ArrowLeftIcon aria-hidden="true" />
             <span className="max-sm:sr-only">{t("volverPanel")}</span>
           </Button>

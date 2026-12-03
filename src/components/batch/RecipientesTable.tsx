@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { toast } from "sonner";
+import { apiFetch } from "@/lib/api-client";
 import {
   PlusIcon,
   DotsThreeIcon,
@@ -35,6 +37,7 @@ import { RECIPIENTE_ESTADOS_TERMINALES } from "@/lib/constants";
 import { alertaRecipiente, getOrigenFrascosLabel } from "@/lib/recipiente-utils";
 import type { FungusType, Jar, Recipiente } from "@/lib/types";
 import { NuevoRecipienteSheet } from "./NuevoRecipienteSheet";
+import { CamaraSelect, useCamaras } from "./CamaraSelect";
 import { FructificarSheet } from "./FructificarSheet";
 import { RecipienteEstadoDialog } from "./RecipienteEstadoDialog";
 import { diasIncubacion, nombreSustrato } from "./lote-view";
@@ -60,6 +63,30 @@ export function RecipientesTable({
   const t = useTranslations("components.recipientesTable");
   const fmt = useFormat();
   const [nuevoOpen, setNuevoOpen] = useState(false);
+  const camaras = useCamaras();
+
+  async function asignarCamara(r: Recipiente, invernaderoId: string | null) {
+    try {
+      await apiFetch(`/api/recipientes/${r._id}`, { method: "PATCH", body: JSON.stringify({ invernaderoId }) });
+      onChanged();
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : t("errorCamara"));
+    }
+  }
+
+  // Solo mientras incuba: despues la camara se maneja en "03 Fructificacion".
+  const camaraIncubacion = (r: Recipiente, size: "sm" | "default", className: string) =>
+    r.estado === "incubando" ? (
+      <CamaraSelect
+        camaras={camaras}
+        tipo="incubacion"
+        value={r.invernaderoId}
+        onChange={(id) => void asignarCamara(r, id)}
+        size={size}
+        className={className}
+        ariaLabel={t("camaraDe", { codigo: r.numeroSeguimiento })}
+      />
+    ) : null;
   const [fructificarTarget, setFructificarTarget] = useState<Recipiente[] | null>(null);
   const [estadoTarget, setEstadoTarget] = useState<{
     recipientes: Recipiente[];
@@ -168,6 +195,7 @@ export function RecipientesTable({
                   <p className="m-0 text-[12.5px] text-text-subtle tabular-nums">
                     {nombreSustrato(r)} · {fmt.kg(r.pesoSustratoKg)} · {getOrigenFrascosLabel(r)}
                   </p>
+                  {camaraIncubacion(r, "sm", "w-full")}
                   {dias !== null && (
                     <ProgressDays
                       value={dias}
@@ -180,7 +208,7 @@ export function RecipientesTable({
               );
             })}
           </ul>
-          <Table minWidth={720} containerClassName="hidden md:block">
+          <Table minWidth={840} containerClassName="hidden md:block">
             <TableHeader>
               <TableRow>
                 <TableHead className="w-8">
@@ -198,6 +226,7 @@ export function RecipientesTable({
                 <TableHead className="text-right">{t("peso")}</TableHead>
                 <TableHead>{t("estado")}</TableHead>
                 <TableHead>{t("dias")}</TableHead>
+                <TableHead>{t("camara")}</TableHead>
                 <TableHead className="w-10">
                   <span className="sr-only">{t("acciones")}</span>
                 </TableHead>
@@ -229,6 +258,11 @@ export function RecipientesTable({
                           late={demorado}
                         />
                       ) : (
+                        <span className="text-text-subtle">—</span>
+                      )}
+                    </TableCell>
+                    <TableCell>
+                      {camaraIncubacion(r, "sm", "w-full min-w-28 max-w-44") ?? (
                         <span className="text-text-subtle">—</span>
                       )}
                     </TableCell>

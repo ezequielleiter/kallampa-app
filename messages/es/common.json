@@ -8,12 +8,16 @@
     "breadcrumb": "Ruta",
     "actions": "Acciones",
     "user": "Usuario",
-    "hechoPor": "Hecho por las cooperativas de trabajo Teo y Lawal"
+    "hechoPor": "Hecho por las cooperativas de trabajo Teo y Lawal",
+    "tiposCamara": {
+      "incubacion": "Incubación",
+      "fructificacion": "Fructificación"
+    }
   },
   "nav": {
     "produccion": "Lotes",
     "micelio": "Clonaciones",
-    "invernaderos": "Invernaderos",
+    "invernaderos": "Cámaras",
     "calendario": "Calendario",
     "trazabilidad": "Trazabilidad",
     "notas": "Notas",
@@ -26,12 +30,13 @@
     "ventas": "Ventas",
     "openMenu": "Abrir menú",
     "grupos": {
-      "cultivo": "Cultivo",
-      "seguimiento": "Seguimiento",
+      "produccion": "Producción",
+      "invernaderos": "Cámaras",
+      "negocio": "Negocio",
       "recursos": "Recursos"
     },
     "monitoreo": "Vista de monitoreo",
-    "hoy": "Hoy"
+    "inicio": "Inicio"
   },
   "auth": {
     "login": {

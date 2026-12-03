@@ -27,7 +27,7 @@ Lo hacen productores para productores: dos cooperativas que cultivan y diseñan 
 
 ## Capabilities and Constraints
 
-- Aplicación (panel desde `/lotes`): lotes, clonación, invernaderos, inventario, calendario, notas, estadísticas, trazabilidad, identificador, herramientas (calculadoras de sustrato y de tachos) y ventas.
+- Aplicación (panel desde `/inicio`, un resumen de pendientes, alertas, cámaras y números): lotes, clonación, invernaderos, inventario, calendario, notas, estadísticas, trazabilidad, identificador, herramientas (calculadoras de sustrato y de tachos) y ventas.
 - Landing pública en `/`. Su objetivo principal es **vender automatización del clima para cultivos bajo techo** (hongos primero; también hortalizas, hidroponía y plantines): humedad, temperatura, CO₂, extracción, riego e iluminación, con instalación en el lugar. El contacto es por WhatsApp (`NEXT_PUBLIC_WHATSAPP`), con el formulario como alternativa. El software aparece como el panel que viene con la instalación.
 - En español e inglés (next-intl, `messages/`).
 - Producción en Vercel + MongoDB Atlas; el registro de cuentas está cerrado por defecto en producción (`REGISTRO_HABILITADO`).

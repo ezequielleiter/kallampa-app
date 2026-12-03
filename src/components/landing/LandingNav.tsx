@@ -71,7 +71,7 @@ export function LandingNav() {
         ))}
       </div>
       {conSesion ? (
-        <Link href="/hoy" className="landing-btn">
+        <Link href="/inicio" className="landing-btn">
           <SquaresFourIcon className="size-[15px]" /> {t("panel")}
         </Link>
       ) : (

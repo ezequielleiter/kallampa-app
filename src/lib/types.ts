@@ -12,7 +12,7 @@ import type {
   LotePillTipo,
 } from "@/lib/constants";
 import type { AgregadoCatalogo, ResumenLote, ResumenClonacion } from "@/lib/metrics";
-import type { ModeloInvernadero } from "@/lib/invernadero-modelos";
+import type { ModeloInvernadero, TipoInvernadero } from "@/lib/invernadero-modelos";
 
 // v2: 3 campos (antes 4, se elimina "cosecha"; "crecimientoSustrato" pasa a
 // llamarse "incubacion" porque ahora describe la etapa de los recipientes).
@@ -80,6 +80,8 @@ export interface Dispositivo {
 export interface Invernadero {
   _id: string;
   nombre: string;
+  /** Sin el campo (camaras viejas) cuenta como fructificacion. */
+  tipo?: TipoInvernadero;
   altoM: number;
   largoM: number;
   profundidadM: number;
@@ -513,4 +515,26 @@ export interface GestionResumen {
     fructificando: number;
     alertas: number;
   }[];
+}
+
+// --- Inicio (dashboard) -----------------------------------------------------
+
+export interface InicioResponse {
+  pendientes: { tareas: Tarea[]; etapas: LotePill[] };
+  alertas: {
+    lotesDemorados: { _id: string; numeroLote: string; alertas: number; diasDeDemora: number }[];
+    clonacionesConAlertas: { _id: string; numeroLote: string; alertas: number }[];
+    contaminados7d: { recipientes: number; frascos: number };
+  };
+  produccion: {
+    lotesEnCurso: number;
+    frascosColonizando: number;
+    recipientesIncubando: number;
+    recipientesFructificando: number;
+    kgCosechados30d: number;
+    ventas30d: { kg: number; total: number };
+    eficienciaBiologicaPromedio: number | null;
+    costoPorKgPromedio: number | null;
+  };
+  camaras: { _id: string; nombre: string; tipo: TipoInvernadero; recipientes: number }[];
 }

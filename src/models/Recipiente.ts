@@ -38,7 +38,7 @@ export interface RecipienteDoc extends Document {
   diasEsperadosIncubacion: number;
   fechaInicioFructificacion?: Date;
   diasEsperadosFructificacion?: number;
-  // Invernadero donde esta fructificando (opcional).
+  // Camara donde esta (opcional): de incubacion mientras incuba, de fructificacion despues.
   invernaderoId?: Types.ObjectId | null;
   estado: RecipienteEstado;
   motivoPerdida?: string;

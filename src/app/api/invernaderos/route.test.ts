@@ -90,6 +90,31 @@ describe("invernaderos", () => {
     expect(json.data.activo).toBe(false);
   });
 
+  it("guarda el tipo de camara: fructificacion por defecto, incubacion si se elige", async () => {
+    const porDefecto = await makeInvernadero({ userId: user._id, headers });
+    expect(porDefecto.tipo).toBe("fructificacion");
+
+    const incubacion = await makeInvernadero({ userId: user._id, headers, tipo: "incubacion" });
+    expect(incubacion.tipo).toBe("incubacion");
+
+    const cambiado = await callRoute(PATCH, {
+      method: "PATCH",
+      headers,
+      params: { id: incubacion._id },
+      body: { tipo: "fructificacion" },
+    });
+    expect(cambiado.status).toBe(200);
+    expect(cambiado.json.data.tipo).toBe("fructificacion");
+
+    const invalido = await callRoute(PATCH, {
+      method: "PATCH",
+      headers,
+      params: { id: incubacion._id },
+      body: { tipo: "secado" },
+    });
+    expect(invalido.status).toBe(400);
+  });
+
   it("guarda, valida y borra el modelo de invernadero", async () => {
     const creado = await callRoute(POST, {
       method: "POST",

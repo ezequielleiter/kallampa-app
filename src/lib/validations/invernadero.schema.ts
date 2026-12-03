@@ -1,5 +1,5 @@
 import { z } from "@/lib/validations/zod";
-import { MODELOS_INVERNADERO } from "@/lib/invernadero-modelos";
+import { MODELOS_INVERNADERO, TIPOS_INVERNADERO } from "@/lib/invernadero-modelos";
 
 const medidaSchema = z
   .number("numero_positivo_requerido:Debe ser un número positivo")
@@ -8,10 +8,12 @@ const medidaSchema = z
 // Positivo opcional "borrable": en el PATCH `null` elimina el valor.
 const positivoOpcional = z.union([medidaSchema, z.null()]);
 // Modelo armado (habilita la figura en vivo); `null` lo borra.
-const modeloSchema = z.enum(MODELOS_INVERNADERO, "modelo_invalido:Modelo de invernadero inválido").nullable();
+const modeloSchema = z.enum(MODELOS_INVERNADERO, "modelo_invalido:Modelo de cámara inválido").nullable();
+const tipoSchema = z.enum(TIPOS_INVERNADERO, "tipo_invalido:El tipo tiene que ser incubación o fructificación");
 
 export const createInvernaderoSchema = z.object({
   nombre: z.string().trim().min(1, "nombre_requerido:El nombre es requerido"),
+  tipo: tipoSchema.optional(),
   altoM: medidaSchema,
   largoM: medidaSchema,
   profundidadM: medidaSchema,
@@ -25,6 +27,7 @@ export type CreateInvernaderoInput = z.infer<typeof createInvernaderoSchema>;
 
 export const updateInvernaderoSchema = z.object({
   nombre: z.string().trim().min(1, "nombre_requerido:El nombre es requerido").optional(),
+  tipo: tipoSchema.optional(),
   altoM: medidaSchema.optional(),
   largoM: medidaSchema.optional(),
   profundidadM: medidaSchema.optional(),
