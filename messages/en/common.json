@@ -67,7 +67,20 @@
   "header": {
     "searchPlaceholder": "Search by tracking #…",
     "jarWithoutBatch": "The jar exists but has no associated batch",
-    "jarNotFound": "No jar found with that tracking number"
+    "jarNotFound": "No jar found with that tracking number",
+    "qr": {
+      "abrir": "Scan a label's QR code",
+      "title": "Scan label",
+      "description": "Point the camera at the QR code on a jar, container or plate.",
+      "apuntando": "Looking for a QR code…",
+      "ajeno": "That QR code is not a Kallampa label. Try another one.",
+      "falla": {
+        "permiso": "Camera access is blocked. Allow it from the lock icon in the address bar and open the scanner again.",
+        "sinCamara": "No camera was found on this device.",
+        "inseguro": "The camera only works when the app runs over https.",
+        "otra": "The camera could not be opened. Close other apps using it and try again."
+      }
+    }
   },
   "estados": {
     "lote": {

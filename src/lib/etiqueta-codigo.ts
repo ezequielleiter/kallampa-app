@@ -61,3 +61,18 @@ export function hojasDeEtiquetas(codigos: string[], desde = 1): (string | null)[
   for (let i = 0; i < lugares.length; i += POR_HOJA) hojas.push(lugares.slice(i, i + POR_HOJA));
   return codigos.length ? hojas : [];
 }
+
+/**
+ * Codigo que trae un QR leido con la camara: el link de una etiqueta
+ * (https://…/e/L-2026-003-F01) o el codigo solo. null si no es una etiqueta.
+ */
+export function codigoDeQr(texto: string): string | null {
+  let crudo = texto.trim();
+  try {
+    crudo = decodeURIComponent(crudo);
+  } catch {
+    // Un % suelto: se busca en el texto tal cual.
+  }
+  const m = crudo.match(/(?:^|[/\s])([LC]-\d{4}-\d{3}-[FRPL]\d{2,})(?:$|[?#\s])/i);
+  return m ? m[1].toUpperCase() : null;
+}

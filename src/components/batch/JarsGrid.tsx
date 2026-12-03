@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
-import { GitBranchIcon, PlusIcon, TrashIcon } from "@phosphor-icons/react";
+import { GitBranchIcon, PlusIcon, QrCodeIcon, TrashIcon } from "@phosphor-icons/react";
 import {
   Table,
   TableBody,
@@ -29,6 +29,7 @@ import { EmptyState } from "@/components/kallampa/PageHeader";
 import { RowCheck, SelectionBar } from "@/components/kallampa/SelectionBar";
 import { JAR_ESTADOS, type JarEstado } from "@/lib/constants";
 import { apiFetch } from "@/lib/api-client";
+import { hrefEtiquetas } from "@/lib/etiqueta-codigo";
 import type { Jar } from "@/lib/types";
 import { AgregarFrascosDialog } from "./AgregarFrascosDialog";
 import { codigoCorto } from "./lote-view";
@@ -222,6 +223,9 @@ export function JarsGrid({ batchId, numeroLote, jars, onChanged }: JarsGridProps
             {t("marcarComo", { estado: tEstado(estado).toLowerCase() })}
           </Button>
         ))}
+        <Button size="sm" variant="outline" render={<Link href={hrefEtiquetas(seleccion.map((j) => j.numeroGuia))} />}>
+          <QrCodeIcon /> {t("imprimirEtiquetas")}
+        </Button>
       </SelectionBar>
 
       <AgregarFrascosDialog

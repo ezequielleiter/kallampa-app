@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { PencilSimpleIcon, QrCodeIcon, TreeStructureIcon, WarningCircleIcon } from "@phosphor-icons/react";
+import { PencilSimpleIcon, TreeStructureIcon, WarningCircleIcon } from "@phosphor-icons/react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { StatusTag } from "@/components/kallampa/StatusTag";
@@ -15,7 +15,6 @@ import type { BatchDetail } from "@/lib/types";
 import type { CostoProduccionBatch } from "@/lib/recipiente-utils";
 import { EditarLoteDialog } from "./EditarLoteDialog";
 import { etapasLote } from "./lote-view";
-import { hrefEtiquetas } from "@/lib/etiqueta-codigo";
 
 interface BatchHeaderProps {
   batch: BatchDetail;
@@ -82,13 +81,6 @@ export function BatchHeader({
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" size="sm" onClick={() => setEditarOpen(true)}>
             <PencilSimpleIcon /> {t("editar")}
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            render={<Link href={hrefEtiquetas([...batch.jars.map((j) => j.numeroGuia), ...batch.recipientes.map((r) => r.numeroSeguimiento)])} />}
-          >
-            <QrCodeIcon /> {t("etiquetas")}
           </Button>
           <Button variant="outline" size="sm" render={<Link href="/trazabilidad" />}>
             <TreeStructureIcon /> {t("verTrazabilidad")}

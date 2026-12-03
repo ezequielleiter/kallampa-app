@@ -35,8 +35,7 @@
       "metaFructificacion": "{count} fruiting",
       "margen": "Margin",
       "margenNote": "revenue − costs",
-      "sinVentasAun": "No sales yet",
-      "etiquetas": "Labels"
+      "sinVentasAun": "No sales yet"
     },
     "lotePendientes": {
       "title": "Pending",
@@ -165,7 +164,8 @@
       "marcarComo": "Mark {estado}",
       "masivoMessage": "{count, plural, one {# jar marked} other {# jars marked}} as {estado}",
       "masivoDeshecho": "{count, plural, one {Undid the change on # jar} other {Undid the change on # jars}}",
-      "errorMasivo": "{count, plural, one {Could not update # jar} other {Could not update # jars}}"
+      "errorMasivo": "{count, plural, one {Could not update # jar} other {Could not update # jars}}",
+      "imprimirEtiquetas": "Print labels"
     },
     "nuevoRecipienteSheet": {
       "loadJarsError": "Could not load the jars",
@@ -255,7 +255,8 @@
       "elegirTodos": "Select all active containers",
       "finalizar": "Finish",
       "contaminado": "Contaminated",
-      "descartar": "Discard"
+      "descartar": "Discard",
+      "imprimirEtiquetas": "Print labels"
     },
     "tareaFormDialog": {
       "editTitle": "Edit task",

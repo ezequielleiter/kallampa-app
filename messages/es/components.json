@@ -35,8 +35,7 @@
       "metaFructificacion": "{count} fructificando",
       "margen": "Margen",
       "margenNote": "ingresos − costos",
-      "sinVentasAun": "Sin ventas aún",
-      "etiquetas": "Etiquetas"
+      "sinVentasAun": "Sin ventas aún"
     },
     "lotePendientes": {
       "title": "Pendientes",
@@ -165,7 +164,8 @@
       "marcarComo": "Marcar {estado}",
       "masivoMessage": "{count, plural, one {# frasco marcado} other {# frascos marcados}} como {estado}",
       "masivoDeshecho": "{count, plural, one {Se deshizo el cambio de # frasco} other {Se deshizo el cambio de # frascos}}",
-      "errorMasivo": "{count, plural, one {No se pudo actualizar # frasco} other {No se pudieron actualizar # frascos}}"
+      "errorMasivo": "{count, plural, one {No se pudo actualizar # frasco} other {No se pudieron actualizar # frascos}}",
+      "imprimirEtiquetas": "Imprimir etiquetas"
     },
     "nuevoRecipienteSheet": {
       "loadJarsError": "No se pudieron cargar los frascos",
@@ -255,7 +255,8 @@
       "elegirTodos": "Elegir todos los recipientes en curso",
       "finalizar": "Finalizar",
       "contaminado": "Contaminado",
-      "descartar": "Descartar"
+      "descartar": "Descartar",
+      "imprimirEtiquetas": "Imprimir etiquetas"
     },
     "tareaFormDialog": {
       "editTitle": "Editar tarea",

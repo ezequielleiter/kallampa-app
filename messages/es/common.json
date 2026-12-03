@@ -67,7 +67,20 @@
   "header": {
     "searchPlaceholder": "Buscar por N° de guía…",
     "jarWithoutBatch": "El frasco existe pero no tiene un lote asociado",
-    "jarNotFound": "No se encontró ningún frasco con ese número de guía"
+    "jarNotFound": "No se encontró ningún frasco con ese número de guía",
+    "qr": {
+      "abrir": "Escanear el QR de una etiqueta",
+      "title": "Escanear etiqueta",
+      "description": "Apuntá la cámara al QR de un frasco, recipiente o placa.",
+      "apuntando": "Buscando un QR…",
+      "ajeno": "Ese QR no es de una etiqueta de Kallampa. Probá con otro.",
+      "falla": {
+        "permiso": "No hay permiso para usar la cámara. Habilitalo en el candado de la barra de direcciones y volvé a abrir el lector.",
+        "sinCamara": "No encontramos ninguna cámara en este dispositivo.",
+        "inseguro": "La cámara solo funciona si la app está en https.",
+        "otra": "No se pudo abrir la cámara. Cerrá otras apps que la estén usando y probá de nuevo."
+      }
+    }
   },
   "estados": {
     "lote": {

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { codigosDe, hojasDeEtiquetas, hrefEtiquetas, normalizarCodigo, partesCodigo, urlEtiqueta } from "./etiqueta-codigo";
+import { codigoDeQr, codigosDe, hojasDeEtiquetas, hrefEtiquetas, normalizarCodigo, partesCodigo, urlEtiqueta } from "./etiqueta-codigo";
 
 describe("normalizarCodigo", () => {
   it.each([
@@ -45,5 +45,21 @@ describe("etiquetas con QR", () => {
     expect(conHueco[0].slice(21)).toEqual([null, cods[0], cods[1]]);
     expect(hojasDeEtiquetas(cods.slice(0, 2), 99)[0].filter((c) => c === null)).toHaveLength(23);
     expect(hojasDeEtiquetas([], 5)).toEqual([]);
+  });
+});
+
+describe("codigoDeQr", () => {
+  it.each([
+    ["https://kallampa-app.vercel.app/e/L-2026-003-F01", "L-2026-003-F01"],
+    ["http://localhost:3000/e/C-2026-001-P12?x=1", "C-2026-001-P12"],
+    ["https://x.app/e/L-2026-003-R01%20", "L-2026-003-R01"],
+    ["l-2026-003-f01", "L-2026-003-F01"],
+    ["  C-2026-010-L03 ", "C-2026-010-L03"],
+  ])("%s → %s", (texto, codigo) => {
+    expect(codigoDeQr(texto)).toBe(codigo);
+  });
+
+  it.each(["https://otro-sitio.com/promo", "WIFI:S:casa;T:WPA;P:1234;;", "XL-2026-003-F01", "L-2026-003-X01", "100%"])("%s no es una etiqueta", (texto) => {
+    expect(codigoDeQr(texto)).toBeNull();
   });
 });

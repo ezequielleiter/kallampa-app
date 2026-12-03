@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { apiFetch } from "@/lib/api-client";
+import { hrefEtiquetas } from "@/lib/etiqueta-codigo";
 import {
   PlusIcon,
   DotsThreeIcon,
@@ -11,6 +13,7 @@ import {
   CheckIcon,
   WarningCircleIcon,
   TrashIcon,
+  QrCodeIcon,
 } from "@phosphor-icons/react";
 import {
   Table,
@@ -288,6 +291,9 @@ export function RecipientesTable({
             </Button>
             <Button size="sm" variant="destructive" onClick={() => setEstadoTarget({ recipientes: seleccion, estado: "descartado" })}>
               <TrashIcon /> {t("descartar")}
+            </Button>
+            <Button size="sm" variant="outline" render={<Link href={hrefEtiquetas(seleccion.map((r) => r.numeroSeguimiento))} />}>
+              <QrCodeIcon /> {t("imprimirEtiquetas")}
             </Button>
           </SelectionBar>
         </>

@@ -4,7 +4,7 @@ import { Fragment, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { CaretRightIcon, ListIcon, MagnifyingGlassIcon } from "@phosphor-icons/react";
+import { CameraIcon, CaretRightIcon, ListIcon, MagnifyingGlassIcon } from "@phosphor-icons/react";
 import { toast } from "sonner";
 import { apiFetch } from "@/lib/api-client";
 import type { JarSearchResult } from "@/lib/types";
@@ -15,6 +15,7 @@ import { navLinkForPath } from "@/components/shared/nav";
 import { SidebarContent } from "@/components/shared/Sidebar";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { QrScannerDialog } from "@/components/shared/QrScannerDialog";
 
 // Topbar del panel: ruta (breadcrumbs) a la izquierda y busqueda por N° de
 // guia a la derecha. Pegajosa, fondo al 88% + blur de 8px.
@@ -27,6 +28,7 @@ export function Header() {
   const declared = useBreadcrumbsState();
   const [numeroGuia, setNumeroGuia] = useState("");
   const [buscando, setBuscando] = useState(false);
+  const [qrOpen, setQrOpen] = useState(false);
 
   const section = navLinkForPath(pathname);
   const crumbs: Crumb[] =
@@ -91,9 +93,21 @@ export function Header() {
           aria-label={t("searchPlaceholder")}
           aria-busy={buscando || undefined}
           disabled={buscando}
-          className={cn(inputClassName, "pl-[30px]")}
+          className={cn(inputClassName, "pr-9 pl-[30px]")}
         />
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-sm"
+          onClick={() => setQrOpen(true)}
+          aria-label={t("qr.abrir")}
+          title={t("qr.abrir")}
+          className="absolute top-1/2 right-1 -translate-y-1/2 text-text-muted hover:text-foreground"
+        >
+          <CameraIcon />
+        </Button>
       </form>
+      <QrScannerDialog open={qrOpen} onOpenChange={setQrOpen} />
     </header>
   );
 }
