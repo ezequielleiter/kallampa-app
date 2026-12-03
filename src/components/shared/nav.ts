@@ -12,7 +12,6 @@ import {
   WrenchIcon,
   GaugeIcon,
   HouseIcon,
-  SunHorizonIcon,
   type Icon,
 } from "@phosphor-icons/react";
 
@@ -32,7 +31,6 @@ export const NAV_GROUPS: {
   {
     key: "produccion",
     links: [
-      { href: "/hoy", key: "hoy", icon: SunHorizonIcon },
       { href: "/calendario", key: "calendario", icon: CalendarBlankIcon },
       { href: "/lotes", key: "produccion", icon: PlantIcon },
       { href: "/clonacion", key: "micelio", icon: FlaskIcon },
@@ -73,7 +71,6 @@ export const NAV_LINKS: NavLink[] = [
 
 export type NavKey =
   | "inicio"
-  | "hoy"
   | "produccion"
   | "micelio"
   | "invernaderos"
